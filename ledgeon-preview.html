@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="icon.png">
 <script>
-const LEDGEON_PREVIEW = /(?:^|\/)ledgeon-preview\.html$/i.test(location.pathname);
+const LEDGEON_PREVIEW = /(?:^|\/)ledgeon-preview(?:-v2)?\.html$/i.test(location.pathname);
 const appStorage = {
   getItem(key) {
     if (!LEDGEON_PREVIEW) return localStorage.getItem(key);
@@ -4279,6 +4279,56 @@ html[data-theme] .modal-c{background:var(--bg)!important;box-shadow:0 15px 45px 
 @media(max-width:360px){.ledger-link{white-space:normal;text-align:right;}.ledger-heading{gap:8px;}.income-lead{align-items:flex-start;}.lc-x span{font-size:8px;}.lc-g span{font-size:9px;}}
 
 </style>
+
+<style id="ledgeon-shared-chart-system">
+/* Common visual system: open sections, readable numeric hierarchy, exact chart grids. */
+html[data-theme]{--chart-cash:#aaa2e9;--chart-ema:#d58b88;--page-gutter:30px;--section-space:27px;}
+html[data-shade="dark"]{--chart-cash:#655caa;--chart-ema:#eda5a1;}
+html[data-theme="here-you-go"]{--chart-cash:#8dd2ee;}
+html[data-theme] body{max-width:920px!important;padding-bottom:88px!important;}
+html[data-theme] .mhdr{padding:22px var(--page-gutter) 16px!important;}
+html[data-theme] .ledger-section{margin:var(--section-space) var(--page-gutter) 0;padding-top:22px;}
+html[data-theme] .year-overview{padding-top:0;}
+html[data-theme] .ledger-heading h2,html[data-theme] .ledger-section .sh h3{font-size:16px!important;font-weight:650!important;letter-spacing:-.25px!important;color:var(--ink)!important;}
+html[data-theme] .ledger-heading p{font-size:12px;line-height:1.5;color:var(--ink-3);}
+html[data-theme] .p5-hero{margin:24px var(--page-gutter) 0!important;}
+html[data-theme] .p5-stats{gap:0;}
+html[data-theme] .p5-stats div,html[data-theme] .ledger-metrics div{padding:14px 12px 14px 0;min-width:0;}
+html[data-theme] .p5-stats div+div{padding-left:14px;}
+html[data-theme] .p5-stats strong{font-size:17px!important;font-weight:650!important;letter-spacing:-.3px;}
+html[data-theme] .p5-stats .metric-accent{color:var(--accent)!important;}
+html[data-theme] .p5-stats .negative{color:var(--negative)!important;}
+html[data-theme] .ledger-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+html[data-theme] .ledger-metrics span{white-space:normal;}
+.trend-heading{align-items:center;}.trend-heading .chart-mode-links{flex-shrink:0;}
+.ledger-section .lc-wrap{padding:6px 2px 10px 0;}
+.timeline-key{margin-bottom:12px;}.lc-key .chart-line-key{width:18px;height:0;border-top:2px solid var(--chart-ema);border-radius:0;background:none;}.lc-key .chart-line-key.dashed{border-top-style:dashed;}
+.ledger-timeline{display:grid;grid-template-columns:42px minmax(0,1fr);min-width:0;padding-top:8px;}
+.timeline-axis{position:relative;height:var(--plot-height);margin-right:8px;}
+.timeline-axis span{position:absolute;right:0;transform:translateY(-50%);font-size:10.5px;white-space:nowrap;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+.timeline-scroll{overflow-x:auto;overflow-y:hidden;min-width:0;scrollbar-width:thin;scrollbar-color:var(--border) transparent;padding:0 2px 7px;overscroll-behavior-x:contain;}
+.timeline-inner{width:100%;}.lc-plot.timeline-plot{height:var(--plot-height);margin:0;flex:none;}
+.lc-x.timeline-x{margin:0;padding-top:10px;}.timeline-x span{white-space:nowrap;overflow:visible;font-size:10px;min-width:0;}
+.ledger-bar{position:absolute;transform:translateX(-50%);background:var(--accent);border-radius:3px 3px 0 0;opacity:.83;overflow:hidden;}.ledger-bar.current{opacity:1;}.ledger-bar>i{position:absolute;top:0;width:100%;left:0;background:var(--chart-cash);}
+.lc-plot .ledger-ema,.lc-plot .ledger-reference{stroke:var(--chart-ema);stroke-width:2.2;}.lc-plot .ledger-reference{stroke-dasharray:5 4;stroke-width:1.6;}
+.timeline-hit{z-index:3;}.timeline-hit:focus-visible{outline:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);}
+html[data-theme] #content .ledger-section .sh{padding:0 0 12px!important;}
+html[data-theme] #content .ledger-section .row,html[data-theme] #content .ledger-section .row.source-row{padding:13px 0!important;}
+html[data-theme] .ledger-section .empty,html[data-theme] .ledger-section .chart-empty{padding:20px 0!important;background:none;text-align:left;border:0;color:var(--ink-3);}
+html[data-theme] .sh .add{font-size:12px!important;font-weight:600!important;padding:6px 9px!important;background:var(--accent-soft);border-radius:6px!important;}
+.allocation-chart{padding:2px 0 12px;}.allocation-row{margin:0 0 16px;}.allocation-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2);margin-bottom:7px;}.allocation-label span{display:flex;align-items:center;gap:8px;}.allocation-label span i{width:8px;height:8px;border-radius:50%;flex:none;}.allocation-label strong{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);}.allocation-track{height:12px;background:repeating-linear-gradient(to right,var(--border-light) 0,var(--border-light) 1px,transparent 1px,transparent 25%);border-right:1px solid var(--border-light);border-bottom:1px solid var(--border-light);}.allocation-track>i{display:block;height:100%;border-radius:0 3px 3px 0;opacity:.88;}.allocation-axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;}.allocation-band{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--bg-hover);gap:2px;}.allocation-band i{height:100%;min-width:0;}
+html[data-theme] .budget-overview .bx-nav{margin:18px var(--page-gutter) 0!important;}
+html[data-theme] .budget-overview .bx-hero{margin-top:20px!important;}
+html[data-theme] .budget-section .bx-list,html[data-theme] .budget-section .bx-save,html[data-theme] .budget-section .bx-paid,html[data-theme] .budget-section .bx-sub-h,html[data-theme] .budget-section .cal2,html[data-theme] .budget-section .cal2-list{margin-left:0!important;margin-right:0!important;}
+.budget-section .bx-save{padding:14px 0;background:none;border:0;border-radius:0;}.budget-section .bx-save-top b{font-size:26px;letter-spacing:-.6px;}.budget-section .bx-save-cap{font-size:12px;line-height:1.5;}.budget-section .bx-sub-h{margin-top:18px;color:var(--ink-3);}.budget-section .bx-meter{height:7px;background:var(--border-light);border-radius:3px;}.budget-section .bx-cat{padding:14px 0!important;}.budget-section .bx-cat-top i{border-radius:50%;}.budget-section .bx-cat-meta{font-size:12px;}.budget-section .bx-log,.budget-section .sf-action{font-size:12px;font-weight:600;color:var(--accent);}.budget-section .bx-alert{margin:10px 0 0;}.calendar-section .cal2-list{min-height:0;}.calendar-section .cal2-d{height:44px;}.calendar-section .cal2-n{width:30px;height:30px;line-height:30px;}.calendar-section .cal2-wk span{font-size:12px;}
+html[data-theme] .detail-top{padding:20px var(--page-gutter) 0!important;}.back-btn{font-size:13px;font-weight:600;}.src-sub{font-size:13px;line-height:1.65;color:var(--ink-3);}.source-delete{margin:24px var(--page-gutter);padding-top:16px;border-top:1px solid var(--border-light);}
+html[data-theme] .modal-c{border:1px solid var(--border);border-radius:12px!important;max-width:500px;}.modal-t{font-size:17px;font-weight:650;letter-spacing:-.3px;padding:18px 20px;}.modal-t::before{display:none;}.modal form{padding:18px 20px;}.flbl{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink-2);}.input,.select,textarea,.hours-input{border-radius:7px;background:var(--bg-subtle);border-color:var(--border);min-height:40px;}.factions button{border-radius:7px;padding:10px 15px;}.tip-box{background:var(--bg-subtle);border-color:var(--border-light);border-radius:8px;}
+.bar-tooltip{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--border);box-shadow:0 5px 18px #0002!important;padding:9px 12px!important;transform:none!important;max-width:min(285px,calc(100vw - 20px))!important;}.bar-tooltip .bt-label{color:var(--ink-3);font-size:11px!important;}.bt-row{font-size:12px;}
+html[data-theme] .top-pages.bottom-pages{border-top:1px solid var(--border-light);padding:8px var(--page-gutter) calc(8px + env(safe-area-inset-bottom))!important;}.top-pages.bottom-pages button{flex:1;}.top-pages.bottom-pages button.active{color:var(--accent)!important;}
+@media(max-width:680px){html[data-theme]{--page-gutter:20px;--section-space:23px;}html[data-theme] .ledger-section{padding-top:18px;}html[data-theme] .year-overview{padding-top:0;}html[data-theme] .ledger-metrics strong{font-size:15px!important;}.ledger-timeline{grid-template-columns:35px minmax(0,1fr);}.timeline-axis span{font-size:9.5px;}.timeline-x span{font-size:9.5px;}.trend-heading{align-items:flex-start;}.trend-heading .chart-mode-links button{font-size:11px!important;}.allocation-label{font-size:12px;}.budget-section .bx-save-cap{font-size:11px;}.mhdr-r::before{font-size:10px!important;}}
+@media(max-width:360px){html[data-theme]{--page-gutter:16px;}.trend-heading{flex-wrap:wrap;}.trend-heading .chart-mode-links{margin-left:0;}.ledger-metrics strong{font-size:14px!important;}}
+</style>
+
 </head>
 
 
@@ -5602,14 +5652,11 @@ function buildSourceChart(entries) {
 
 // Simple line chart of one source's paychecks.
 function buildSourceLine(entries) {
-  const pts = entries.map(i => ({ date: i.receivedAt || i.createdAt || '', amt: parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0, cash: incomeCashAmount(i) }))
-    .filter(x => x.date && x.amt > 0).sort((a, b) => a.date.localeCompare(b.date));
-  if (pts.length < 2) return '';
-  const max = Math.max(...pts.map(x => x.amt)), W = 100, n = pts.length;
-  const xy = pts.map((x, k) => [k / (n - 1) * W, 38 - x.amt / max * 34]);
-  const d = xy.map((q, k) => (k ? 'L' : 'M') + q[0].toFixed(2) + ',' + q[1].toFixed(2)).join(' ');
-  const hits = pts.map((x, k) => `<div class="sl-hit" style="left:${(k / (n - 1) * 100).toFixed(2)}%" data-amount="${x.amt}" data-cash="${x.cash}" data-label="${escHTML(exactDate(x.date))}"></div>`).join('');
-  return `<div class="sl-chart"><div class="sl-plot"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>${hits}</div><div class="ss-axis"><span>${exactDate(pts[0].date)}</span><span>${exactDate(pts[n - 1].date)}</span></div></div>`;
+  const pts = entries.map(i=>({date:paycheckDate(i),income:moneyValue(i.amount),cash:incomeCashAmount(i)})).filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!pts.length)return '';
+  const every=Math.max(1,Math.ceil(pts.length/10));
+  const list=pts.map((x,k)=>({...x,tipLabel:exactDate(x.date),label:k%every===0||k===pts.length-1?shortDate(x.date):''}));
+  return `<section class="ledger-section"><div class="ledger-heading"><div><h2>Paycheck history</h2><p>Recorded take-home income · cash included</p></div></div><div class="lc-key"><span><i style="background:var(--accent)"></i>Paycheck</span></div><div class="lc-wrap">${ledgerTimelineChart(list,{height:238,bar:false,minColumn:34})}</div></section>`;
 }
 
 function renderSourceDetail(sourceName) {
@@ -5689,10 +5736,10 @@ function renderSourceDetail(sourceName) {
 
   return `${hero}
     ${buildSourceLine(entries)}
-    ${sh('Paystubs', {
+    <section class="ledger-section ledger-list">${sh('Paystubs', {
       add: { action: 'open-modal', type: 'income', label: '+ Add', source: sourceName }
     })}
-    ${rows}<div class="source-delete"><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete income source</button><p>Removes this source and all ${entries.length} recorded paychecks.</p></div>`;
+    ${rows}</section><div class="source-delete"><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete income source</button><p>Removes this source and all ${entries.length} recorded paychecks.</p></div>`;
 }
 
 function renderIncome() {
@@ -5901,55 +5948,17 @@ function renderIncome() {
   }
 
   const monthlyExpenseTotal=roundCash(state.bills.filter(b=>b.recurring && b.recurring!=='once').reduce((sum,b)=>sum+monthlyEq(moneyValue(b.amount),b.recurring),0));
-  const trendWithData = trendList.filter(h => h.income > 0);
-  let trendChartHTML;
-
-  if (trendWithData.length === 0) {
-    trendChartHTML = `<div class="chart-empty">No income recorded for this view</div>`;
-  } else {
-    const chartMax = Math.max(...trendWithData.map(h => h.income), incomeChartMode === 'monthly' ? monthlyExpenseTotal*1.08 : 0, 1);
-    const cols = trendList.map(h => {
-      const hasIncome = h.income > 0;
-      const heightPct = hasIncome ? Math.min(100, Math.max(3, (h.income / chartMax) * 100)) : 0;
-      const barInner = hasIncome
-        ? `<div class="bar${h.current ? ' cur' : ''}" style="height:${heightPct}%">${h.cash > 0 ? `<b class="bar-cash" style="height:${Math.min(100, h.cash / h.income * 100).toFixed(1)}%"></b>` : ''}</div>`
-        : '';
-      return `<div class="chart-col${incomeChartMode === 'payperiod' ? ' payperiod-col' : ''}" data-amount="${h.income}" data-cash="${h.cash || 0}" ${Number.isFinite(h.movingAverage) ? `data-moving-average="${h.movingAverage}"` : ''} data-label="${escHTML(h.tipLabel)}">
-        <div class="bar-track" style="position:relative">${barInner}</div>
-        <div class="label">${h.label}</div>
-      </div>`;
-    }).join('');
-
-    trendChartHTML = `<div class="chart">
-      <div class="chart-layout">
-        <div class="chart-y">
-          <span>${fmtMoney(chartMax, {round:true})}</span>
-          <span>${fmtMoney(chartMax/2, {round:true})}</span>
-          <span>$0</span>
-        </div>
-        ${incomeChartMode === 'payperiod'
-          ? `<div class="payperiod-scroll income-chart-scroll">
-               <div class="payperiod-inner" data-chart-max="${chartMax}">${cols}<svg class="payperiod-average" role="img" aria-label="Exponential moving average per pay period"><path></path></svg></div>
-             </div>`
-          : `<div class="monthly-scroll income-chart-scroll">
-               <div class="monthly-scroll-inner" data-chart-max="${chartMax}" data-expenses="${monthlyExpenseTotal}">${cols}<svg class="monthly-expense-overlay" role="img" aria-label="Monthly expenses ${fmtMoney(monthlyExpenseTotal)}"><line></line></svg></div>
-             </div>`}
-      </div>
-    </div>`;
-  }
+  const isPayPeriod = incomeChartMode === 'payperiod';
+  const trendChartHTML = trendList.some(h => h.income !== 0)
+    ? `<div class="lc-wrap">${ledgerTimelineChart(trendList, {height:238, bar:true, minColumn:isPayPeriod?28:48, average:isPayPeriod, reference:isPayPeriod?null:monthlyExpenseTotal})}</div>`
+    : `<div class="chart-empty">No income recorded for this view</div>`;
 
   const latestAverage = trendList[trendList.length - 1]?.movingAverage;
-  const trendHeader = `<div class="sh trend-head">
-    <div>
-      <h3>Trend</h3>
-      <span class="x">${trendMeta}</span>${incomeChartMode === 'payperiod' ? `<span class="average-key">EMA ${Number.isFinite(latestAverage) ? fmtMoney(latestAverage) : '—'}</span>` : monthlyExpenseTotal>0?`<span class="monthly-expense-key">Expenses ${fmtMoney(monthlyExpenseTotal)}</span>`:''}
-    </div>
+  const trendHeader = `<div class="ledger-heading trend-heading"><div><h2>Income trend</h2><p>Recorded income by ${isPayPeriod?'pay period':'month'} · scroll to explore earlier entries</p></div>
     <div class="chart-mode-links" role="group" aria-label="Income chart interval">
-      <button data-action="income-chart-mode" data-mode="monthly" class="${incomeChartMode === 'monthly' ? 'active' : ''}">Monthly</button>
-      <span class="chart-mode-sep">·</span>
-      <button data-action="income-chart-mode" data-mode="payperiod" class="${incomeChartMode === 'payperiod' ? 'active' : ''}">Pay period</button>
-    </div>
-  </div>`;
+      <button data-action="income-chart-mode" data-mode="monthly" class="${!isPayPeriod?'active':''}">Monthly</button>
+      <button data-action="income-chart-mode" data-mode="payperiod" class="${isPayPeriod?'active':''}">Pay period</button>
+    </div></div><div class="lc-key timeline-key"><span><i style="background:var(--accent)"></i>Income</span>${trendList.some(h=>h.cash>0)?'<span><i style="background:var(--chart-cash)"></i>Cash portion</span>':''}${isPayPeriod?`<span><i class="chart-line-key"></i>EMA ${Number.isFinite(latestAverage)?fmtMoney(latestAverage):'—'}</span>`:monthlyExpenseTotal>0?`<span><i class="chart-line-key dashed"></i>Current monthly bills ${fmtMoney(monthlyExpenseTotal)}</span>`:''}</div>`;
 
   const sourceGroups = {};
   for (const i of state.income) {
@@ -6205,11 +6214,13 @@ function renderExpenses() {
     }).join('');
   }
 
-  return `<div class="x5">${pieHTML}<div class="x5-side"><div class="p5-l">${avail<0?'Over income':'Left after bills'}</div><div class="x5-v"${avail<0?' style="color:var(--negative)"':''}>${ytdMonthlyIncome>0?fmtMoney(Math.abs(avail),{round:true}):'—'}</div><div class="x5-s">${ytdMonthlyIncome>0?`<span title="Monthly est. from the Income tab: this month's pay so far plus remaining paydays at the paycheck average">Bills are ${expensePctIncome.toFixed(0)}% of ${fmtMoney(ytdMonthlyIncome,{round:true})} est. monthly income</span>`:'Add income to compare'}</div></div></div>
-    ${sh('Expenses', {
-      add: { action: 'open-modal', type: 'expenses', label: '+ Add' }
-    })}
-    ${rowsHTML}`;
+  const maxCategory=Math.max(1,...catData.map(c=>c.total));
+  const scale=ledgerScale([maxCategory]);
+  const categoryRows=catData.map((c,i)=>`<div class="allocation-row"><div class="allocation-label"><span><i style="background:${catColors[c.cat]||'var(--accent)'}"></i>${escHTML(cap(c.label))}</span><strong>${fmtMoney(c.total)}</strong></div><div class="allocation-track"><i style="width:${100-scale.Y(c.total)}%;background:${catColors[c.cat]||'var(--accent)'}"></i></div></div>`).join('');
+  const axis=`<div class="allocation-axis">${scale.ticks.slice().reverse().map(v=>`<span>${scale.format(v)}</span>`).join('')}</div>`;
+  return `<section class="expenses-overview"><div class="p5-hero"><div class="income-lead"><div><div class="p5-l">Recurring monthly expenses</div><div class="p5-big">${fmtMoney(recurringMonthly,{round:true})}</div></div><button class="ledger-primary" data-action="open-modal" data-type="expenses">+ Add expense</button></div><div class="p5-stats ledger-metrics"><div><span>Estimated monthly income</span><strong>${ytdMonthlyIncome>0?fmtMoney(ytdMonthlyIncome,{round:true}):'—'}</strong></div><div><span>Share of income</span><strong>${ytdMonthlyIncome>0?expensePctIncome.toFixed(0)+'%':'—'}</strong></div><div><span>${avail<0?'Over income':'Left after bills'}</span><strong class="${avail<0?'negative':'metric-accent'}">${ytdMonthlyIncome>0?fmtMoney(Math.abs(avail),{round:true}):'—'}</strong></div></div></div>
+    <section class="ledger-section"><div class="ledger-heading"><div><h2>Expense breakdown</h2><p>Monthly equivalent by category</p></div></div>${categoryRows?`<div class="allocation-chart">${categoryRows}${axis}</div>`:'<div class="chart-empty">No recurring expenses yet</div>'}</section>
+    <section class="ledger-section ledger-list">${sh('Expenses',{add:{action:'open-modal',type:'expenses',label:'+ Add'}})}${rowsHTML}</section></section>`;
 }
 
 function buildPieChart(incTot, catData, savings, net) {
@@ -6776,19 +6787,19 @@ function renderBudget() {
  const nav=`<div class="pc-switch pc-check bx-nav"><button data-action="check-newer" aria-label="Newer paycheck"${pos===0?' disabled':''}>‹</button><span><strong>${escHTML(shortDate(paycheckDate(p.check)))} paycheck</strong> · ${fmt(p.available)}</span><button data-action="check-older" aria-label="Older paycheck"${pos>=el.length-1?' disabled':''}>›</button></div>`;
  const hero=`<div class="p5-hero bx-hero"><div class="p5-l">Left to spend</div><div class="p5-big"${afterBills<0?' style="color:var(--negative)"':''}>${afterBills<0?'−':''}${fmt(Math.abs(afterBills))}</div>
    <div class="bx-sub">${afterBills<0?'Over budget':''}${end?`${afterBills<0?' · ':''}${daysLeft===null?'Ended':'Until'} ${escHTML(end.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}${daysLeft!==null?` · ${daysLeft} day${daysLeft===1?'':'s'} left`:''}`:''}</div>
-   <div class="bx-sum">
-     <div><span>Paycheck</span><b>${fmt(p.available)}</b></div>
-     <div><span>Bills</span><b>−${fmt(p.suggested)}</b></div>
-     <div><span>Spent</span><b>${tracking.total>0?'−':''}${fmt(tracking.total)}</b></div>
+   <div class="p5-stats ledger-metrics">
+     <div><span>Paycheck</span><strong>${fmt(p.available)}</strong></div>
+     <div><span>Bills</span><strong>−${fmt(p.suggested)}</strong></div>
+     <div><span>Spent</span><strong>${tracking.total>0?'−':''}${fmt(tracking.total)}</strong></div>
    </div></div>`;
- const spending=`${sh('Spending')}<div class="bx-list">${categories.map(({key,label})=>{const t=tracking.targets[key],sp=tracking.spent[key],left=roundCash(t-sp),pct=t>0?Math.min(100,sp/t*100):sp>0?100:0;return `<button class="bx-cat" data-action="open-spending" data-category="${key}" aria-label="Log ${escHTML(label)} spending">
+ const spending=`<section class="ledger-section budget-section"><div class="ledger-heading"><div><h2>Spending</h2><p>Actual spending against each paycheck target · select a category to log</p></div></div><div class="bx-list">${categories.map(({key,label})=>{const t=tracking.targets[key],sp=tracking.spent[key],left=roundCash(t-sp),pct=t>0?Math.min(100,sp/t*100):sp>0?100:0;return `<button class="bx-cat" data-action="open-spending" data-category="${key}" aria-label="Log ${escHTML(label)} spending">
      <span class="bx-cat-top"><i style="background:${colors[key]}"></i><span class="bx-cat-n">${escHTML(label)}</span><span class="bx-cat-v${left<0?' neg':''}">${left<0?'−':''}${fmt(Math.abs(left))} <small>${left<0?'over':'left'}</small></span></span>
      <span class="bx-cat-meta"><span>${sp>0?`${fmt(sp)} spent of ${fmt(t)}`:`${fmt(t)} budgeted`}</span><span class="bx-log">Log</span></span>
      <span class="bx-meter"><span style="width:${pct}%;background:${left<0?'var(--negative)':colors[key]}"></span></span></button>`;}).join('')}</div>
-   ${overTargets>0.01?`<p class="bx-alert">Categories add up to ${fmt(overTargets)} more than this paycheck's spending money.</p>`:''}`;
+   ${overTargets>0.01?`<p class="bx-alert">Categories add up to ${fmt(overTargets)} more than this paycheck's spending money.</p>`:''}</section>`;
  const billRow=b=>`<div class="bx-bill"><div class="bx-bill-l"><span class="bx-bill-n">${escHTML(b.name)}</span><span class="bx-bill-m${b.dueDate&&b.dueDate<isoDate(todayStart())?' late':''}">${b.dueDate?`${escHTML(daysUntil(b.dueDate))} · ${escHTML(shortDate(b.dueDate))}`:'No due date'}</span></div><b>${fmt(monthlyEq(moneyValue(b.amount),b.recurring))}</b><button class="bx-btn" data-action="pay-bill" data-budget-month="${p.month}" data-due-date="${escHTML(b.dueDate||'')}" data-id="${escHTML(b.id)}" aria-label="Mark ${escHTML(b.name)} paid">Paid</button></div>`;
  const paidRow=b=>`<div class="bx-bill is-paid"><div class="bx-bill-l"><span class="bx-bill-n">${escHTML(b.name)}</span><span class="bx-bill-m">Next due ${escHTML(daysUntil(b.dueDate).replace(/^In /,'in '))}</span></div><b>${fmt(monthlyEq(moneyValue(b.amount),b.recurring))}</b><button class="bx-btn ghost" data-action="undo-bill" data-id="${escHTML(lastPayment(b).id)}" aria-label="Undo ${escHTML(b.name)} payment">Undo</button></div>`;
- const bills=`<div class="sh"><h3>Bills</h3><span class="bx-acts"><button class="sf-action" data-action="open-bill-entry">+ Add</button><button class="sf-action" data-action="open-bill-balance">Adjust</button></span></div>
+ const bills=`<section class="ledger-section budget-section"><div class="sh"><h3>Bills</h3><span class="bx-acts"><button class="sf-action" data-action="open-bill-entry">+ Add</button><button class="sf-action" data-action="open-bill-balance">Adjust</button></span></div>
    <div class="bx-save">
      <div class="bx-save-top"><div><span class="bx-save-l">Saved for bills</span><b>${fmt(have)}</b></div><div class="bx-status ${behind>0.5?'warn':'ok'}">${behind>0.5?`${fmt(behind)} behind`:'On track'}</div></div>
      <div class="bx-meter big"><span style="width:${need>0?Math.min(100,have/need*100):100}%"></span></div>
@@ -6796,8 +6807,11 @@ function renderBudget() {
    </div>
    <div class="bx-sub-h">Due next</div>
    <div class="bx-list">${unpaidBills.map(billRow).join('')||'<div class="bx-empty">Nothing left to pay this cycle</div>'}</div>
-   ${paidBills.length?`<details class="bx-paid"${budgetPaidOpen?' open':''} ontoggle="budgetPaidOpen=this.open"><summary><span>Paid this paycheck</span><span>${paidBills.length} · ${fmt(paidBills.reduce((n,b)=>n+monthlyEq(moneyValue(b.amount),b.recurring),0))}</span></summary><div class="bx-list">${paidBills.map(paidRow).join('')}</div></details>`:''}`;
- return `<div class="bx">${nav}${hero}${spending}${bills}${renderMiniCalendar()}</div>`;
+   ${paidBills.length?`<details class="bx-paid"${budgetPaidOpen?' open':''} ontoggle="budgetPaidOpen=this.open"><summary><span>Paid this paycheck</span><span>${paidBills.length} · ${fmt(paidBills.reduce((n,b)=>n+monthlyEq(moneyValue(b.amount),b.recurring),0))}</span></summary><div class="bx-list">${paidBills.map(paidRow).join('')}</div></details>`:''}</section>`;
+ const allocationParts=[{label:'Bills',amount:Math.max(0,p.suggested),color:'var(--accent)'},{label:'Spent',amount:Math.max(0,tracking.total),color:'#e0893a'},{label:'Left to spend',amount:Math.max(0,afterBills),color:'var(--positive)'}];
+ const allocationTotal=Math.max(1,allocationParts.reduce((n,x)=>n+x.amount,0));
+ const allocation=`<section class="ledger-section"><div class="ledger-heading"><div><h2>Paycheck allocation</h2><p>Money reserved, spent and remaining${afterBills<0?' · over budget':''}</p></div></div><div class="lc-key">${allocationParts.map(x=>`<span><i style="background:${x.color}"></i>${x.label} <b>${fmt(x.amount)}</b></span>`).join('')}</div><div class="allocation-band" aria-label="Paycheck allocation">${allocationParts.map(x=>`<i style="width:${x.amount/allocationTotal*100}%;background:${x.color}"></i>`).join('')}</div></section>`;
+ return `<div class="bx budget-overview">${nav}${hero}${allocation}${spending}${bills}<section class="ledger-section budget-section calendar-section">${renderMiniCalendar()}</section></div>`;
 }
 
 function renderBudgetSpendingDetail() {
@@ -7094,17 +7108,39 @@ function renderYearOverview() {
     <div class="year-chart-grid"><div class="year-chart-panel"><h3>Monthly income</h3><div class="lc-wrap">${lineChartHTML(series.map(g=>({...g,values:g.months})),{height:210})}</div></div>
     <div class="year-chart-panel"><h3>Running total</h3><div class="lc-wrap">${lineChartHTML(series.map(g=>({...g,values:runningYearValues(g)})),{height:210})}</div></div></div></section>`;
 }
+// One chart scale and plot vocabulary for comparisons, trend and source history.
+function ledgerScale(values) {
+  const low=Math.min(0,...values),high=Math.max(0,...values);
+  const raw=Math.max(1,high-low)/4,mag=10**Math.floor(Math.log10(raw)),n=raw/mag;
+  const step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
+  const min=Math.floor(low/step)*step,max=Math.max(min+step*4,Math.ceil(high/step)*step);
+  const Y=v=>100-(v-min)/(max-min)*100;
+  const ticks=Array.from({length:Math.round((max-min)/step)+1},(_,i)=>max-i*step);
+  const format=v=>(v<0?'−':'')+'$'+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1).replace(/\.0$/,'')+'k':Math.abs(v));
+  return {Y,ticks,format};
+}
+function ledgerTimelineChart(list,{height=238,bar=true,minColumn=34,average=false,reference=null}={}) {
+  if(!list.length)return '<div class="chart-empty">No recorded income</div>';
+  const vals=list.map(h=>h.income).filter(Number.isFinite);
+  if(average) vals.push(...list.map(h=>h.movingAverage).filter(Number.isFinite));
+  if(Number.isFinite(reference)&&reference>0)vals.push(reference);
+  const {Y,ticks,format}=ledgerScale(vals),n=list.length,X=i=>(i+.5)/n*100,zero=Y(0);
+  const axis=ticks.map(v=>`<span style="top:${Y(v)}%">${format(v)}</span>`).join('');
+  const grid=ticks.map(v=>`<div class="lc-g${v===0?' lc-zero':''}" style="top:${Y(v)}%"></div>`).join('');
+  const bars=bar?list.map((h,i)=>{const v=h.income,top=Math.min(zero,Y(v)),size=Math.abs(zero-Y(v)),cash=v>0?Math.min(100,Math.max(0,(h.cash||0)/v*100)):0;return v?`<span class="ledger-bar${h.current?' current':''}" style="left:${X(i)}%;top:${top}%;height:${size}%;width:${.67/n*100}%">${cash>0?`<i style="height:${cash}%"></i>`:''}</span>`:'';}).join(''):'';
+  const path=values=>{let d='',pen=false;values.forEach((v,i)=>{if(!Number.isFinite(v)){pen=false;return;}d+=`${pen?'L':'M'}${X(i).toFixed(4)},${Y(v).toFixed(4)} `;pen=true;});return d;};
+  const overlay=average?`<path class="ledger-ema" d="${path(list.map(h=>h.movingAverage))}"></path>`:Number.isFinite(reference)&&reference>0?`<path class="ledger-reference" d="M0,${Y(reference)} L100,${Y(reference)}"></path>`:'';
+  const series=!bar?`<path style="stroke:var(--accent)" d="${path(list.map(h=>h.income))}"></path>`:'';
+  const dots=!bar?list.map((h,i)=>`<i class="lc-dot" style="left:${X(i)}%;top:${Y(h.income)}%;background:var(--accent)"></i>`).join(''):'';
+  const hits=list.map((h,i)=>`<div class="lc-hit timeline-hit" tabindex="0" aria-label="${escHTML(h.tipLabel||h.label)}: ${fmtMoney(h.income)}" style="left:${i/n*100}%;width:${100/n}%" data-amount="${h.income}" data-cash="${h.cash||0}" ${average&&Number.isFinite(h.movingAverage)?`data-moving-average="${h.movingAverage}"`:''} data-label="${escHTML(h.tipLabel||h.label)}"></div>`).join('');
+  return `<div class="ledger-timeline" style="--plot-height:${height-34}px"><div class="timeline-axis">${axis}</div><div class="timeline-scroll income-chart-scroll"><div class="timeline-inner" style="min-width:${n*minColumn}px"><div class="lc-plot timeline-plot">${grid}${bars}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${series}${overlay}</svg>${dots}${hits}</div><div class="lc-x timeline-x">${list.map(h=>`<span>${escHTML(h.label||'')}</span>`).join('')}</div></div></div></div>`;
+}
 // Line chart drawn with the same parts and type as the rest of the site.
 function lineChartHTML(series, { height = 190 } = {}) {
   const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const vals = series.flatMap(x => x.values.filter(v => v != null));
-  const low = Math.min(0,...vals), high = Math.max(0,...vals);
-  const raw = Math.max(1,high-low)/4, mag = 10 ** Math.floor(Math.log10(raw)), n = raw/mag;
-  const step = (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
-  const min = Math.floor(low/step)*step, max = Math.max(min+step*4,Math.ceil(high/step)*step);
-  const X = m => (m+.5)/12*100, Y = v => 100-(v-min)/(max-min)*100;
-  const k = v => (v<0?'−':'')+(Math.abs(v)>=1000?'$'+(Math.abs(v)/1000).toFixed(1).replace(/\.0$/,'')+'k':'$'+Math.abs(v));
-  const ticks = Array.from({length:Math.round((max-min)/step)+1},(_,i)=>max-i*step);
+  const {Y,ticks,format:k}=ledgerScale(vals);
+  const X = m => (m+.5)/12*100;
   const grid = ticks.map(v=>`<div class="lc-g${v===0?' lc-zero':''}" style="top:${Y(v)}%"><span>${k(v)}</span></div>`).join('');
   const paths = series.map(x => {
     let d = '', pen = false;
@@ -7259,6 +7295,8 @@ function showExpenseTooltip(el, x, y) {
   tooltip.style.top = `${Math.max(margin, top)}px`;
   tooltip.style.opacity = '1';
 }
+document.addEventListener('focusin',e=>{const el=e.target.closest?.('.timeline-hit');if(el){const r=el.getBoundingClientRect();showBarTooltip(el,r.left+r.width/2,r.top);}});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('.timeline-hit'))hideBarTooltip();});
 document.addEventListener('mouseover', e => {
   const expenseEl = e.target.closest('.expense-donut-segment, .expense-cat-row[data-expense-category]');
   if (expenseEl) {
