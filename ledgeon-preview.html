@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Ledgeon · Studio preview</title>
+<title>Ledgeon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4348,29 +4348,48 @@ html[data-theme] .top-pages.bottom-pages{border-top:1px solid var(--border-light
 @media(max-width:360px){html[data-theme]{--page-gutter:16px;}.trend-heading{flex-wrap:wrap;}.trend-heading .chart-mode-links{margin-left:0;}.ledger-metrics strong{font-size:14px!important;}}
 </style>
 
-<style id="studio-v3">
-/* Studio: charts are the design system; each workspace has a distinct layout. */
-html[data-theme]{--canvas:#f5f6f9;--bg:#fff;--bg-subtle:#f5f6fa;--bg-hover:#eeeff5;--border:#dfe2eb;--border-light:#e8eaf0;--ink:#202335;--ink-2:#41465b;--ink-3:#687086;--ink-4:#858da0;--accent:#6555c7;--accent-soft:#efecff;--accent-strong:#5242b5;--chart-ema:#d58b88;--chart-cash:#b6a9ee;--chart-grid:#e9ebf2;--page-gutter:24px}
-html[data-theme][data-shade="dark"]{--canvas:#11121a;--bg:#191b26;--bg-subtle:#222433;--bg-hover:#2b2e3e;--border:#34384a;--border-light:#2d3040;--ink:#f0f1f7;--ink-2:#c6c9d7;--ink-3:#a0a6bb;--ink-4:#8b92a8;--accent:#b0a2fa;--accent-soft:#30294c;--accent-strong:#d2c8ff;--chart-grid:#313445;--chart-cash:#8172bd}
-html[data-theme="here-you-go"]{--canvas:#f9eef3;--bg:#fff9fc;--bg-subtle:#fcebf3;--bg-hover:#f8dce9;--border:#ecd3df;--border-light:#f1dfe8;--ink:#3a2230;--ink-2:#624b58;--ink-3:#806a78;--ink-4:#927b88;--accent:#227da7;--accent-soft:#e0f0f8;--chart-grid:#eedce7;--chart-cash:#a0d3ea}
-html[data-theme],html[data-theme] body{background:var(--canvas)!important;line-height:1.5!important}
-html[data-theme] body{max-width:1280px!important;padding:0 32px 40px!important;margin:auto!important;min-height:100vh!important;}
-html[data-theme] .mhdr{height:76px;display:flex;align-items:center;padding:0!important;border:0!important;position:relative!important;gap:18px;background:transparent!important;}
-.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.8px;font-weight:720;color:var(--ink);white-space:nowrap}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
-html[data-theme] #mtitle{display:none!important}.mhdr-r{margin-left:auto;gap:12px}.mhdr-r::before{content:'Preview'!important;letter-spacing:.3px;font-size:12px!important}.mhdr-menu{top:60px!important;right:max(32px,calc((100vw - 1216px)/2))!important}
-html[data-theme] nav.top-pages.bottom-pages{position:static!important;transform:none!important;width:auto!important;max-width:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:6px!important;order:0;display:flex!important;backdrop-filter:none!important}
-html[data-theme] nav.top-pages.bottom-pages button{display:flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;padding:10px 15px!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;color:var(--ink-3)!important;white-space:nowrap}
-html[data-theme] nav.top-pages.bottom-pages button svg{width:18px;height:18px}html[data-theme] nav.top-pages.bottom-pages button.active{background:var(--accent-soft)!important;color:var(--accent)!important}html[data-theme] nav.top-pages.bottom-pages button::before,html[data-theme] nav.top-pages.bottom-pages button::after{display:none!important}
-#content{padding:13px 0 0;min-width:0}.studio-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}.studio-grid>*{min-width:0;grid-column:1/-1}.studio-page-title{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:10px 0 5px}.studio-kicker{font-size:10px;letter-spacing:1.8px;font-weight:650;color:var(--accent)}.studio-page-title h2{font-size:32px;letter-spacing:-1.1px;line-height:1.15;margin:5px 0;font-weight:650}.studio-page-title p{font-size:13px;color:var(--ink-3)}
-html[data-theme] .studio-grid>.p5-hero,html[data-theme] .studio-grid>.ledger-section,html[data-theme] .studio-detail>.ledger-section,html[data-theme] .compare-overview>.ledger-section{margin:0!important;padding:24px!important;background:var(--bg);border:1px solid var(--border-light)!important;border-radius:15px;box-shadow:0 2px 4px #18142e03;}
-html[data-theme] .studio-grid>.p5-hero{padding:24px!important}.income-lead{align-items:center}.ledger-primary{border-radius:8px;background:var(--accent);padding:11px 16px;font-size:13px}.p5-l{font-size:12px!important}.p5-big{font-size:43px!important;font-weight:650!important;letter-spacing:-1.7px!important;color:var(--ink)!important;line-height:1.15}.p5-stats{margin-top:22px!important;border-bottom:0!important;border-top:1px solid var(--border-light)!important;padding:0!important}.p5-stats div{padding:15px 15px 0 0!important}.p5-stats div+div{padding-left:17px!important}.p5-stats strong{font-size:20px!important;line-height:1.3!important}.p5-stats span{font-size:12px!important}
-html[data-theme] .studio-grid>.year-overview{background:transparent;border:0!important;box-shadow:none;padding:4px 0 0!important;}.year-overview>.ledger-heading{margin:0 0 14px}.year-chart-grid{gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.year-chart-panel{background:var(--bg);border:1px solid var(--border-light)!important;border-radius:15px;padding:23px!important;box-shadow:0 2px 4px #18142e03;}.year-chart-panel h3{font-size:17px;font-weight:650;color:var(--ink);letter-spacing:-.35px;margin:0}.chart-description{font-size:12px;color:var(--ink-3);margin:4px 0 15px}.year-key{border:0;padding:0;margin-bottom:14px}.lc-key{gap:8px 15px;font-size:11px}.lc-key b{font-weight:650}.lc-key i{width:9px;height:9px}.lc-wrap{padding:6px 0 4px!important}.lc-g{border-top:1px solid var(--chart-grid)!important}.lc-zero{border-top-color:var(--border)!important}.lc-plot path{stroke-width:2.3px}.lc-dot{width:6px;height:6px}.lc-g span,.lc-x span,.timeline-axis span{font-size:11px!important;color:var(--ink-3)!important}.lc-x{padding-top:11px}.lc-plot svg{overflow:visible}.ledger-bar{opacity:.88;border-radius:3px 3px 0 0}.ledger-section .ledger-heading h2,html[data-theme] #content .ledger-section .sh h3{font-size:18px!important;font-weight:650!important;letter-spacing:-.4px!important;color:var(--ink)!important}.ledger-heading p{font-size:12px!important}.ledger-heading{margin-bottom:17px;align-items:center}.ledger-link{font-size:13px}.trend-heading .chart-mode-links{padding:4px!important;border-radius:8px;background:var(--bg-subtle)}.chart-mode-links button{padding:7px 10px!important}.timeline-key{margin-bottom:16px}.timeline-scroll{padding-bottom:10px}.timeline-x span{font-size:10px!important}.timeline-inner{min-width:0}.income-history{grid-column:1/-1}.income-sources{grid-column:1/-1}
-html[data-theme] #content .ledger-section .row.source-row{padding:15px 0!important;min-height:56px}.row .r-name{font-size:14px!important}.row .r-meta{font-size:12px!important}.row .r-amt{font-size:15px!important;font-weight:600!important}.row-chevron{color:var(--ink-4)!important}.ledger-list .row:last-child,.income-sources .row:last-child{border:0}.source-right{gap:14px}.sh .add{padding:7px 12px!important;border-radius:7px!important}
-.expenses-overview>.expense-chart-panel{grid-column:1/8}.expenses-overview>.ledger-list{grid-column:8/-1}.expenses-overview>.ledger-list .r-meta{font-size:11px!important}.expenses-overview>.ledger-list .row.source-row{gap:8px}.expenses-overview>.ledger-list .r-name{overflow-wrap:anywhere}.budget-overview>.p5-hero{grid-column:1/7}.budget-overview>.allocation-panel{grid-column:7/-1}.budget-overview>.spending-panel{grid-column:1/7}.budget-overview>.bills-panel{grid-column:7/-1}.budget-overview>.calendar-section{grid-column:1/-1}.budget-overview .studio-page-title .bx-nav{margin:0!important;min-width:250px;border:1px solid var(--border)!important;border-radius:9px;background:var(--bg);padding:5px 9px!important;gap:12px}.budget-overview .bx-hero .p5-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.budget-overview .bx-sub{margin-top:8px}.budget-section .bx-save{background:var(--bg-subtle)!important;border:1px solid var(--border-light)!important;border-radius:10px!important;padding:15px!important}.budget-section .bx-meter{height:8px!important}.budget-section .bx-bill{gap:10px}.budget-section .bx-cat{min-height:82px}.calendar-section .cal2{max-width:680px}.calendar-section .cal2-list{max-width:680px}.calendar-section .cal2-d{height:52px}
-.studio-detail,.compare-overview{display:grid;gap:18px}.studio-detail>.detail-top,.compare-overview>.detail-top{padding:3px 0!important}.studio-detail>.p5-hero{margin:0!important;padding:24px!important;background:var(--bg);border-radius:15px;border:1px solid var(--border-light)}.studio-detail .source-delete{margin:4px 0 16px;padding:14px 0}.compare-overview>.ledger-heading{margin:0!important;padding:5px 0}.compare-overview>.ledger-heading h2{font-size:30px!important}.modal-c{border-radius:16px!important;box-shadow:0 18px 60px #14142d30!important}.modal-t{padding:22px 24px!important}.modal form{padding:20px 24px!important}.input,.select,textarea{min-height:43px;background:var(--bg-subtle)!important}.factions .primary{background:var(--accent)!important}.modal-bd{background:#20233b66!important}
-@media(max-width:850px){html[data-theme] body{padding:0 18px 88px!important}.studio-grid{gap:14px}.studio-page-title h2{font-size:28px}.year-chart-grid{grid-template-columns:1fr;gap:14px}.year-chart-panel+.year-chart-panel{padding:20px!important}.year-chart-panel{padding:20px!important}html[data-theme] .studio-grid>.p5-hero,html[data-theme] .studio-grid>.ledger-section{padding:20px!important}html[data-theme] .studio-grid>.year-overview{padding:0!important}.expenses-overview>.expense-chart-panel,.expenses-overview>.ledger-list,.budget-overview>.p5-hero,.budget-overview>.allocation-panel,.budget-overview>.spending-panel,.budget-overview>.bills-panel{grid-column:1/-1}.budget-overview .studio-page-title{flex-wrap:wrap}.budget-overview .studio-page-title .bx-nav{width:100%}.mhdr-menu{right:18px!important}}
-@media(max-width:600px){html[data-theme] body{padding:0 13px 90px!important}html[data-theme] .mhdr{height:61px}html[data-theme] nav.top-pages.bottom-pages{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;background:var(--bg)!important;border-top:1px solid var(--border-light)!important;z-index:60;justify-content:space-around;padding:7px 12px calc(7px + env(safe-area-inset-bottom))!important;gap:6px!important}html[data-theme] nav.top-pages.bottom-pages button{flex:1;flex-direction:column;gap:4px;font-size:11px!important;padding:7px 10px!important}html[data-theme] nav.top-pages.bottom-pages button svg{width:21px;height:21px}.studio-page-title{padding:2px 3px 4px}.studio-page-title p{font-size:12px}.studio-page-title h2{font-size:27px}.brand{font-size:19px}.brand-mark{width:30px;height:30px}#content{padding-top:5px}html[data-theme] .studio-grid>.p5-hero,html[data-theme] .studio-grid>.ledger-section,html[data-theme] .studio-detail>.ledger-section,html[data-theme] .compare-overview>.ledger-section,.year-chart-panel,.year-chart-panel+.year-chart-panel{padding:17px!important;border-radius:12px}html[data-theme] .studio-grid>.year-overview{padding:0!important}.p5-big{font-size:38px!important}.ledger-primary{padding:9px 11px;font-size:11px}html[data-theme] .p5-stats.income-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.p5-stats div{padding:12px 6px 0!important}.p5-stats div+div{padding-left:10px!important}.p5-stats strong{font-size:17px!important}.p5-stats span{font-size:11px!important}.lc-g span,.lc-x span,.timeline-axis span{font-size:9px!important}.year-overview>.ledger-heading{padding:0 3px;align-items:start}.ledger-heading h2{font-size:16px!important}.trend-heading{flex-wrap:wrap}.trend-heading .chart-mode-links{margin-left:0}.ledger-link{font-size:11px}.year-chart-panel h3{font-size:16px}.ledger-heading p{font-size:11px!important}.ledger-timeline{grid-template-columns:35px minmax(0,1fr)}.lc-key{font-size:10.5px}.ledger-section .lc-wrap{padding-top:7px!important}.lc-x span{white-space:nowrap}.lc-plot,.lc-x{margin-left:33px}.timeline-x{margin-left:0!important}.timeline-plot{margin-left:0!important}.mhdr-menu{right:13px!important}}
+<style id="ledgeon-clean-system">
+html[data-theme]{--canvas:#fff;--bg:#fff;--bg-subtle:#f5f5f9;--bg-hover:#ededf4;--border:#dddfe8;--border-light:#ebecf1;--ink:#222333;--ink-2:#45465a;--ink-3:#686b7c;--ink-4:#85889a;--accent:#6555c7;--accent-soft:#efedfc;--accent-strong:#4938a9;--chart-grid:#e9eaf0;--chart-spent:#e3a38a;--chart-remaining:#b8b6cc;--chart-cash:#ada0e9;--page-gutter:24px}
+html[data-theme][data-shade="dark"]{--canvas:#151620;--bg:#151620;--bg-subtle:#202231;--bg-hover:#292b3b;--border:#383a4a;--border-light:#292b3b;--ink:#f3f3fa;--ink-2:#c9c9d7;--ink-3:#a7a8bb;--ink-4:#9395aa;--accent:#ab9df4;--accent-soft:#2c2746;--accent-strong:#d4caff;--chart-grid:#303243;--chart-spent:#dc9c8a;--chart-remaining:#66657e;--chart-cash:#7565b1}
+html[data-theme="here-you-go"]{--canvas:#fff8fb;--bg:#fff8fb;--bg-subtle:#f9edf3;--bg-hover:#f5e3ec;--border:#e8d0dd;--border-light:#f0e0e8;--ink:#3a2230;--ink-2:#654b58;--ink-3:#846778;--ink-4:#9d8290;--accent:#227da7;--accent-strong:#135f84;--accent-soft:#e2f0f7;--chart-grid:#f0e0e8}
+html[data-theme],html[data-theme] body{background:var(--canvas)!important;line-height:1.45!important}
+html[data-theme] body{max-width:1040px!important;padding:0 32px 40px!important;margin:auto!important;min-height:100vh!important}
+html[data-theme] body .mhdr{display:flex;align-items:center;height:68px;gap:24px;padding:0!important;border-bottom:1px solid var(--border-light)!important;background:transparent!important;position:relative!important}
+.brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;letter-spacing:-.6px;white-space:nowrap}.brand-mark{display:grid;place-items:center;color:var(--accent);width:23px;height:25px}.brand-mark svg{width:22px;height:22px}
+html[data-theme] #mtitle{display:none!important}.mhdr-r{margin-left:auto}.mhdr-r::before{display:none!important;content:none!important}.mhdr-menu-btn{border:0!important;font-size:23px!important}.mhdr-menu{right:max(16px,calc((100vw - 976px)/2))!important;top:62px!important}
+html[data-theme] nav.top-pages.bottom-pages{position:static!important;transform:none!important;width:auto!important;background:none!important;border:0!important;box-shadow:none!important;display:flex!important;gap:20px;padding:0!important;backdrop-filter:none!important}
+html[data-theme] nav.top-pages.bottom-pages button{display:flex;flex-direction:row;align-items:center;gap:6px;padding:12px 0!important;font-size:13px!important;font-weight:550!important;white-space:nowrap;color:var(--ink-3)!important;background:none!important;border-radius:0!important}
+html[data-theme] nav.top-pages.bottom-pages button svg{display:none}html[data-theme] nav.top-pages.bottom-pages button.active{color:var(--accent)!important;font-weight:650!important}html[data-theme] nav.top-pages.bottom-pages button.active::after{display:block!important;height:2px!important;bottom:4px!important;background:var(--accent)}html[data-theme] nav.top-pages.bottom-pages button::before{display:none!important}
+#content{padding-top:20px;min-width:0}.studio-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 30px;align-items:start}.studio-grid>*{grid-column:1/-1;min-width:0}.studio-page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 20px}.studio-page-title h2{font-size:25px;font-weight:650;letter-spacing:-.8px;line-height:1.2;margin:0}
+html[data-theme] .studio-grid>.ledger-section,html[data-theme] .studio-grid>.p5-hero,html[data-theme] .studio-detail>.ledger-section,html[data-theme] .compare-overview>.ledger-section{margin:0!important;padding:22px 0!important;border:0!important;border-top:1px solid var(--border-light)!important;border-radius:0!important;background:none;box-shadow:none;min-width:0}
+html[data-theme] .studio-grid>.single-year-income,html[data-theme] .studio-grid>.p5-hero{border-top:0!important;padding-top:4px!important;padding-bottom:24px!important}
+html[data-theme] .p5-big{font-size:40px!important;font-weight:650!important;letter-spacing:-1.4px!important;line-height:1.15;color:var(--ink)!important}.p5-l{font-size:12px!important;color:var(--ink-3)!important}.p5-stats{display:grid!important;margin:19px 0 0!important;padding:13px 0 0!important;border-top:1px solid var(--border-light)!important;border-bottom:0!important;gap:10px}.p5-stats div,.p5-stats div+div{padding:0!important;border:0!important;min-width:0}.p5-stats span{font-size:11px!important;color:var(--ink-3)!important;white-space:normal!important;line-height:1.3}.p5-stats strong{display:block;font-size:17px!important;line-height:1.35!important;margin-top:5px!important;letter-spacing:-.4px;font-weight:650!important;white-space:nowrap}.clean-metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important}.ledger-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ledger-primary{border-radius:6px!important;padding:9px 13px!important;font-size:12px!important;background:var(--accent-soft)!important;color:var(--accent)!important;font-weight:650}.ledger-link,.back-btn,.sf-action{font-size:12px!important;font-weight:600;color:var(--accent)!important}.clean-footer{display:flex;justify-content:flex-end;margin-top:17px}.clean-footer button{min-height:34px}
+.ledger-heading,html[data-theme] #content .ledger-section .sh{padding:0!important;margin:0 0 15px!important;display:flex;align-items:center;gap:10px}.ledger-heading h2,html[data-theme] #content .ledger-section .sh h3{font-size:16px!important;font-weight:650!important;letter-spacing:-.25px!important;color:var(--ink)!important;text-transform:none!important}.sh .x{margin-left:auto}.sh .add{background:var(--accent-soft)!important;padding:6px 10px!important;border-radius:6px!important}.lc-key{font-size:12px;gap:8px 16px}.lc-key b{font-weight:650}.lc-g{border-top:1px solid var(--chart-grid)!important}.lc-zero{border-top-color:var(--border)!important}.lc-g span,.lc-x span,.timeline-axis span{color:var(--ink-3)!important;font-size:11px!important}.lc-plot path{stroke-width:2.3px}.ledger-bar{opacity:1;border-radius:3px 3px 0 0}.lc-wrap{padding:0!important}.combo-chart{height:clamp(225px,34vw,335px)!important}.combo-axis-titles{font-size:11px!important;margin-bottom:12px!important}.combo-bar{opacity:1!important}.combo-chart .lc-plot,.combo-chart .lc-x{margin-left:42px;margin-right:42px}.single-year-income .annual-heading{margin:0 0 22px!important}.annual-nav{border:0!important;background:var(--bg-subtle)!important;border-radius:7px!important}.annual-nav button{width:34px!important;height:34px!important}.annual-nav strong{font-size:13px!important}.combo-chart .lc-plot .lc-hit:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--border-light)}
+html[data-theme] #content .ledger-section .row.source-row{padding:13px 0!important;min-height:50px;gap:8px}.row .r-name{font-size:14px!important;font-weight:550!important}.row .r-amt{font-size:14px!important;font-weight:600!important}.row .r-meta{font-size:11px!important;color:var(--ink-3)!important}.row-chevron{font-size:17px!important}.ledger-section .row:last-child{border-bottom:0}.source-right{gap:10px}
+.expenses-overview>.expense-chart-panel{grid-column:1/7}.expenses-overview>.ledger-list{grid-column:7/-1}.clean-category{padding:0 0 15px}.clean-category>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px}.clean-category strong{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.clean-track{height:8px;margin-top:7px;background:var(--bg-subtle);border-radius:3px;overflow:hidden}.clean-track i{display:block;height:100%;border-radius:3px}
+.budget-overview>.spending-panel{grid-column:1/7}.budget-overview>.bills-panel{grid-column:7/-1}.budget-overview .studio-page-title .bx-nav{margin:0!important;border:0!important;padding:4px 6px!important;border-radius:6px;background:var(--bg-subtle);min-width:0;gap:6px}.bx-nav button{color:var(--accent)!important}.bx-sub{font-size:12px!important;margin-top:5px!important}.clean-allocation{height:10px;display:flex;overflow:hidden;border-radius:4px;margin-top:17px;gap:2px}.clean-allocation i{height:100%;display:block}.budget-summary-metrics{border-top:0!important;margin-top:9px!important;padding-top:0!important}.budget-summary-metrics div:nth-child(1) strong{color:var(--ink)}.budget-summary-metrics div:nth-child(2) strong{color:var(--accent)}.budget-summary-metrics div:nth-child(3) strong{color:var(--ink)}
+html[data-theme] .budget-section .bx-list,html[data-theme] .budget-section .bx-save,html[data-theme] .budget-section .bx-paid,html[data-theme] .budget-section .bx-sub-h,html[data-theme] .budget-section .cal2,html[data-theme] .budget-section .cal2-list{margin-left:0!important;margin-right:0!important}.budget-section .bx-save{padding:0 0 12px!important;background:none!important;border:0!important;border-radius:0!important}.budget-section .bx-save-top b{font-size:26px!important}.budget-section .bx-save-cap{font-size:11px!important;gap:8px}.budget-section .bx-meter{height:7px!important}.budget-section .bx-cat{padding:12px 0!important;min-height:0!important}.budget-section .bx-cat-meta{font-size:11px!important}.bx-cat-n,.bx-bill-n{font-size:13px!important}.bx-bill{padding:10px 0!important}.bx-log{font-size:11px!important}.calendar-section>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:15px;font-weight:650;padding:0 0 4px}.calendar-section>summary::-webkit-details-marker{display:none}.calendar-section[open]>summary>span{transform:rotate(90deg)}.calendar-section[open]>.sh{margin-top:16px!important}.calendar-section .sh h3{display:none}.calendar-section .cal2,.calendar-section .cal2-list{max-width:620px}.calendar-section .cal2-d{height:39px!important}
+.studio-detail,.compare-overview{display:grid;gap:0}.studio-detail>.detail-top,.compare-overview>.detail-top{padding:0 0 20px!important}.studio-detail>.p5-hero{margin:0!important;padding:0 0 24px!important}.source-delete{margin:0 0 20px!important;padding:14px 0!important;border-top:1px solid var(--border-light)}.source-delete summary{color:var(--ink-3);font-size:12px;cursor:pointer}.source-delete button{margin-top:12px;color:var(--negative)}
+.modal-c{border-radius:10px!important;box-shadow:0 15px 40px #0003!important}.modal-t{padding:16px 20px!important;font-size:16px!important;text-transform:none}.modal form{padding:16px 20px!important}.flbl{text-transform:none!important;letter-spacing:0!important;font-size:12px!important}.input,.select,textarea{min-height:40px;background:var(--bg-subtle)!important;border-radius:6px!important}.factions button{border-radius:6px!important}.factions button.primary{background:var(--accent)!important}.factions button.primary:hover{background:var(--accent-strong)!important}
+@media(max-width:700px){html[data-theme] body{padding:0 20px 86px!important}.studio-grid{gap:0}.expenses-overview>.expense-chart-panel,.expenses-overview>.ledger-list,.budget-overview>.spending-panel,.budget-overview>.bills-panel{grid-column:1/-1}.budget-overview .studio-page-title{flex-wrap:wrap}.studio-page-title{padding-bottom:17px}.studio-page-title h2{font-size:23px}.p5-big{font-size:35px!important}.clean-metrics{gap:8px!important}.p5-stats strong{font-size:15px!important}.p5-stats span{font-size:10.5px!important}.combo-chart{height:235px!important}.combo-chart .lc-plot,.combo-chart .lc-x{margin-left:33px;margin-right:33px}.combo-chart .lc-x span{font-size:9px!important}.lc-g span,.timeline-axis span{font-size:9px!important}.combo-axis-titles{font-size:10px!important}html[data-theme] nav.top-pages.bottom-pages{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;background:var(--bg)!important;border-top:1px solid var(--border-light)!important;z-index:60;justify-content:space-around;gap:0!important;padding:5px 16px calc(5px + env(safe-area-inset-bottom))!important}html[data-theme] nav.top-pages.bottom-pages button{flex:1;justify-content:center;padding:13px 0!important;font-size:13px!important;min-height:45px}html[data-theme] body .mhdr{height:55px}.brand{font-size:18px}#content{padding-top:18px}.mhdr-menu{right:14px!important;top:54px!important}.studio-detail>.detail-top,.compare-overview>.detail-top{padding-bottom:15px!important}}
+@media(max-width:380px){html[data-theme] body{padding-left:15px!important;padding-right:15px!important}.clean-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:11px!important}.combo-chart .lc-x span{font-size:8px!important}.budget-overview .studio-page-title .bx-nav{width:100%;justify-content:space-between}.p5-stats strong{font-size:14px!important}}
+</style>
+<style id="annual-chart-v5">
+.single-year-income .annual-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.annual-nav{display:flex;align-items:center;gap:4px;flex-shrink:0;border:1px solid var(--border);border-radius:9px;padding:2px;background:var(--bg-subtle)}
+.annual-nav strong{min-width:43px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;font-weight:650;color:var(--ink)}
+.annual-nav button{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;font-size:24px;line-height:1;color:var(--accent);font-weight:500}
+.annual-nav button:hover:not(:disabled){background:var(--accent-soft)}.annual-nav button:disabled{opacity:.28;cursor:default;color:var(--ink-4)}
+.annual-chart-summary{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 23px}.annual-chart-summary>div>span{display:block;color:var(--ink-3);font-size:11px;font-weight:500}.annual-chart-summary>div>strong{display:block;font-size:26px;letter-spacing:-.7px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}.annual-compare{font-weight:600;color:var(--accent);white-space:nowrap;padding:6px 0}.annual-compare span{font-size:17px;line-height:1;margin-left:3px}
+.single-year-income .combo-bar{opacity:1;background:var(--accent)!important;border-radius:3px 3px 0 0}.single-year-income .combo-bar-key{opacity:1;background:var(--accent)}.single-year-income .combo-line-key{border-color:var(--accent-strong)}.single-year-income .combo-chart .lc-plot path{stroke-width:2.8px}.single-year-income .combo-chart .lc-plot .annual-line-halo{stroke:var(--bg);stroke-width:5.6px}.single-year-income .combo-chart .lc-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent-strong)!important;box-shadow:0 0 0 1.5px var(--bg)}
+.single-year-income .combo-chart .lc-hit:hover,.single-year-income .combo-chart .lc-hit:focus-visible{background:transparent;opacity:1;box-shadow:inset 0 0 0 1px var(--border)}
+@media(max-width:600px){.annual-nav button{width:30px;height:32px}.annual-nav{gap:1px}.annual-nav strong{min-width:38px;font-size:12px}.single-year-income .annual-heading{gap:6px}.single-year-income .annual-heading p{max-width:165px}.annual-chart-summary>div>strong{font-size:23px}.single-year-income .combo-chart .lc-plot path{stroke-width:2.5px}.single-year-income .combo-chart .lc-plot .annual-line-halo{stroke-width:5px}}
 
+/* Final annual-control adjustments */
+main > *{animation:none!important}.budget-overview .studio-page-title .bx-nav{width:auto!important;flex:0 0 auto;min-width:132px!important;justify-content:space-between;margin:0!important}.budget-overview .studio-page-title{flex-wrap:nowrap!important}.budget-overview .studio-page-title .bx-nav>span{margin:0!important;font-size:12px;white-space:nowrap}.budget-overview .studio-page-title .bx-nav>button{width:30px;min-height:34px}.clean-metrics span{min-height:15px}.clean-metrics strong{white-space:normal;overflow-wrap:anywhere}.clean-footer{margin-top:7px}.clean-footer button{min-height:28px}.budget-overview .p5-big{font-variant-numeric:tabular-nums}
+
+.single-year-income .annual-heading{align-items:flex-start!important}.single-year-income .combo-chart .lc-plot .annual-line-halo{stroke:var(--bg);stroke-width:5px}.single-year-income .combo-chart .lc-plot path{stroke-width:2.4px}.single-year-income .annual-nav strong{min-width:40px}.chart-empty,.empty{border:0!important;padding:24px 0!important;text-align:center;color:var(--ink-3);font-size:12px}.budget-overview .p5-big[style]{color:var(--negative)!important}
 </style>
 </head>
 
@@ -4391,12 +4410,12 @@ html[data-theme] #content .ledger-section .row.source-row{padding:15px 0!importa
     <button class="mhdr-menu-btn" data-action="toggle-menu" aria-label="Menu">⋯</button>
   </div>
 </header>
-<div class="mhdr-menu" id="header-menu" hidden>
+<div class="mhdr-menu" id="header-menu" hidden><div class="menu-label">Preview · local data</div>
   <div class="menu-section">
     <div class="theme-grid">
       <button data-action="set-theme" data-theme-name="light">Light</button>
       <button data-action="set-theme" data-theme-name="dark">Dark</button>
-      <button data-action="set-theme" data-theme-name="here-you-go">Here you go</button>
+      <button data-action="set-theme" data-theme-name="here-you-go">Coastal</button>
     </div>
   </div>
 
@@ -4411,7 +4430,7 @@ html[data-theme] #content .ledger-section .row.source-row{padding:15px 0!importa
 
   <div class="menu-divider"></div>
 
-  <button class="danger menu-action" data-action="reset"><span>Reset everything</span></button>
+  <button class="danger menu-action" data-action="reset"><span>Reset data</span></button>
 </div>
 
 <main id="content"></main>
@@ -5700,7 +5719,7 @@ function buildSourceLine(entries) {
   if(!pts.length)return '';
   const every=Math.max(1,Math.ceil(pts.length/10));
   const list=pts.map((x,k)=>({...x,tipLabel:exactDate(x.date),label:k%every===0||k===pts.length-1?shortDate(x.date):''}));
-  return `<section class="ledger-section"><div class="ledger-heading"><div><h2>Paycheck history</h2><p>Recorded take-home income · cash included</p></div></div><div class="lc-key"><span><i style="background:var(--accent)"></i>Paycheck</span></div><div class="lc-wrap">${ledgerTimelineChart(list,{height:238,bar:false,minColumn:34})}</div></section>`;
+  return `<section class="ledger-section"><div class="ledger-heading"><div><h2>Paychecks</h2></div></div><div class="lc-wrap">${ledgerTimelineChart(list,{height:238,bar:true,minColumn:34})}</div></section>`;
 }
 
 function renderSourceDetail(sourceName) {
@@ -5747,8 +5766,7 @@ function renderSourceDetail(sourceName) {
   const hero = `<div class="detail-top">
       <button class="back-btn" data-action="close-source-detail">← Income</button>
     </div>
-    <div class="p5-hero src-hero"><div class="p5-l">${escHTML(sourceName)}</div><div class="p5-big">${fmtMoney(total, {round:true})}</div>
-    <div class="x5-s src-sub">${[heroSub, [fmtMoney(avgPaycheck,{round:true})+' avg', avgMonthlyTakeHome===null?'':fmtMoney(avgMonthlyTakeHome,{round:true})+'/mo', totalHours>0?'$'+avgHourly.toFixed(2)+'/hr':'', totalCash>0?fmtMoney(totalCash,{round:true})+' cash ('+(totalCash/total*100).toFixed(0)+'%)':''].filter(Boolean).map(t=>`<span class="nw">${t}</span>`).join(' · ')].filter(Boolean).join('<br>')}</div></div>`;
+    <div class="p5-hero src-hero"><div class="p5-l">${escHTML(sourceName)} · All paychecks</div><div class="p5-big">${fmtMoney(total,{round:true})}</div><div class="p5-stats clean-metrics">${[['Avg. paycheck',fmtMoney(avgPaycheck,{round:true})],['Hours',totalHours?fmtHM(totalHours):'—'],['Hourly rate',totalHours?'$'+avgHourly.toFixed(2):'—'],['Cash',fmtMoney(totalCash,{round:true})]].map(([l,v])=>`<div><span>${l}</span><strong>${v}</strong></div>`).join('')}</div></div>`;
   const rows = entries.map(i => {
     const amt = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
     const hrs = Number(i.hours) || 0;
@@ -5783,85 +5801,28 @@ function renderSourceDetail(sourceName) {
     <section class="ledger-section ledger-list">${sh('Paystubs', {
       add: { action: 'open-modal', type: 'income', label: '+ Add', source: sourceName }
     })}
-    ${rows}</section><div class="source-delete"><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete income source</button><p>Removes this source and all ${entries.length} recorded paychecks.</p></div></section>`;
+    ${rows}</section><details class="source-delete"><summary>Manage source</summary><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete source and paychecks</button></details></section>`;
 }
 
 function renderIncome() {
   if (sourceDetailView) return renderSourceDetail(sourceDetailView);
   if (incomeChartsView) return renderChartsTab();
 
-  const stats = getIncomeStats();
   const nowD = new Date();
-
-  const curMonthStats = getMonthlyStats(nowD.getFullYear(), nowD.getMonth());
-
-  const sourceGroups = {};
-  for (const i of state.income) {
-    const amt = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
-    const hrs = Number(i.hours) || 0;
-    const key = i.source || 'Unknown';
-
-    if (!sourceGroups[key]) {
-      sourceGroups[key] = {
-        total: 0,
-        hours: 0,
-        count: 0,
-        freqSet: new Set(),
-        lastDate: '',
-        years: new Set()
-      };
-    }
-
-    const g = sourceGroups[key];
-    g.total += amt;
-    g.hours += hrs;
-    g.count++;
-    g.freqSet.add(i.frequency || 'once');
-
-    const d = i.receivedAt || i.createdAt || '';
-    if (d > g.lastDate) g.lastDate = d;
-    if (d) g.years.add(String(d).slice(0, 4));
+  const years = mainIncomeYears();
+  const year = years.includes(selectedIncomeYear) ? selectedIncomeYear : nowD.getFullYear();
+  const entries = state.income.filter(i=>paycheckDate(i).slice(0,4)===String(year));
+  const groups = new Map();
+  for(const i of entries){
+    const name=i.source||'Unknown',date=paycheckDate(i),g=groups.get(name)||{name,total:0,count:0,lastDate:''};
+    g.total+=moneyValue(i.amount);g.count++;if(date>g.lastDate)g.lastDate=date;groups.set(name,g);
   }
-
-  const groupedSources = Object.keys(sourceGroups)
-    .map(name => ({ name, ...sourceGroups[name] }))
-    .sort((a, b) => b.lastDate.localeCompare(a.lastDate));
-
-  let sourcesHTML;
-  if (groupedSources.length === 0) {
-    sourcesHTML = `<div class="empty"><span class="lnk" data-action="open-modal" data-type="income">Add your first income source</span></div>`;
-  } else {
-    sourcesHTML = groupedSources.map(g => {
-      const metaParts = [
-        `${g.count} payment${g.count === 1 ? '' : 's'}`,
-        `${fmtMoney(g.total / Math.max(1, g.count))} avg`
-      ];
-
-      if (g.years.size === 1 && [...g.years][0] !== String(nowD.getFullYear())) {
-        metaParts.push([...g.years][0]);
-      }
-
-      return `<div class="row clickable source-row" data-action="view-source" data-source="${escHTML(g.name)}">
-        <div>
-          <div class="r-name">${escHTML(g.name)}</div>
-          <div class="r-meta">${metaParts.join(' · ')}</div>
-        </div>
-        <div class="source-right">
-          <span class="r-amt pos">${fmtMoney(g.total)}</span>
-          <span class="row-chevron">›</span>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  const yr = String(nowD.getFullYear());
-  const cash = state.income.filter(i => paycheckDate(i).slice(0,4) === yr).reduce((n,i) => n + incomeCashAmount(i),0);
-  const incHead = `<div class="p5-hero income-hero"><div class="income-lead"><div><div class="p5-l">${yr} · Year to date</div><div class="p5-big">${fmtMoney(stats.ytdIncome,{round:true})}</div></div><button class="ledger-primary" data-action="open-modal" data-type="income">+ Add income</button></div>
-    <div class="p5-stats income-metrics"><div><span>This month</span><strong>${fmtMoney(curMonthStats.income,{round:true})}</strong></div><div><span>Monthly average</span><strong>${fmtMoney(stats.ytdAvgMonthly,{round:true})}</strong></div><div><span>Hours worked</span><strong>${stats.ytdHours > 0 ? Number(stats.ytdHours.toFixed(1)).toLocaleString()+'h' : '—'}</strong></div><div><span>Hourly rate</span><strong class="metric-accent">${stats.ytdHours > 0 ? '$'+stats.ytdHourly.toFixed(2) : '—'}</strong></div><div><span>Cash income</span><strong>${fmtMoney(cash,{round:true})}</strong></div></div></div>`;
-  return `<section class="income-overview studio-grid"><div class="studio-page-title"><div><span class="studio-kicker">FINANCIAL OVERVIEW</span><h2>Income</h2><p>Track what you earn and how it changes over time.</p></div></div>${incHead}
-    ${renderYearOverview()}
-    <section class="ledger-section income-sources">${sh('Income sources',{add:{action:'open-modal',type:'income',label:'+ Add'}})}${sourcesHTML}</section></section>`;
+  const sourcesHTML=[...groups.values()].sort((a,b)=>b.lastDate.localeCompare(a.lastDate)).map(g=>`<div class="row clickable source-row" data-action="view-source" data-source="${escHTML(g.name)}"><div><div class="r-name">${escHTML(g.name)}</div><div class="r-meta">${g.count} payment${g.count===1?'':'s'}</div></div><div class="source-right"><span class="r-amt">${fmtMoney(g.total)}</span><span class="row-chevron">›</span></div></div>`).join('')||'<div class="empty">No income sources for this year.</div>';
+  return `<section class="income-overview studio-grid"><div class="studio-page-title"><h2>Income</h2><button class="ledger-primary" data-action="open-modal" data-type="income">+ Add income</button></div>
+    ${renderMainYearOverview()}
+    <section class="ledger-section income-sources">${sh('Income sources',{meta:String(year)})}${sourcesHTML}</section></section>`;
 }
+
 
 // ──── Render: expenses ─────────────────────────────────────
 function buildExpensePieChart(total, catData, incomeBasis, options = {}) {
@@ -6037,7 +5998,7 @@ function renderExpenses() {
 
       return `<div class="row clickable source-row" data-action="edit" data-type="expenses" data-id="${b.id}">
         <div>
-          <div class="r-name"><i class="cat-dot" style="background:${catColors[b.category||'other']||'var(--ink-4)'}"></i>${escHTML(b.name)}</div>
+          <div class="r-name">${escHTML(b.name)}</div>
           <div class="r-meta">${meta}</div>
         </div>
         <div class="source-right">
@@ -6048,12 +6009,12 @@ function renderExpenses() {
     }).join('');
   }
 
-  const categoryRows=catData.map(c=>({label:cap(c.label),tipLabel:cap(c.label),income:c.total,color:catColors[c.cat]||'var(--accent)'}));
-  const expenseGraph=categoryRows.length?ledgerTimelineChart(categoryRows,{height:260,bar:true,minColumn:88}):'<div class="chart-empty">No recurring expenses yet</div>';
-  return `<section class="expenses-overview studio-grid"><div class="studio-page-title"><div><span class="studio-kicker">MONTHLY COMMITMENTS</span><h2>Expenses</h2><p>Recurring costs and where your income goes.</p></div></div><div class="p5-hero"><div class="income-lead"><div><div class="p5-l">Recurring monthly expenses</div><div class="p5-big">${fmtMoney(recurringMonthly,{round:true})}</div></div><button class="ledger-primary" data-action="open-modal" data-type="expenses">+ Add expense</button></div><div class="p5-stats ledger-metrics"><div><span>Estimated monthly income</span><strong>${ytdMonthlyIncome>0?fmtMoney(ytdMonthlyIncome,{round:true}):'—'}</strong></div><div><span>Share of income</span><strong>${ytdMonthlyIncome>0?expensePctIncome.toFixed(0)+'%':'—'}</strong></div><div><span>${avail<0?'Over income':'Left after bills'}</span><strong class="${avail<0?'negative':'metric-accent'}">${ytdMonthlyIncome>0?fmtMoney(Math.abs(avail),{round:true}):'—'}</strong></div></div></div>
-    <section class="ledger-section expense-chart-panel"><div class="ledger-heading"><div><h2>Expense breakdown</h2><p>Monthly equivalent by category</p></div></div>${expenseGraph}</section>
-    <section class="ledger-section ledger-list">${sh('Expenses',{add:{action:'open-modal',type:'expenses',label:'+ Add'}})}${rowsHTML}</section></section>`;
+  const maxCat=Math.max(1,...catData.map(c=>c.total));
+  const expenseGraph=catData.length?`<div class="clean-breakdown">${catData.map(c=>`<div class="clean-category"><div><span>${escHTML(cap(c.label))}</span><strong>${fmtMoney(c.total,{round:true})}</strong></div><div class="clean-track"><i style="width:${c.total/maxCat*100}%;background:var(--accent)"></i></div></div>`).join('')}</div>`:'<div class="chart-empty">No recurring expenses.</div>';
+  return `<section class="expenses-overview studio-grid"><div class="studio-page-title"><h2>Expenses</h2><button class="ledger-primary" data-action="open-modal" data-type="expenses">+ Add expense</button></div><div class="p5-hero"><div class="p5-l">Monthly bills</div><div class="p5-big">${fmtMoney(recurringMonthly,{round:true})}</div><div class="p5-stats ledger-metrics"><div><span>Est. income</span><strong>${ytdMonthlyIncome>0?fmtMoney(ytdMonthlyIncome,{round:true}):'—'}</strong></div><div><span>% of income</span><strong>${ytdMonthlyIncome>0?expensePctIncome.toFixed(0)+'%':'—'}</strong></div><div><span>${avail<0?'Over income':'After bills'}</span><strong class="${avail<0?'negative':'metric-accent'}">${ytdMonthlyIncome>0?fmtMoney(Math.abs(avail),{round:true}):'—'}</strong></div></div></div>
+  <section class="ledger-section expense-chart-panel"><div class="ledger-heading"><h2>By category</h2></div>${expenseGraph}</section><section class="ledger-section ledger-list">${sh('Bills')}${rowsHTML}</section></section>`;
 }
+
 
 function buildPieChart(incTot, catData, savings, net) {
   if (incTot <= 0) {
@@ -6616,35 +6577,38 @@ function renderBudget() {
  const overTargets=roundCash(Object.values(tracking.targets).reduce((sum,v)=>sum+v,0)-spendBudget);
  const have=p.savedTotal, need=Math.max(0,roundCash(p.target-p.paidTotal)), behind=roundCash(need-have);
  const fmt=v=>fmtMoney(v,{round:true});
- const nav=`<div class="pc-switch pc-check bx-nav"><button data-action="check-newer" aria-label="Newer paycheck"${pos===0?' disabled':''}>‹</button><span><strong>${escHTML(shortDate(paycheckDate(p.check)))} paycheck</strong> · ${fmt(p.available)}</span><button data-action="check-older" aria-label="Older paycheck"${pos>=el.length-1?' disabled':''}>›</button></div>`;
+ const nav=`<div class="pc-switch pc-check bx-nav"><button data-action="check-newer" aria-label="Newer paycheck"${pos===0?' disabled':''}>‹</button><span><strong>${escHTML(shortDate(paycheckDate(p.check)))}</strong></span><button data-action="check-older" aria-label="Older paycheck"${pos>=el.length-1?' disabled':''}>›</button></div>`;
  const hero=`<div class="p5-hero bx-hero"><div class="p5-l">Left to spend</div><div class="p5-big"${afterBills<0?' style="color:var(--negative)"':''}>${afterBills<0?'−':''}${fmt(Math.abs(afterBills))}</div>
-   <div class="bx-sub">${afterBills<0?'Over budget':''}${end?`${afterBills<0?' · ':''}${daysLeft===null?'Ended':'Until'} ${escHTML(end.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}${daysLeft!==null?` · ${daysLeft} day${daysLeft===1?'':'s'} left`:''}`:''}</div>
+   <div class="bx-sub">${afterBills<0?'Over budget':''}${end?`${afterBills<0?' · ':''}${daysLeft===null?'Ended':'Until'} ${escHTML(end.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}`:''}</div>
    <div class="p5-stats ledger-metrics">
      <div><span>Paycheck</span><strong>${fmt(p.available)}</strong></div>
      <div><span>Bills</span><strong>−${fmt(p.suggested)}</strong></div>
      <div><span>Spent</span><strong>${tracking.total>0?'−':''}${fmt(tracking.total)}</strong></div>
    </div></div>`;
- const spending=`<section class="ledger-section budget-section spending-panel"><div class="ledger-heading"><div><h2>Spending</h2><p>Actual spending against each paycheck target · select a category to log</p></div></div><div class="bx-list">${categories.map(({key,label})=>{const t=tracking.targets[key],sp=tracking.spent[key],left=roundCash(t-sp),pct=t>0?Math.min(100,sp/t*100):sp>0?100:0;return `<button class="bx-cat" data-action="open-spending" data-category="${key}" aria-label="Log ${escHTML(label)} spending">
+ const spending=`<section class="ledger-section budget-section spending-panel"><div class="ledger-heading"><div><h2>Spending</h2></div></div><div class="bx-list">${categories.map(({key,label})=>{const t=tracking.targets[key],sp=tracking.spent[key],left=roundCash(t-sp),pct=t>0?Math.min(100,sp/t*100):sp>0?100:0;return `<button class="bx-cat" data-action="open-spending" data-category="${key}" aria-label="Log ${escHTML(label)} spending">
      <span class="bx-cat-top"><i style="background:${colors[key]}"></i><span class="bx-cat-n">${escHTML(label)}</span><span class="bx-cat-v${left<0?' neg':''}">${left<0?'−':''}${fmt(Math.abs(left))} <small>${left<0?'over':'left'}</small></span></span>
-     <span class="bx-cat-meta"><span>${sp>0?`${fmt(sp)} spent of ${fmt(t)}`:`${fmt(t)} budgeted`}</span><span class="bx-log">Log</span></span>
+     <span class="bx-cat-meta"><span>${sp>0?`${fmt(sp)} spent of ${fmt(t)}`:`${fmt(t)} budgeted`}</span><span class="bx-log">+ Log</span></span>
      <span class="bx-meter"><span style="width:${pct}%;background:${left<0?'var(--negative)':colors[key]}"></span></span></button>`;}).join('')}</div>
-   ${overTargets>0.01?`<p class="bx-alert">Categories add up to ${fmt(overTargets)} more than this paycheck's spending money.</p>`:''}</section>`;
+   ${overTargets>0.01?`<p class="bx-alert">Targets exceed available spending by ${fmt(overTargets)}.</p>`:''}</section>`;
  const billRow=b=>`<div class="bx-bill"><div class="bx-bill-l"><span class="bx-bill-n">${escHTML(b.name)}</span><span class="bx-bill-m${b.dueDate&&b.dueDate<isoDate(todayStart())?' late':''}">${b.dueDate?`${escHTML(daysUntil(b.dueDate))} · ${escHTML(shortDate(b.dueDate))}`:'No due date'}</span></div><b>${fmt(monthlyEq(moneyValue(b.amount),b.recurring))}</b><button class="bx-btn" data-action="pay-bill" data-budget-month="${p.month}" data-due-date="${escHTML(b.dueDate||'')}" data-id="${escHTML(b.id)}" aria-label="Mark ${escHTML(b.name)} paid">Paid</button></div>`;
  const paidRow=b=>`<div class="bx-bill is-paid"><div class="bx-bill-l"><span class="bx-bill-n">${escHTML(b.name)}</span><span class="bx-bill-m">Next due ${escHTML(daysUntil(b.dueDate).replace(/^In /,'in '))}</span></div><b>${fmt(monthlyEq(moneyValue(b.amount),b.recurring))}</b><button class="bx-btn ghost" data-action="undo-bill" data-id="${escHTML(lastPayment(b).id)}" aria-label="Undo ${escHTML(b.name)} payment">Undo</button></div>`;
  const bills=`<section class="ledger-section budget-section bills-panel"><div class="sh"><h3>Bills</h3><span class="bx-acts"><button class="sf-action" data-action="open-bill-entry">+ Add</button><button class="sf-action" data-action="open-bill-balance">Adjust</button></span></div>
    <div class="bx-save">
      <div class="bx-save-top"><div><span class="bx-save-l">Saved for bills</span><b>${fmt(have)}</b></div><div class="bx-status ${behind>0.5?'warn':'ok'}">${behind>0.5?`${fmt(behind)} behind`:'On track'}</div></div>
      <div class="bx-meter big"><span style="width:${need>0?Math.min(100,have/need*100):100}%"></span></div>
-     <div class="bx-save-cap"><span>Should have ${fmt(need)} by now</span><span>Set aside ${fmt(p.suggested)} / paycheck</span></div>
+     <div class="bx-save-cap"><span>Target ${fmt(need)}</span><span>${fmt(p.suggested)} / paycheck</span></div>
    </div>
    <div class="bx-sub-h">Due next</div>
    <div class="bx-list">${unpaidBills.map(billRow).join('')||'<div class="bx-empty">Nothing left to pay this cycle</div>'}</div>
    ${paidBills.length?`<details class="bx-paid"${budgetPaidOpen?' open':''} ontoggle="budgetPaidOpen=this.open"><summary><span>Paid this paycheck</span><span>${paidBills.length} · ${fmt(paidBills.reduce((n,b)=>n+monthlyEq(moneyValue(b.amount),b.recurring),0))}</span></summary><div class="bx-list">${paidBills.map(paidRow).join('')}</div></details>`:''}</section>`;
- const allocationParts=[{label:'Bills',amount:Math.max(0,p.suggested),color:'var(--accent)'},{label:'Spent',amount:Math.max(0,tracking.total),color:'#e0893a'},{label:'Left to spend',amount:Math.max(0,afterBills),color:'var(--positive)'}];
+ const allocationParts=[{label:'Bills',amount:Math.max(0,p.suggested),color:'var(--accent)'},{label:'Spent',amount:Math.max(0,tracking.total),color:'var(--chart-spent)'},{label:'Left',amount:Math.max(0,afterBills),color:'var(--chart-remaining)'}];
  const allocationTotal=Math.max(1,allocationParts.reduce((n,x)=>n+x.amount,0));
- const allocation=`<section class="ledger-section allocation-panel"><div class="ledger-heading"><div><h2>Paycheck allocation</h2><p>Money reserved, spent and remaining${afterBills<0?' · over budget':''}</p></div></div><div class="lc-key">${allocationParts.map(x=>`<span><i style="background:${x.color}"></i>${x.label} <b>${fmt(x.amount)}</b></span>`).join('')}</div>${ledgerTimelineChart(allocationParts.map(x=>({label:x.label,tipLabel:x.label,income:x.amount,color:x.color})),{height:238,bar:true,minColumn:90})}</section>`;
- return `<div class="bx budget-overview studio-grid"><div class="studio-page-title"><div><span class="studio-kicker">PAYCHECK PLANNING</span><h2>Budget</h2><p>Manage this paycheck, spending and upcoming bills.</p></div>${nav}</div>${hero}${allocation}${spending}${bills}<section class="ledger-section budget-section calendar-section">${renderMiniCalendar()}</section></div>`;
+ const strip=`<div class="clean-allocation" role="img" aria-label="${escHTML(allocationParts.map(x=>x.label+' '+fmt(x.amount)).join(', '))}">${allocationParts.map(x=>`<i style="width:${x.amount/allocationTotal*100}%;background:${x.color}"></i>`).join('')}</div>`;
+ const summary=hero.replace('<div class="p5-stats ledger-metrics">',strip+'<div class="p5-stats ledger-metrics budget-summary-metrics">');
+ return `<div class="bx budget-overview studio-grid"><div class="studio-page-title"><h2>Budget</h2>${nav}</div>${summary}${spending}${bills}<details class="ledger-section budget-section calendar-section"${cleanCalendarOpen?' open':''} ontoggle="cleanCalendarOpen=this.open"><summary>Calendar <span aria-hidden="true">›</span></summary>${renderMiniCalendar()}</details></div>`;
 }
+let cleanCalendarOpen=false;
+
 
 function renderBudgetSpendingDetail() {
   const now = new Date();
@@ -6891,6 +6855,7 @@ function renderMiniCalendar() {
 
 // ──── Compare view: this year vs earlier years, built from the same chart parts as Income ────
 let incomeChartsView = false;
+let selectedIncomeYear = null;
 function chartPalette() {
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
   return [v('--accent') || '#4f46e5', '#e0893a', v('--positive') || '#15803d', '#d9534a', '#2f7fc4', '#a16207', v('--ink-3') || '#79746a', '#be185d'];
@@ -6932,13 +6897,36 @@ function runningYearValues(g) {
 function chartLegend(series, totals=false) {
   return `<div class="lc-key${totals?' year-key':''}">${series.map(x => `<span><i style="background:${x.color}"></i>${escHTML(x.label)}${totals?` <b>${fmtMoney(x.months.reduce((n,v)=>n+(v??0),0),{round:true})}</b>`:''}</span>`).join('')}</div>`;
 }
-function renderYearOverview() {
-  const series = yearlyChartSeries();
-  return `<section class="ledger-section income-combined"><div class="ledger-heading"><div><h2>Income across years</h2><p>Monthly earnings and running totals · including recorded cash</p></div></div>
-    ${series.length ? combinedIncomeChart(series) : '<div class="chart-empty">Add income to see your yearly comparison.</div>'}</section>`;
+// The dashboard displays exactly one year; the comparison page retains all years.
+function mainIncomeYears() {
+  const current = new Date().getFullYear();
+  return [...new Set([current, ...yearlyChartSeries().map(g=>Number(g.year)).filter(y=>y<=current)])].sort((a,b)=>a-b);
 }
+function renderMainYearOverview() {
+  const years=mainIncomeYears(),current=new Date().getFullYear();
+  const year=years.includes(selectedIncomeYear)?selectedIncomeYear:current,index=years.indexOf(year);
+  const group=yearlyChartSeries().find(g=>Number(g.year)===year);
+  const series=group?[{...group,color:'var(--accent)'}]:[];
+  const values=group?group.months.filter(v=>v!==null):[];
+  const total=roundCash(values.reduce((n,v)=>n+v,0));
+  const entries=state.income.filter(i=>paycheckDate(i).slice(0,4)===String(year));
+  const hours=entries.reduce((n,i)=>n+(Number(i.hours)||0),0);
+  const cash=entries.reduce((n,i)=>n+incomeCashAmount(i),0);
+  const hourlyEntries=entries.filter(i=>Number(i.hours)>0);
+  const hourly=hours>0?hourlyEntries.reduce((n,i)=>n+moneyValue(i.amount),0)/hours:0;
+  const avg=values.length?total/values.length:0;
+  const metrics=[['Monthly avg.',values.length?fmtMoney(avg,{round:true}):'—'],['Hours',hours?Number(hours.toFixed(1)).toLocaleString()+'h':'—'],['Hourly rate',hours?'$'+hourly.toFixed(2):'—'],['Cash',fmtMoney(cash,{round:true})]];
+  return `<section class="ledger-section income-combined single-year-income"><div class="annual-heading"><div><div class="p5-l">${year===current?'Year to date':'Annual income'}</div><div class="p5-big">${fmtMoney(total,{round:true})}</div></div><div class="annual-nav" role="group" aria-label="Income year"><button data-action="income-year" data-step="-1" aria-label="Previous year" ${index===0?'disabled':''}>‹</button><strong aria-live="polite">${year}</strong><button data-action="income-year" data-step="1" aria-label="Next year" ${index===years.length-1?'disabled':''}>›</button></div></div>
+  ${series.length?combinedIncomeChart(series,{single:true}):'<div class="chart-empty">No income recorded.</div>'}
+  <div class="p5-stats clean-metrics">${metrics.map(([label,value])=>`<div><span${label==='Monthly avg.'?' title="Average of months with recorded income"':''}>${label}</span><strong>${value}</strong></div>`).join('')}</div><div class="clean-footer"><button class="ledger-link" data-action="open-charts">Compare years <span aria-hidden="true">›</span></button></div></section>`;
+}
+function renderYearOverview() {
+  const series=yearlyChartSeries();
+  return `<section class="ledger-section income-combined"><div class="ledger-heading"><h2>Annual comparison</h2></div>${series.length?combinedIncomeChart(series):'<div class="chart-empty">No income recorded.</div>'}</section>`;
+}
+
 // Independent dollar scales, sharing a zero baseline and grid rows.
-function combinedIncomeChart(series) {
+function combinedIncomeChart(series, {single=false}={}) {
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const running=series.map(g=>({...g,values:runningYearValues(g)}));
   const monthlyValues=series.flatMap(g=>g.months.filter(Number.isFinite));
@@ -6956,14 +6944,14 @@ function combinedIncomeChart(series) {
   const X=m=>(m+.5)/12*100;
   const moneyTick=v=>(v<0?'−':'')+'$'+(Math.abs(v)>=1000?Number((Math.abs(v)/1000).toFixed(2))+'k':Number(Math.abs(v).toFixed(2)));
   const grid=left.ticks.map((v,k)=>`<div class="lc-g${v===0?' lc-zero':''}" style="top:${k*25}%"><span>${moneyTick(v)}</span><span class="combo-right-tick">${moneyTick(right.ticks[k])}</span></div>`).join('');
-  const groupWidth=100/12*.79,slot=groupWidth/series.length,barWidth=slot*.86;
+  const groupWidth=100/12*.79,slot=groupWidth/series.length,barWidth=single?100/12*.60:slot*.86;
   const bars=series.map((g,j)=>g.months.map((v,m)=>{
     if(v==null||v===0)return '';
     const x=X(m)-groupWidth/2+(j+.5)*slot;
     const zero=right.Y(0), y=right.Y(v);
     return `<i class="combo-bar" style="left:${x}%;width:${barWidth}%;top:${Math.min(zero,y)}%;height:${Math.abs(zero-y)}%;background:${g.color}"></i>`;
   }).join('')).join('');
-  const paths=running.map(g=>{let d='',pen=false;g.values.forEach((v,m)=>{if(v==null){pen=false;return;}d+=`${pen?'L':'M'}${X(m).toFixed(4)},${left.Y(v).toFixed(4)} `;pen=true;});return `<path d="${d}" style="stroke:${g.color}"></path>`;}).join('');
+  const paths=running.map(g=>{let d='',pen=false;g.values.forEach((v,m)=>{if(v==null){pen=false;return;}d+=`${pen?'L':'M'}${X(m).toFixed(4)},${left.Y(v).toFixed(4)} `;pen=true;});return `${single?`<path class="annual-line-halo" d="${d}"></path>`:''}<path d="${d}" style="stroke:${single?'var(--accent-strong)':g.color}"></path>`;}).join('');
   const dots=running.map(g=>g.values.map((v,m)=>v==null?'':`<i class="lc-dot" style="left:${X(m)}%;top:${left.Y(v)}%;background:${g.color}"></i>`).join('')).join('');
   const hits=months.map((name,m)=>{
     const rows=running.filter(g=>g.months[m]!=null||g.values[m]!=null);
@@ -6971,7 +6959,7 @@ function combinedIncomeChart(series) {
     const aria=rows.map(g=>g.label+' monthly '+(g.months[m]==null?'not recorded':fmtMoney(g.months[m]))+', running total '+(g.values[m]==null?'not recorded':fmtMoney(g.values[m]))).join('; ');
     return rows.length?`<div class="lc-hit" tabindex="0" style="left:${m/12*100}%" aria-label="${name}: ${escHTML(aria)}" data-label="${name}" data-amount="1" data-tip="${escHTML(tip)}"></div>`:'';
   }).join('');
-  return `${chartLegend(series,true)}<div class="combo-axis-titles"><span><i class="combo-line-key"></i>Running total</span><span><i class="combo-bar-key"></i>Monthly income</span></div><div class="lc combo-chart" role="group" aria-label="Annual running totals on left axis and monthly income bars on right axis"><div class="lc-plot">${grid}${bars}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${dots}${hits}</div><div class="lc-x">${months.map(n=>`<span title="${n}">${n}</span>`).join('')}</div></div>`;
+  return `${single?'':chartLegend(series,true)}<div class="combo-axis-titles"><span><i class="combo-line-key"></i>Running total</span><span><i class="combo-bar-key"></i>Monthly</span></div><div class="lc combo-chart" role="group" aria-label="Annual running totals on left axis and monthly income bars on right axis"><div class="lc-plot">${grid}${bars}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${dots}${hits}</div><div class="lc-x">${months.map(n=>`<span title="${n}">${n}</span>`).join('')}</div></div>`;
 }
 // One chart scale and plot vocabulary for comparisons, trend and source history.
 function ledgerScale(values) {
@@ -7366,6 +7354,12 @@ document.addEventListener('click', e => {
   if (act === 'goto') { currentTab = btn.dataset.tab; appStorage.setItem(TAB_KEY, currentTab); render(); }
   else if (act === 'view-source') { sourceDetailView = btn.dataset.source; render(); }
   else if (act === 'close-source-detail') { sourceDetailView = null; render(); }
+  else if (act === 'income-year') {
+    const years=mainIncomeYears(), current=new Date().getFullYear();
+    const year=years.includes(selectedIncomeYear)?selectedIncomeYear:current;
+    const next=years[years.indexOf(year)+Number(btn.dataset.step)];
+    if(next!==undefined){selectedIncomeYear=next; const sy=window.scrollY; hideBarTooltip(); render(); window.scrollTo({top:sy,behavior:'instant'});}
+  }
   else if (act === 'open-charts') { incomeChartsView = true; render(); }
   else if (act === 'close-charts') { incomeChartsView = false; render(); }
   else if (act === 'view-budget-log') { budgetLogView = true; render(); }
