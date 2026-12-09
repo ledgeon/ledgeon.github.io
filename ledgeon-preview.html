@@ -12,22 +12,23 @@
 <link rel="icon" type="image/png" href="icon.png">
 <script>
 // Preview: read existing Ledgeon data, but save changes only to the preview namespace.
+document.documentElement.setAttribute("data-preview","true");
 const previewStorage = {
   getItem(key) {
     if (key === 'ledgeon-sync-config') return null;
     try {
-      const value = localStorage.getItem('ledgeon-preview-v7:' + key);
+      const value = localStorage.getItem('ledgeon-preview-v8:' + key);
       return value === null ? localStorage.getItem(key) : value;
     } catch { return null; }
   },
   setItem(key, value) {
-    if (key !== 'ledgeon-sync-config') localStorage.setItem('ledgeon-preview-v7:' + key, String(value));
+    if (key !== 'ledgeon-sync-config') localStorage.setItem('ledgeon-preview-v8:' + key, String(value));
   },
   removeItem(key) {
-    if (key !== 'ledgeon-sync-config') localStorage.setItem('ledgeon-preview-v7:' + key, 'null');
+    if (key !== 'ledgeon-sync-config') localStorage.setItem('ledgeon-preview-v8:' + key, 'null');
   }
 };
-try{var t=previewStorage.getItem('ledgeon-theme');document.documentElement.setAttribute('data-theme',t==='here-you-go'?t:'mono');if(t==='dark')document.documentElement.setAttribute('data-shade','dark');}catch{document.documentElement.setAttribute('data-theme','mono');}
+try{var t=previewStorage.getItem('ledgeon-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='here-you-go'?t:'mono');if(t==='dark')document.documentElement.setAttribute('data-shade','dark');}catch{document.documentElement.setAttribute('data-theme','mono');}
 
 
 
@@ -4358,6 +4359,107 @@ html[data-theme] .expense-page .expense-donut-segment:hover,html[data-theme] .ex
 @media(max-width:420px){html[data-theme] .expense-page .expense-breakdown .expense-composition{grid-template-columns:106px minmax(0,1fr)!important;gap:12px!important}html[data-theme] .expense-page .expense-breakdown .expense-donut-svg,html[data-theme] .expense-page .expense-breakdown .expense-donut-svg svg{width:104px!important;height:104px!important}html[data-theme] .expense-page .expense-donut-hole{inset:28px!important}html[data-theme] .expense-page .expense-donut-hole strong{font-size:12px!important}.expense-page .expense-cat-pct{display:none!important}.bc-page .bc-category{grid-template-columns:minmax(0,1fr) 38px auto;gap:8px}}
 @media(max-width:340px){.bc-page .bc-category{grid-template-columns:minmax(0,1fr) auto;gap:7px}.bc-category .bc-track{display:none}.bc-category .bc-name{font-size:11.5px}.bc-category .bc-numbers,.bc-category .bc-numbers b{font-size:11px}}
 </style>
+<style id="ledgeon-comparison-redesign">
+
+/* Ledgeon comparison-inspired redesign: shared open layout, typography and chart rhythm. */
+html[data-theme="mono"] {--bg:#fff;--bg-subtle:#f7f8fa;--bg-hover:#eef0f4;--border:#dfe3e9;--border-light:#e9ecf1;--ink:#19202c;--ink-2:#414b59;--ink-3:#626e7d;--ink-4:#7c8796;--accent:#5146c8;--accent-soft:#efedfc;--accent-strong:#3e35aa;}
+html[data-theme="mono"][data-shade="dark"] {--bg:#111318;--bg-subtle:#181c23;--bg-hover:#222833;--border:#323946;--border-light:#272e38;--ink:#f1f3f6;--ink-2:#c6cdd8;--ink-3:#a0aab9;--ink-4:#8994a4;--accent:#a9a1fa;--accent-soft:#272443;--accent-strong:#c4bfff;}
+html[data-theme] body {max-width:920px!important;min-height:100dvh!important;padding-bottom:82px!important;line-height:1.5!important;}
+html[data-theme] body .mhdr {padding:24px 30px 17px!important;border-bottom:1px solid var(--border-light)!important;align-items:center;position:relative!important;}
+html[data-theme] .mtitle {font-size:24px!important;font-weight:650!important;letter-spacing:-.8px!important;}
+.mhdr-r{gap:12px}.mhdr-menu-btn{width:34px!important;height:34px!important;border:1px solid var(--border-light);border-radius:8px!important;font-size:21px!important;}
+html[data-theme] .mhdr-menu{top:70px!important;right:max(12px,calc((100vw - 920px)/2 + 30px))!important;}
+html[data-preview] [data-action="open-sync"] {display:none!important;}
+html[data-preview] .mhdr-r::before{content:'Preview · local copy';font-size:11px;color:var(--ink-3);white-space:nowrap;}
+html[data-theme] .p5-hero {margin:24px 30px 0!important;}
+html[data-theme] .p5-l {font-size:13px!important;color:var(--ink-3)!important;}
+html[data-theme] .p5-big {font-size:42px!important;font-weight:650!important;letter-spacing:-1.8px!important;color:var(--ink);line-height:1.15;}
+.income-lead{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.old-primary-button{background:var(--accent);color:#fff;font-weight:600;font-size:12px;padding:9px 13px;border-radius:7px;white-space:nowrap;}
+[data-shade="dark"] .old-primary-button{color:#16132b;}
+html[data-theme] .p5-stats.income-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px;}
+html[data-theme] .income-metrics div{padding:13px 10px 13px 0;min-width:0;}
+html[data-theme] .income-metrics div+div{padding-left:14px;}
+html[data-theme] .income-metrics span{font-size:12px!important;white-space:normal;}
+html[data-theme] .income-metrics strong{font-size:17px!important;font-weight:650!important;letter-spacing:-.35px;white-space:nowrap;}
+html[data-theme] .income-metrics .metric-accent{color:var(--accent)!important;}
+.ledger-section{margin:25px 30px 0;padding:20px 0 0;border-top:1px solid var(--border-light);min-width:0;}
+.year-overview{border-top:0;padding-top:0;margin-top:25px;}
+.ledger-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 13px;}
+.ledger-heading h2{font-size:16px;letter-spacing:-.3px;font-weight:650;color:var(--ink);line-height:1.35;}
+.ledger-heading p{font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.5;}
+.ledger-link{color:var(--accent);font-size:12px;font-weight:600;white-space:nowrap;}
+.lc-key{margin:0 0 16px;gap:8px 18px;font-size:12px;line-height:1.5;}
+.lc-key i{width:8px;height:8px;border-radius:50%;flex:none;}.lc-key b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);margin-left:3px;}
+.year-key{padding:10px 0;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);}
+.year-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;}
+.year-chart-panel{min-width:0;}.year-chart-panel h3{font-size:13px;font-weight:550;color:var(--ink-2);margin:0 0 12px;}
+.ledger-section .lc-wrap{padding:6px 4px 10px 0;}
+.lc-plot,.lc-x{margin-left:42px;}.lc-plot{margin-top:8px;}.lc-g{border-top-color:var(--border-light);}.lc-zero{border-top-color:var(--border);}.lc-g span,.lc-x span{font-size:10.5px;color:var(--ink-3);}.lc-x{padding-top:10px;}
+.lc-plot path{stroke-width:2.2;}.lc-dot{width:6px;height:6px;margin:-3px 0 0 -3px;}.lc-hit:hover{opacity:.55;background:var(--accent-soft);}
+.compare-overview>.ledger-heading{margin:18px 30px 0;}.compare-overview>.ledger-section{margin-top:23px;}.compare-overview .detail-top{padding:18px 30px 0;}
+html[data-theme] .sh,html[data-theme] .trend-head,html[data-theme] #content .sh{padding:25px 30px 12px!important;align-items:baseline;}
+html[data-theme] .sh h3,html[data-theme] .trend-head h3,html[data-theme] .sf-heading h3{font-size:15px!important;font-weight:600!important;letter-spacing:-.2px!important;color:var(--ink)!important;}
+html[data-theme] .ledger-section .sh{padding:0 0 12px!important;}.income-overview .trend-head>div:first-child{gap:5px 10px;}.income-overview .trend-head h3{flex-basis:100%;}
+html[data-theme] .sh .x,html[data-theme] .average-key,html[data-theme] .monthly-expense-key{font-size:11px!important;color:var(--ink-3)!important;}
+html[data-theme] .chart-mode-links{gap:3px!important;background:var(--bg-subtle);border:1px solid var(--border-light);padding:3px;border-radius:7px;}
+html[data-theme] .chart-mode-links button{font-size:12px!important;padding:5px 8px!important;border:0!important;border-radius:5px;color:var(--ink-3);}
+html[data-theme] .chart-mode-links button.active{background:var(--bg);color:var(--accent);box-shadow:0 1px 3px #0000000d;}.chart-mode-sep{display:none;}
+html[data-theme] .ledger-section .chart{padding:4px 0 12px!important;}.income-overview .chart-layout{height:174px!important;}
+html[data-theme] .chart-y{font-size:10.5px!important;color:var(--ink-3)!important;}.chart-col .label{color:var(--ink-3)!important;}
+.monthly-scroll-inner,.payperiod-inner{background:repeating-linear-gradient(to top,transparent 0,transparent calc(33.333% - 1px),var(--border-light) calc(33.333% - 1px),var(--border-light) 33.333%);}
+html[data-theme] .chart-col .bar,html[data-theme] .payperiod-inner .payperiod-col .bar{border-radius:3px 3px 0 0!important;opacity:.9!important;}
+.payperiod-average path{stroke-width:2!important;}.monthly-expense-overlay line{stroke-width:1.4!important;stroke-dasharray:4 4;opacity:1;}
+html[data-theme] .row,html[data-theme] #content .row.source-row{padding:13px 30px!important;}.ledger-section .row.source-row{padding:12px 0!important;}
+html[data-theme] .row .r-name,html[data-theme] .bx-bill-n,html[data-theme] .bx-cat-n{font-size:14px!important;font-weight:550!important;}
+html[data-theme] .row .r-meta{font-size:12px!important;color:var(--ink-3)!important;}
+html[data-theme] .row .r-amt{font-size:14px!important;font-weight:600!important;}.source-right .r-amt{color:var(--ink)!important;}
+html[data-theme] .x5{margin:26px 30px 0!important;grid-template-columns:154px minmax(0,1fr);gap:24px;}.x5 .expense-donut{width:144px!important;height:144px!important;}.x5 .expense-donut-hole{inset:31px!important;}.x5 .expense-cat-list{padding-top:8px!important;}.x5 .expense-cat-row{padding:11px 0!important;}.x5 .expense-cat-name,.x5 .expense-cat-amt{font-size:13px!important;}.x5 .expense-cat-pct{font-size:12px!important;}
+html[data-theme] .bx .bx-nav,.bx-list,.bx-save,.bx-paid,.bx-sub-h,.cal2,.cal2-list{margin-left:30px!important;margin-right:30px!important;}.bx-paid .bx-list{margin:0!important;}.bx-save{border-radius:8px;background:var(--bg-subtle);}.bx-cat,.bx-bill{padding:14px 0!important;}.bx-meter{height:5px;}.bx-hero .bx-sum{margin-top:20px;}.bx .pc-switch{margin-top:18px!important;}
+html[data-theme] .top-pages.bottom-pages{width:min(920px,100vw)!important;gap:0;padding:9px 24px calc(9px + env(safe-area-inset-bottom))!important;box-shadow:0 -5px 20px #00000004;}
+html[data-theme] .top-pages.bottom-pages button{font-size:13px!important;padding:10px 8px 13px!important;}.top-pages.bottom-pages button.active::before{width:18px;height:2px;bottom:4px;margin-left:-9px;}
+html[data-theme] .modal-c{background:var(--bg)!important;box-shadow:0 15px 45px #0002;}.factions button.primary{background:var(--accent);}.detail-top{padding:20px 30px 0;}.view-link{margin:8px 30px 0;width:calc(100% - 60px);}
+@media(max-width:680px){
+ html[data-theme] body .mhdr{padding:20px 20px 14px!important;}.mhdr-menu{right:12px!important;}
+ html[data-theme] .p5-hero{margin:20px 20px 0!important;}.ledger-section{margin:23px 20px 0;padding-top:18px;}.year-overview{padding-top:0;}
+ .year-chart-grid{grid-template-columns:1fr;gap:20px;}.year-chart-panel+.year-chart-panel{border-top:1px solid var(--border-light);padding-top:18px;}
+ html[data-theme] .p5-big{font-size:37px!important;}.old-primary-button{padding:8px 10px;font-size:11px;}
+ html[data-theme] .p5-stats.income-metrics{grid-template-columns:repeat(3,minmax(0,1fr));}
+ html[data-theme] .income-metrics div{padding:10px 8px 10px 0;}.income-metrics div:nth-child(4){padding-left:0!important;border-left:0!important;}.income-metrics div:nth-child(n+4){border-top:1px solid var(--border-light);}
+ html[data-theme] .income-metrics strong{font-size:15px!important;}.income-metrics span{font-size:11px!important;}
+ html[data-theme] .sh,html[data-theme] .trend-head,html[data-theme] #content .sh{padding-left:20px!important;padding-right:20px!important;}
+ html[data-theme] .ledger-section .sh{padding:0 0 12px!important;}.trend-head .x{display:inline;}.income-overview .chart-layout{height:150px!important;}
+ html[data-theme] .row,html[data-theme] #content .row.source-row{padding-left:20px!important;padding-right:20px!important;}.ledger-section .row.source-row{padding-left:0!important;padding-right:0!important;}
+ .compare-overview>.ledger-heading{margin-left:20px;margin-right:20px;}.compare-overview .detail-top,.detail-top{padding-left:20px;}
+ html[data-theme] .x5{margin:20px 20px 0!important;grid-template-columns:112px minmax(0,1fr);gap:16px;}.x5 .expense-donut{width:108px!important;height:108px!important;}.x5 .expense-donut-hole{inset:24px!important;}
+ html[data-theme] .bx .bx-nav,.bx-list,.bx-save,.bx-paid,.bx-sub-h,.cal2,.cal2-list{margin-left:20px!important;margin-right:20px!important;}.bx-paid .bx-list{margin:0!important;}
+ .ledger-heading h2{font-size:15px;}.ledger-heading p{font-size:11.5px;}.lc-x span{font-size:9px;}.lc-plot,.lc-x{margin-left:35px;}
+}
+@media(max-width:360px){.ledger-link{white-space:normal;text-align:right;}.ledger-heading{gap:8px;}.income-lead{align-items:flex-start;}.lc-x span{font-size:8px;}.lc-g span{font-size:9px;}}
+
+</style>
+<style id="restore-screenshot-layout">
+html[data-theme] body{padding:0 0 calc(82px + env(safe-area-inset-bottom))!important;max-width:920px!important;line-height:1.5!important}
+html[data-theme] body .mhdr{padding:24px 30px 17px!important;border-bottom:1px solid var(--border-light)!important;}
+html[data-theme] body .mtitle{font-size:24px!important;color:var(--ink)!important;font-weight:650!important;letter-spacing:-.8px!important}
+html[data-theme] .top-pages.bottom-pages{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(920px,100vw)!important;max-width:920px!important;margin:0!important;padding:9px 24px calc(9px + env(safe-area-inset-bottom))!important;display:flex!important;gap:0!important;border-bottom:0!important;border-top:1px solid var(--border-light)!important;background:var(--bg)!important;z-index:60;}
+html[data-theme] .top-pages.bottom-pages button{flex:1!important;font-size:13px!important;padding:10px 8px 13px!important;min-height:42px!important;}
+html[data-theme] .top-pages.bottom-pages button.active::before{width:18px!important;height:2px!important;left:50%!important;margin-left:-9px!important;bottom:4px!important;}
+html[data-theme] .p5-big,html[data-theme] .blk-v{font-size:42px!important;font-weight:650!important;letter-spacing:-1.8px!important;}
+html[data-theme] .income-metrics div+div{border-left:1px solid var(--border-light)!important;}
+html[data-theme] .income-metrics strong.metric-accent{color:var(--accent)!important;}
+html[data-theme] .income-metrics div{padding:13px 10px 13px 0!important;}
+html[data-theme] .income-metrics div+div{padding-left:14px!important;}
+.annual-heading{align-items:center;justify-content:space-between;gap:12px;}.annual-heading .annual-nav{margin-left:auto;}.annual-nav button{border:1px solid var(--border-light)!important;background:var(--bg-subtle)!important;}
+.annual-wrap{padding-top:4px!important;}.annual-lc{height:240px!important;}.annual-lc .lc-plot,.annual-lc .lc-x{margin-right:43px;}.annual-key{justify-content:flex-start;gap:20px;padding:10px 0;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);margin:0 0 15px!important;}.annual-lc .lc-g span.annual-right{left:calc(100% + 7px);right:auto}.annual-bar{width:3%;max-width:18px;opacity:1;}.lc-plot path{stroke-width:2.2!important}.annual-lc .lc-plot path.annual-underlay{stroke-width:4!important;}.lc-dot{width:6px;height:6px;margin:-3px 0 0 -3px;box-shadow:0 0 0 2px var(--bg)}
+html[data-theme] #content .ledger-section .sh,html[data-theme] #content .ledger-panel .sh{padding:0 0 12px!important;}.ledger-section .row{padding-left:0!important;padding-right:0!important;}.ledger-section .row:last-child{border-bottom:0;}
+/* Keep the newer expense and budget functionality, using the original open page rhythm. */
+.ledger-grid{display:block;margin:24px 30px 0;}.ledger-panel{border:0;padding:0 0 20px;}.ledger-panel+.ledger-panel{border-top:1px solid var(--border-light);padding-top:20px;margin-top:12px;}
+html[data-theme] #content .ledger-panel .p5-hero{margin:0!important;}.ledger-panel .p5-stats{border-top:1px solid var(--border-light)!important;}.ledger-panel .p5-stats>div+div{border-left:1px solid var(--border-light)!important;}
+html[data-theme] #content .expense-page .ledger-panel .sh{padding-top:20px!important;}.expense-page .expense-breakdown{max-width:100%;}.expense-page .expense-breakdown .expense-composition{max-width:620px;grid-template-columns:154px minmax(0,1fr)!important;}.expense-page .expense-cat-row{padding:9px 0!important;}
+.bc-page{margin:24px 30px 0;gap:30px;grid-template-columns:1fr 1fr;--bc-chart:var(--accent);}.bc-overview{border-bottom:1px solid var(--border-light);}.bc-first{border-top:0;padding-top:0;}.bc-hero>strong{font-size:42px;letter-spacing:-1.8px;}.bc-heading h2{font-size:15px;}.bc-page .bc-category{min-height:35px;}.bc-nav button{border:1px solid var(--border-light);}
+@media(max-width:680px){html[data-theme] body .mhdr{padding:20px 20px 14px!important;}html[data-theme] .p5-big,html[data-theme] .blk-v{font-size:37px!important;}html[data-theme] .income-metrics div{padding:10px 8px 10px 0!important;}html[data-theme] .income-metrics div:nth-child(4){padding-left:0!important;border-left:0!important;}.annual-lc{height:200px!important;}.annual-lc .lc-plot,.annual-lc .lc-x{margin-left:36px;margin-right:34px;}.annual-bar{max-width:12px;}.annual-key{gap:14px;}.ledger-grid,.bc-page{margin:20px 20px 0;}.bc-page{display:block;}.bc-bills{border-top:1px solid var(--border-light);padding-top:18px;}.annual-heading{gap:7px;}.annual-heading h2{font-size:15px;}.annual-nav{gap:2px;}.annual-nav button{width:26px;height:27px;}.annual-heading .ledger-link{font-size:11px;}.expense-page .expense-breakdown .expense-composition{grid-template-columns:106px minmax(0,1fr)!important;}}
+</style>
 </head>
 
 
@@ -4367,7 +4469,7 @@ html[data-theme] .expense-page .expense-donut-segment:hover,html[data-theme] .ex
 <input type="file" id="file-import" style="display:none" accept=".json">
 
 <header class="mhdr">
-  <div class="brand-lockup"><span class="brand-name">Ledgeon</span><h1 class="mtitle" id="mtitle">Income</h1></div>
+  <h1 class="mtitle" id="mtitle">Income</h1>
   <div class="mhdr-r">
     <button class="mhdr-menu-btn" data-action="toggle-menu" aria-label="Menu">⋯</button>
   </div>
@@ -5851,12 +5953,13 @@ function renderIncome() {
 
   const metrics=[
     [isCurrent?'This month':'Latest paystub',fmtMoney(isCurrent?(group.months[nowD.getMonth()]??0):moneyValue(last?.amount),{round:true})],
-    ['Monthly avg.',fmtMoney(avg,{round:true})],
-    [hours>0?'Hourly':'Latest paystub',hours>0?fmtMoney(total/hours):fmtMoney(moneyValue(last?.amount),{round:true})]
+    [isCurrent?'Monthly est.':'Monthly avg.',fmtMoney(isCurrent?stats.ytdAvgMonthly:avg,{round:true})],
+    ['Hours worked',hours?Number(hours.toFixed(1)).toLocaleString()+'h':'—'],
+    ['Hourly rate',hours?fmtMoney(total/hours):'—'],
+    ['Cash income',fmtMoney(cash,{round:true})]
   ];
-  if(!hours&&!isCurrent)metrics[2]=['Payments',String(entries.length)]; if(hours)metrics[2]=['Hourly',fmtMoney(total/hours)];
-  const incHead=`<div class="p5-hero annual-hero"><div class="annual-head"><div class="p5-l">${isCurrent?'Year to date':'Annual income'}</div><div class="annual-nav" aria-label="Income year"><button data-action="income-year" data-step="-1" aria-label="Previous year" ${pos===0?'disabled':''}>‹</button><strong>${year}</strong><button data-action="income-year" data-step="1" aria-label="Next year" ${pos===years.length-1?'disabled':''}>›</button></div></div><div class="p5-big">${fmtMoney(total,{round:true})}</div>${hours||cash?`<div class="annual-meta">${hours?`<span>${Math.round(hours).toLocaleString()} hrs</span>`:''}${cash?`<span>${fmtMoney(cash,{round:true})} cash</span>`:''}</div>`:''}<div class="p5-stats">${metrics.map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}</div></div>`;
-  return `<section class="ledger-grid income-overview"><div class="ledger-primary"><div class="ledger-panel income-panel">${incHead}<div class="lc-wrap annual-wrap">${annualIncomeChart({...group,color:chartPalette()[0]})}</div><div class="panel-footer"><button class="view-link" data-action="open-charts">Compare years <span>›</span></button></div></div></div><section class="ledger-secondary ledger-panel sources-panel">${sh('Income sources',{add:{action:'open-modal',type:'income',label:'+ Add'}})}<div class="ledger-list">${sourcesHTML}</div></section></section>`;
+  const incHead=`<div class="p5-hero income-hero"><div class="income-lead"><div><div class="p5-l">${year} · ${isCurrent?'Year to date':'Annual income'}</div><div class="p5-big">${fmtMoney(total,{round:true})}</div></div><button class="old-primary-button" data-action="open-modal" data-type="income">+ Add income</button></div><div class="p5-stats income-metrics">${metrics.map(([label,value],i)=>`<div><span>${label}</span><strong class="${i===3?'metric-accent':''}">${value}</strong></div>`).join('')}</div></div>`;
+  return `<section class="income-overview">${incHead}<section class="ledger-section year-overview"><div class="ledger-heading annual-heading"><h2>Income</h2><div class="annual-nav" aria-label="Income year"><button data-action="income-year" data-step="-1" aria-label="Previous year" ${pos===0?'disabled':''}>‹</button><strong>${year}</strong><button data-action="income-year" data-step="1" aria-label="Next year" ${pos===years.length-1?'disabled':''}>›</button></div><button class="ledger-link" data-action="open-charts">Compare years ›</button></div><div class="lc-wrap annual-wrap">${annualIncomeChart(group)}</div></section><section class="ledger-section sources-panel">${sh('Income sources')}<div class="ledger-list">${sourcesHTML}</div></section></section>`;
 }
 
 // ──── Render: expenses ─────────────────────────────────────
@@ -6882,7 +6985,8 @@ function incomeChartSeries(byYear = false) {
 function annualSeries() {
   const pal=chartPalette();
   const current=String(new Date().getFullYear()); let n=0;
-  return incomeChartSeries(true).map(g=>({...g,color:g.year===current?pal[0]:pal[1+(n++%(pal.length-1))]}));
+  const historical=[pal[2],pal[1],...pal.slice(3)];
+  return incomeChartSeries(true).map(g=>({...g,color:g.year===current?pal[0]:historical[n++%historical.length]}));
 }
 function runningYearValues(g) {
   const first=g.months.findIndex(v=>v!==null);
@@ -6899,7 +7003,7 @@ function availableIncomeYears(){
 function activeIncomeYear(){const ys=availableIncomeYears();return ys.includes(selectedIncomeYear)?selectedIncomeYear:new Date().getFullYear();}
 // Extend the original comparison chart with narrow solid monthly columns and a second axis.
 function annualIncomeChart(group){
-  const lineColor=chartPalette()[1], barColor=chartPalette()[4];
+  const lineColor=chartPalette()[1], barColor=chartPalette()[0];
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const totals=runningYearValues(group), monthly=group.months;
   const vals=[...totals,...monthly].filter(Number.isFinite);
@@ -6940,8 +7044,8 @@ function renderChartsTab() {
   if(!ser.length)return back+'<div class="empty">No income recorded</div>';
   const monthly=years.map(g=>({label:g.label,color:g.color,values:g.months}));
   const running=years.map(g=>({label:g.label,color:g.color,values:runningYearValues(g)}));
-  const legend=series=>`<div class="lc-key">${series.map(x=>`<span><i style="background:${x.color}"></i>${escHTML(x.label)}</span>`).join('')}</div>`;
-  return `<div class="compare-page">${back}<div class="compare-grid"><section class="ledger-panel">${sh('Income each month')}${legend(monthly)}<div class="lc-wrap">${lineChartHTML(monthly)}</div></section><section class="ledger-panel">${sh('Running total')}${legend(running)}<div class="lc-wrap">${lineChartHTML(running)}</div></section></div></div>`;
+  const legend=`<div class="lc-key year-key">${years.map(g=>`<span><i style="background:${g.color}"></i>${escHTML(g.label)} <b>${fmtMoney(g.months.reduce((n,v)=>n+(v??0),0),{round:true})}</b></span>`).join('')}</div>`;
+  return `<div class="compare-overview">${back}<section class="ledger-section year-overview"><div class="ledger-heading"><h2>Income across years</h2></div>${legend}<div class="year-chart-grid"><div class="year-chart-panel"><h3>Monthly income</h3><div class="lc-wrap">${lineChartHTML(monthly)}</div></div><div class="year-chart-panel"><h3>Running total</h3><div class="lc-wrap">${lineChartHTML(running)}</div></div></div></section></div>`;
 }
 
 function render() {
