@@ -4,22 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Ledgeon</title>
+<title>Ledgeon · Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="icon" type="image/png" href="icon.png">
 <script>
-const LEDGEON_PREVIEW = /(?:^|\/)ledgeon-preview\.html$/i.test(location.pathname);
+const LEDGEON_PREVIEW = true;
+const PREVIEW_PREFIX = 'ledgeon-clean-preview-v9:';
 const appStorage = {
   getItem(key) {
-    if (!LEDGEON_PREVIEW) return localStorage.getItem(key);
     if (key === 'ledgeon-sync-config') return null;
-    const local = localStorage.getItem('ledgeon-preview:' + key);
+    const local = localStorage.getItem(PREVIEW_PREFIX + key);
     return local === null ? localStorage.getItem(key) : local;
   },
-  setItem(key, value) { localStorage.setItem(LEDGEON_PREVIEW ? 'ledgeon-preview:' + key : key, value); },
-  removeItem(key) { localStorage.removeItem(LEDGEON_PREVIEW ? 'ledgeon-preview:' + key : key); }
+  setItem(key, value) { if(key !== 'ledgeon-sync-config') localStorage.setItem(PREVIEW_PREFIX + key, String(value)); },
+  removeItem(key) { localStorage.removeItem(PREVIEW_PREFIX + key); }
 };
 if (LEDGEON_PREVIEW) document.documentElement.setAttribute('data-preview','true');
 try{var t=appStorage.getItem('ledgeon-theme');document.documentElement.setAttribute('data-theme',t==='here-you-go'?t:'mono');if(t==='dark')document.documentElement.setAttribute('data-shade','dark');}catch{document.documentElement.setAttribute('data-theme','mono');}
@@ -3856,6 +3857,21 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outli
 .ytd-rate strong{color:var(--accent)}
 .monthly-expense-key{display:block;font-size:10px;color:var(--ink-3);margin-top:4px}
 .monthly-expense-key:before{content:"";display:inline-block;width:14px;border-top:1px dashed var(--moving-average);vertical-align:middle;margin-right:5px;opacity:.65}
+
+/* Expenses and Budget: the same open, chart-led layout as Income. */
+.finance-panel{min-width:0}.finance-panel h3{font-size:13px;font-weight:550;color:var(--ink-2);margin:0 0 14px}.finance-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}.finance-legend{min-width:0}.finance-legend-head,.finance-legend-row{display:grid;grid-template-columns:minmax(0,1fr) auto 60px;gap:12px;align-items:center}.finance-legend-head{font-size:11px;color:var(--ink-3);padding:0 0 9px;border-bottom:1px solid var(--border-light)}.finance-legend-head span:not(:first-child),.finance-legend-row>span:not(:first-child){text-align:right}.finance-legend-row{padding:10px 0;border-bottom:1px solid var(--border-light);font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}.finance-legend-row:last-child{border-bottom:0}.finance-legend-row .clean-row-main{gap:8px}.finance-legend-row strong{font-weight:600}.finance-legend-row .share{color:var(--ink-3);font-size:12px}.finance-legend-row .clean-row-main>span{overflow-wrap:anywhere}.finance-ring{width:208px;max-width:100%;aspect-ratio:1;position:relative;margin:0 auto}.finance-ring svg{display:block;width:100%;height:100%;overflow:visible}.finance-ring .ring-base{stroke:var(--border-light);fill:none}.finance-ring .ring-segment{fill:none;transition:stroke-width .14s;outline:none}.finance-ring .ring-segment:hover,.finance-ring .ring-segment:focus-visible{stroke-width:21}.finance-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none}.finance-ring-center strong{font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.15;font-variant-numeric:tabular-nums}.finance-ring-center span{font-size:11px;color:var(--ink-3);margin-top:5px}.finance-list-head{display:grid;grid-template-columns:minmax(0,1fr) 90px 110px 12px;gap:10px;padding:0 0 9px;border-bottom:1px solid var(--border-light);font-size:11px;color:var(--ink-3)}.finance-list-head span:nth-child(n+2){text-align:right}.clean-row.finance-expense-row{display:grid!important;grid-template-columns:minmax(0,1fr) 90px 110px 12px;gap:10px;padding:11px 0;font-size:13px}.finance-expense-row .due{text-align:right;color:var(--ink-3);font-size:12px;white-space:nowrap}.finance-expense-row>strong{text-align:right}.finance-expense-row .clean-name{font-size:13px}.finance-expense-row .clean-meta{font-size:11px}.finance-expense-row .row-chevron{font-size:15px}.finance-legend-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.budget-grid{margin-top:24px;padding-top:0}.budget-panel .ledger-heading{margin-bottom:13px;min-height:23px}.budget-panel .ledger-heading h2{font-size:16px}.budget-panel .ledger-link{font-size:12px}.budget-ledger-head,.budget-ledger-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(36px,.55fr) minmax(83px,auto) 10px;gap:10px;align-items:center}.budget-ledger-head{font-size:11px;color:var(--ink-3);padding:0 0 9px;border-bottom:1px solid var(--border-light)}.budget-ledger-head span:nth-child(3){text-align:right}.budget-ledger-row{width:100%;padding:12px 0;border-bottom:1px solid var(--border-light);text-align:left;font-size:13px;line-height:1.3}.budget-ledger-row:last-child{border-bottom:0}.budget-ledger-row .clean-name{font-size:13px}.budget-ledger-row .clean-row-main{gap:7px}.budget-ledger-row .row-chevron{font-size:15px}.budget-ledger-row strong{font-weight:600}.budget-ledger-row .clean-progress{height:3px}.budget-ledger-row .clean-spend-amount{font-size:12px}.budget-ledger-row .clean-spend-amount span{font-size:11px}.budget-fund-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 11px}.budget-fund-line strong{font-size:25px;font-weight:650;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.budget-fund-line span{font-size:12px;color:var(--ink-3)}.budget-fund-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:var(--ink-3);padding:8px 0 14px}.budget-fund-caption strong{font-weight:550;color:var(--ink-2)}.budget-fund-track{height:4px;background:var(--border-light)}.budget-fund-track i{display:block;height:100%;background:var(--accent);border-radius:2px}.budget-bill-list{border-top:1px solid var(--border-light)}.budget-bill-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-light);font-size:13px}.budget-bill-row .clean-name{font-size:13px}.budget-bill-row .clean-meta{font-size:11px}.budget-bill-row>strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.budget-bill-row button{padding:5px 0;min-width:32px;text-align:right}.budget-bill-row .overdue{color:var(--negative)}.budget-panel .clean-details{margin:9px 0 0;border:0}.budget-panel .clean-details summary{font-size:12px;color:var(--ink-3)}.budget-fund-actions{display:flex;gap:12px;align-items:center}.budget-fund-actions button{font-size:11px}.budget-period-inline{display:flex;align-items:center;gap:9px;color:var(--ink-3);font-size:12px;white-space:nowrap}.budget-period-inline button{padding:4px 8px;color:var(--accent);font-size:19px;line-height:1}.budget-period-inline button:disabled{opacity:.3;cursor:default}.budget-foot{margin-top:22px;padding-top:10px;border-top:1px solid var(--border-light)}.budget-foot summary{font-size:12px!important}.budget-foot .cal2,.budget-foot .cal2-list{margin:0!important}.budget-foot .sh{padding-left:0!important;padding-right:0!important}
+@media(max-width:680px){.finance-grid{grid-template-columns:1fr;gap:20px}.finance-ring{width:188px}.finance-panel h3{margin-bottom:10px}.finance-list-head,.finance-expense-row{grid-template-columns:minmax(0,1fr) 53px 75px 8px;gap:8px}.finance-expense-row .due{font-size:11px}.finance-expense-row>strong{font-size:12px}.finance-legend-row{padding:9px 0}.budget-grid{margin-top:21px;padding-top:0;gap:22px}.budget-panel+.budget-panel{border-top:1px solid var(--border-light);padding-top:17px}.budget-ledger-row{padding:10px 0}.budget-ledger-row .clean-name{font-size:13px}.budget-period-inline{gap:3px;font-size:11px}.budget-period-inline button{padding:4px 5px}.budget-fund-line strong{font-size:24px}.finance-ring-center strong{font-size:28px}}
+
+/* Paystub: keep the new average beside the other paycheck figures. */
+.paystub-metrics small{display:block;color:var(--ink-3);font-size:10.5px;line-height:1.4;margin-top:3px}
+@media(max-width:680px){.paystub-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;flex:1 1 100%;padding-right:0}.paystub-metrics>div{min-width:0}.paystub-metrics small{font-size:10px}}
+
+/* Compact allocation views — use the existing ledger typography and palette. */
+.expense-compact-chart{display:grid;grid-template-columns:124px minmax(0,1fr);gap:22px;align-items:center;max-width:560px;padding:0 0 3px}.expense-compact-chart .finance-ring{width:124px;margin:0}.expense-compact-chart .finance-ring-center strong{font-size:24px}.expense-compact-chart .finance-ring-center span{font-size:10px;margin-top:3px}.allocation-key{display:grid;grid-template-columns:minmax(0,1fr);gap:7px 22px;min-width:0}.allocation-key-row{display:grid;grid-template-columns:7px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0;font-size:12px;line-height:1.3}.allocation-key-row i{width:7px;height:7px;border-radius:50%}.allocation-key-row span{color:var(--ink-2);overflow-wrap:anywhere}.allocation-key-row strong{font-size:12px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}.paycheck-allocation .allocation-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 28px}.allocation-track{height:9px;display:flex;gap:2px;border-radius:3px;overflow:hidden;background:var(--border-light);margin:1px 0 14px}.allocation-track span{min-width:0}.allocation-shortfall{font-size:11px;color:var(--negative);margin-top:10px}.paycheck-allocation{padding:0 0 2px}
+@media(min-width:681px){.expense-compact-chart{grid-template-columns:144px minmax(0,1fr)}.expense-compact-chart .finance-ring{width:144px}.expense-compact-chart .allocation-key{grid-template-columns:repeat(2,minmax(0,1fr))}.paycheck-allocation .allocation-key{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){.expense-compact-chart{grid-template-columns:102px minmax(0,1fr);gap:12px}.expense-compact-chart .finance-ring{width:102px}.expense-compact-chart .finance-ring-center strong{font-size:20px}.expense-compact-chart .finance-ring-center span{font-size:9px}.allocation-key-row,.allocation-key-row strong{font-size:11px}.paycheck-allocation .allocation-key{column-gap:12px}}
+
 </style>
 <style id="paycheck-layout">
 .pc-head{margin:4px 0 2px}
@@ -4278,6 +4294,112 @@ html[data-theme] .modal-c{background:var(--bg)!important;box-shadow:0 15px 45px 
 }
 @media(max-width:360px){.ledger-link{white-space:normal;text-align:right;}.ledger-heading{gap:8px;}.income-lead{align-items:flex-start;}.lc-x span{font-size:8px;}.lc-g span{font-size:9px;}}
 
+
+/* Clean preview: one shared dashboard layout. Original chart colors and shapes retained. */
+.clean-page{--gutter:30px;padding:0 var(--gutter) 26px;min-width:0;color:var(--ink)}
+.clean-summary{padding-top:26px;margin-bottom:0}
+.clean-lead{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.clean-label{font-size:12px;color:var(--ink-3);font-weight:500;line-height:1.45}
+.clean-total{font-size:42px;line-height:1.12;letter-spacing:-1.8px;font-weight:650;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.clean-metrics{display:grid;grid-template-columns:repeat(var(--metric-count),minmax(0,1fr));border-block:1px solid var(--border-light);margin-top:22px}
+.clean-metrics:empty{display:none}.clean-metric{min-width:0;padding:13px 12px}.clean-metric:first-child{padding-left:0}.clean-metric+.clean-metric{border-left:1px solid var(--border-light)}
+.clean-metric span,.clean-meta{display:block;font-size:12px;color:var(--ink-3);line-height:1.4;font-weight:400}
+.clean-metric strong{display:block;font-size:17px;line-height:1.35;margin-top:5px;letter-spacing:-.35px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clean-accent{color:var(--accent)!important}.clean-negative{color:var(--negative)!important}
+.clean-section{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--border-light);min-width:0}
+.clean-summary+.clean-section{border-top:0;padding-top:0}.clean-section .ledger-heading{margin-bottom:12px;align-items:center}.clean-section .ledger-heading h2{font-size:16px;letter-spacing:-.3px}
+.clean-section .year-key{margin-bottom:18px}.clean-section .lc-wrap{padding:6px 4px 8px 0}.clean-section .year-chart-panel h3{margin-bottom:12px}.clean-section .lc-key{margin-left:0;margin-right:0}
+.clean-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;width:100%;padding:12px 0;border-bottom:1px solid var(--border-light);font-size:14px;text-align:left;line-height:1.4}
+.clean-row:last-child{border-bottom:0}.clean-click:hover{background:var(--bg-subtle)}.clean-name{display:block;font-size:14px;font-weight:550;overflow-wrap:anywhere}.clean-row .clean-meta{margin-top:3px}.clean-row strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clean-row-right,.clean-row-main{display:flex;align-items:center;gap:10px;min-width:0}.clean-row-right{flex-shrink:0}.clean-dot{width:7px;height:7px;border-radius:50%;flex:none}.clean-empty{color:var(--ink-3);font-size:13px;padding:14px 0}
+.clean-expense-chart .expense-composition{display:grid!important;grid-template-columns:154px minmax(0,1fr)!important;gap:28px!important;padding:10px 0 6px!important;align-items:center}.clean-expense-chart .expense-donut,.clean-expense-chart .expense-donut-svg,.clean-expense-chart .expense-donut-svg svg{width:144px!important;height:144px!important}.clean-expense-chart .expense-donut-hole{inset:32px!important}.clean-expense-chart .expense-donut-label{font-size:9px!important;letter-spacing:0!important;text-transform:none!important}.clean-expense-chart .expense-donut-hole strong{font-size:16px!important}.clean-expense-chart .expense-cat-row{margin:0!important;padding:10px 0!important;border-bottom:1px solid var(--border-light)!important}.clean-expense-chart .expense-cat-row:last-child{border-bottom:0!important}.clean-expense-chart .expense-cat-name,.clean-expense-chart .expense-cat-amt{font-size:13px!important}.clean-expense-chart .expense-cat-pct{font-size:12px!important}.clean-expense-chart .expense-cat-dot{width:7px!important;height:7px!important}
+.clean-period{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-3);white-space:nowrap}.clean-period button{border:1px solid var(--border-light);border-radius:6px;width:28px;height:28px;line-height:1;font-size:20px;color:var(--accent)}.clean-period button:disabled{opacity:.3;cursor:default}
+.clean-spend{display:grid;grid-template-columns:minmax(100px,1fr) minmax(35px,1fr) minmax(95px,auto) 9px;gap:12px}.clean-progress{display:block;height:4px;border-radius:3px;background:var(--bg-hover);overflow:hidden}.clean-progress i{height:100%;display:block;border-radius:3px}.clean-spend-amount{text-align:right;font-size:13px;white-space:nowrap}.clean-spend-amount span{color:var(--ink-3);font-size:12px}.clean-warning{font-size:12px;color:var(--warning);padding:10px 0 0}
+.clean-funding{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 0 12px}.clean-funding strong{display:block;font-size:20px;font-weight:650;letter-spacing:-.5px;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}.funding-progress{height:5px}.clean-fund-actions{display:flex;gap:18px;justify-content:flex-end;padding:10px 0 8px;border-bottom:1px solid var(--border-light)}.clean-bill-action{min-width:40px;text-align:right;padding:8px 0}.clean-details{border-top:1px solid var(--border-light);margin-top:8px}.clean-details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-size:14px;color:var(--ink-2);padding:12px 0}.clean-details summary::-webkit-details-marker{display:none}.clean-details summary::after{content:'›';color:var(--ink-3);margin-left:auto}.clean-details[open] summary::after{transform:rotate(90deg)}.clean-calendar{margin-top:24px;padding-top:8px}.clean-calendar .sh,.clean-calendar .cal2,.clean-calendar .cal2-list{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}.clean-calendar .cal2-list{min-height:0}.clean-back{padding-top:18px}.clean-back+.clean-summary{padding-top:14px}.clean-section .sl-chart{margin:8px 0}.clean-section .source-row{padding-left:0!important;padding-right:0!important}.clean-section .source-delete{margin:8px 0 12px}.clean-section .source-delete p{font-size:12px}
+@media(max-width:680px){.clean-page{--gutter:20px}.clean-summary{padding-top:20px}.clean-total{font-size:37px}.clean-metric{padding:11px 8px}.clean-metric strong{font-size:15px}.clean-metric span{font-size:11px}.clean-metrics:has(.clean-metric:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}.clean-metrics:has(.clean-metric:nth-child(5)) .clean-metric{grid-column:span 2}.clean-metrics:has(.clean-metric:nth-child(5)) .clean-metric:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--border-light)}.clean-metric:nth-child(4){border-left:0;padding-left:0}.clean-section{margin-top:21px;padding-top:17px}.clean-expense-chart .expense-composition{grid-template-columns:104px minmax(0,1fr)!important;gap:13px!important}.clean-expense-chart .expense-donut,.clean-expense-chart .expense-donut-svg,.clean-expense-chart .expense-donut-svg svg{width:100px!important;height:100px!important}.clean-expense-chart .expense-donut-hole{inset:23px!important}.clean-expense-chart .expense-donut-hole strong{font-size:12px!important}.clean-expense-chart .expense-cat-name,.clean-expense-chart .expense-cat-amt{font-size:11px!important}.clean-expense-chart .expense-cat-pct{font-size:10px!important}.clean-expense-chart .expense-cat-right{gap:5px!important}.clean-spend{gap:8px;grid-template-columns:minmax(88px,1fr) minmax(25px,.6fr) auto 8px}.clean-funding strong{font-size:17px}.clean-period{gap:6px;flex-wrap:nowrap}.clean-period span{font-size:11px}.clean-period button{width:24px;height:26px}.clean-row{gap:8px}.clean-spend-amount{font-size:12px}.clean-spend-amount span{font-size:11px}}
+@media(max-width:375px){.clean-lead:has(.clean-period){flex-wrap:wrap}.clean-expense-chart .expense-composition{grid-template-columns:1fr!important}.clean-expense-chart .expense-donut-wrap{justify-self:center}.clean-metric strong{font-size:14px}.clean-funding strong{font-size:16px}}
+
+/* Income and Budget refinement: use the shared dashboard rhythm, not two competing panels. */
+.income-overview .clean-metrics{grid-template-columns:1.25fr 1fr 1fr 1fr}
+.clean-metric-detail{display:block;font-size:11px;color:var(--ink-3);line-height:1.4;margin-top:4px;white-space:normal;font-weight:400;font-variant-numeric:tabular-nums}
+.compact-budget .clean-summary+.clean-section{margin-top:24px}
+.compact-budget .ledger-heading{margin-bottom:10px}
+.compact-budget .clean-total{color:var(--ink)}
+.compact-category-head,.compact-category{display:grid;grid-template-columns:minmax(115px,1.1fr) minmax(55px,1fr) minmax(108px,auto) minmax(75px,auto) 10px;gap:16px;align-items:center}
+.compact-category-head{font-size:11px;color:var(--ink-3);padding:0 0 9px;border-bottom:1px solid var(--border-light)}
+.compact-category-head span:nth-child(3),.compact-category-head span:nth-child(4){text-align:right}
+.compact-category{width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--border-light);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
+.compact-category:last-of-type{border-bottom:0}.compact-category .clean-name{font-size:13px;font-weight:500}.compact-category .clean-row-main{gap:8px}.compact-category .clean-progress{height:4px}.compact-category .row-chevron{font-size:16px}.compact-spent,.compact-left{text-align:right;white-space:nowrap}.compact-spent small{font-size:11px;color:var(--ink-3)}.compact-left{font-weight:600}
+.compact-funding{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 13px;gap:14px}.compact-funding>div{min-width:0}.compact-funding>div+div{border-left:1px solid var(--border-light);padding-left:14px}.compact-funding span{display:block;color:var(--ink-3);font-size:12px;line-height:1.4}.compact-funding strong{display:block;font-size:20px;font-weight:650;letter-spacing:-.4px;margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.compact-budget .budget-fund-track{height:5px;border-radius:3px;overflow:hidden}.compact-funding-actions{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:10px 0 12px}.compact-funding-actions .ledger-primary{padding:8px 13px;font-size:12px}.compact-funding-actions .ledger-link{font-size:12px}
+.compact-budget .compact-bills{margin:0}.compact-bills summary{font-size:13px;padding:12px 0;justify-content:flex-start;gap:10px}.compact-bills summary::after{margin-left:0}.compact-bills summary>strong{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}.compact-bills summary small{color:var(--ink-3);font-size:11px}.compact-bills summary:not(:has(strong))::after{margin-left:auto}
+.compact-bill{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 48px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border-light);font-size:13px;font-variant-numeric:tabular-nums}.compact-bill .clean-name{font-size:13px;font-weight:500}.compact-due{text-align:right;color:var(--ink-3);font-size:12px;white-space:nowrap}.compact-bill strong{text-align:right;font-weight:600;white-space:nowrap}.compact-bill button{text-align:right;min-height:28px;font-size:12px}.compact-calendar{margin-top:0}.compact-calendar summary{font-size:12px;color:var(--ink-3)}.compact-calendar .cal2,.compact-calendar .cal2-list{margin:0!important}.compact-calendar .sh{padding-left:0!important;padding-right:0!important}
+@media(max-width:680px){.income-overview .clean-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.income-overview .clean-metric:nth-child(odd){border-left:0;padding-left:0}.income-overview .clean-metric:nth-child(even){border-left:1px solid var(--border-light);padding-left:12px}.income-overview .clean-metric:nth-child(n+3){border-top:1px solid var(--border-light)}.compact-budget .clean-summary+.clean-section{margin-top:20px}.compact-category-head,.compact-category{grid-template-columns:minmax(0,1fr) minmax(74px,auto) minmax(62px,auto) 8px;gap:9px}.compact-category-head span:nth-child(2),.compact-category .clean-progress{display:none}.compact-category .clean-name{font-size:12px}.compact-category .clean-row-main{gap:6px}.compact-category{font-size:12px;padding:11px 0}.compact-spent small{font-size:10px}.compact-funding{gap:8px}.compact-funding>div+div{padding-left:8px}.compact-funding strong{font-size:16px}.compact-funding span{font-size:11px}.compact-bill{grid-template-columns:minmax(0,1fr) 43px 76px 33px;gap:8px}.compact-bill .clean-name,.compact-bill strong{font-size:12px}.compact-due{font-size:11px}.compact-budget .budget-period-inline{font-size:11px}.compact-budget .clean-total{font-size:34px}.compact-budget .clean-metric strong{font-size:14px}}
+@media(max-width:350px){.compact-budget .clean-lead{align-items:flex-start;flex-wrap:wrap}.compact-category-head,.compact-category{gap:6px}.compact-funding strong{font-size:14px}.compact-budget .clean-metric strong{font-size:13px}}
+</style>
+
+<style id="annual-combo-chart">
+/* Use the original comparison chart grid, line, markers and palette. */
+.annual-overview .ledger-heading{margin-bottom:14px}
+.annual-year-nav strong{font-size:14px;color:var(--ink);font-weight:600;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+.annual-year-nav button:not(:disabled):hover{background:var(--bg-hover)}
+.annual-key{display:flex;align-items:center;justify-content:space-between;gap:8px;border-block:1px solid var(--border-light);padding:11px 0;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.annual-key>span{display:flex;align-items:center;gap:6px;white-space:nowrap}.annual-key b{color:var(--ink);font-weight:600;margin-left:2px}
+.annual-line-key{display:inline-block;position:relative;width:17px;height:2px;background:var(--series-color);flex:none}.annual-line-key:after{content:'';position:absolute;left:6px;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--series-color)}
+.annual-bar-key{display:inline-block;width:9px;height:9px;background:var(--series-color);border-radius:2px 2px 0 0;flex:none}
+.clean-section .annual-wrap{padding:12px 1px 4px 0}.annual-chart{height:258px;padding-top:7px}.annual-chart .lc-plot,.annual-chart .lc-x{margin-left:42px;margin-right:42px}.annual-chart .lc-plot{margin-top:9px}
+.annual-chart .lc-g .annual-right-tick{left:calc(100% + 8px);right:auto}.annual-chart .lc-g span{color:var(--ink-3)}
+.annual-bar{position:absolute;width:min(33%,22px);max-width:3.5%;transform:translateX(-50%);border-radius:2px 2px 0 0;pointer-events:none}
+.annual-chart .lc-plot svg,.annual-chart .lc-dot{pointer-events:none}.annual-chart .lc-hit{border:0;background:transparent!important;outline-offset:-1px}.annual-chart .lc-hit:hover,.annual-chart .lc-hit:focus-visible{background:color-mix(in srgb,var(--ink) 5%,transparent)!important;opacity:1}.annual-empty{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--ink-3);pointer-events:none}
+.annual-footer{display:flex;justify-content:flex-end;margin-top:9px}.annual-footer .ledger-link{padding:4px 0}
+@media(max-width:680px){.annual-chart{height:222px}.annual-chart .lc-plot,.annual-chart .lc-x{margin-left:36px;margin-right:36px}.annual-chart .lc-g span{font-size:9px}.annual-chart .lc-x span{font-size:9px}.annual-chart .lc-g .annual-right-tick{left:calc(100% + 5px)}.annual-chart .lc-g span:not(.annual-right-tick){right:calc(100% + 5px)}.annual-key{font-size:11px}.annual-bar{max-width:4.2%}}
+@media(max-width:360px){.annual-key{font-size:10px;gap:5px}.annual-key>span{gap:4px}.annual-chart .lc-plot,.annual-chart .lc-x{margin-left:32px;margin-right:32px}.annual-chart .lc-x span{font-size:8px}}
+</style>
+
+
+<style id="ledgeon-polished-system">
+/* Active UI: original comparison canvas, one scale of type and spacing. */
+html[data-theme] .top-pages.bottom-pages button.active{color:var(--ink)!important}
+html[data-theme] .top-pages.bottom-pages button.active::before,html[data-theme] .top-pages.bottom-pages button.active::after{background:var(--ink)!important}
+html[data-theme] .modal [data-action="remove-spending"]{color:var(--negative)!important}
+html[data-theme] .modal .input:focus,html[data-theme] .modal .select:focus,html[data-theme] .modal textarea:focus,html[data-theme] .modal .hours-input:focus-within{border-color:var(--ink-3);box-shadow:0 0 0 2px var(--border-light)}
+
+:root{--ui-gap:24px;--ui-control:var(--bg-subtle);--ui-blue:#2f7fc4;--ui-radius:7px;--ui-row:46px}
+html[data-theme] body{max-width:920px!important;padding-bottom:76px!important;line-height:1.5!important}
+html[data-theme] body .mhdr{padding:20px 30px 15px!important;min-height:66px}
+html[data-theme] .mtitle{font-size:22px!important;font-weight:650!important;letter-spacing:-.65px!important}
+.clean-page{--gutter:30px;padding:0 var(--gutter) 28px}
+.dashboard-summary{padding:24px 0 18px;border-bottom:1px solid var(--border-light)}
+.summary-main{display:flex;justify-content:space-between;align-items:center;gap:16px}.summary-figure{min-width:0}.summary-label{font-size:12px;font-weight:500;color:var(--ink-3);line-height:1.45}.summary-total{font-size:44px;font-weight:650;letter-spacing:-1.8px;line-height:1.12;margin:5px 0 0;font-variant-numeric:tabular-nums}.summary-action{flex-shrink:0}.summary-metrics{display:grid;grid-template-columns:repeat(var(--metric-count),minmax(0,1fr));gap:16px 24px;margin-top:19px}.summary-metrics>div{min-width:0}.summary-metrics span,.summary-metrics small,.paystub-metrics span{display:block;font-size:12px;color:var(--ink-3);line-height:1.4}.summary-metrics strong,.paystub-metrics strong{display:block;font-size:17px;font-weight:600;letter-spacing:-.3px;line-height:1.35;margin-top:4px;font-variant-numeric:tabular-nums}.summary-metrics small{font-size:11px;margin-top:3px}.summary-metrics strong{white-space:nowrap}
+.latest-paystub{display:flex;align-items:center;gap:22px;padding:16px 0;border-bottom:1px solid var(--border-light)}.paystub-leading{flex:1;min-width:0}.paystub-leading .summary-label{display:block}.paystub-leading>strong{display:block;font-size:25px;letter-spacing:-.6px;font-weight:650;line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums}.paystub-date{font-size:12px;color:var(--ink-3);display:block;margin-top:3px}.paystub-metrics{display:flex;align-items:flex-start;gap:22px}.paystub-metrics strong{font-size:15px}.paystub-edit{width:32px;height:32px;flex:none;border:1px solid var(--border-light);border-radius:var(--ui-radius);font-size:20px;color:var(--ink-3)}
+.clean-section{margin-top:24px;padding-top:20px;border-color:var(--border-light)}.dashboard-summary+.clean-section,.latest-paystub+.clean-section{border-top:0;padding-top:0}.clean-section .ledger-heading{margin-bottom:14px}.ledger-heading h2,.clean-section .ledger-heading h2{font-size:16px;font-weight:600;letter-spacing:-.25px}.clean-meta{font-size:12px}.clean-row{min-height:var(--ui-row);padding:11px 0;gap:12px}.clean-name,.clean-row strong{font-size:14px;font-weight:550}.clean-row-right strong{font-weight:600}.clean-dot{width:7px;height:7px;border-radius:50%}.clean-click:hover,.paystub-edit:hover{background:var(--bg-subtle)}
+/* Neutral controls: color indicates data or state, rather than decoration. */
+.ledger-primary,html[data-shade="dark"] .ledger-primary{background:var(--bg-subtle);color:var(--ink);border:1px solid var(--border);border-radius:var(--ui-radius);font-size:12px;font-weight:600;padding:8px 12px;min-height:34px;box-shadow:none}.ledger-primary:hover{background:var(--bg-hover)}.ledger-link,.back-btn{color:var(--ink-2);font-size:12px;font-weight:550}.ledger-link:hover,.back-btn:hover{color:var(--ink);text-decoration:underline}.clean-period button,.budget-period-inline button,.cal2-nav button{color:var(--ink-2);width:30px;height:30px;border:1px solid var(--border-light);border-radius:var(--ui-radius);font-size:19px;line-height:1;padding:0}.clean-period button:disabled,.budget-period-inline button:disabled{opacity:.3}.budget-period-inline span{font-size:12px;color:var(--ink-2)}
+.annual-key{border:0;padding:0 0 9px;justify-content:flex-start;gap:20px;color:var(--ink-3);font-size:12px}.annual-chart{height:268px}.annual-chart .annual-bar{width:22px;max-width:4%;border-radius:2px 2px 0 0}.annual-chart .lc-plot path{stroke-width:2.2}.lc-dot{box-shadow:0 0 0 2px var(--bg)}.annual-footer{justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--ink-3)}.annual-footer b{color:var(--ink);font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}.annual-overview .lc-wrap{padding-top:9px}.source-history-chart{height:155px}.source-history-chart .lc-plot{margin-left:52px;margin-right:6px}.source-chart-axis{display:flex;justify-content:space-between;margin:10px 6px 0 52px;font-size:11px;color:var(--ink-3)}.source-history-chart .lc-hit{background:transparent}.source-history-chart .lc-hit:hover{background:var(--bg-hover)}
+/* Expenses: keep the redesigned chart, align its legend and bills to the same row system. */
+.finance-grid{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:28px}.finance-ring{width:180px;margin:0 auto}.finance-ring-center strong{font-size:27px;font-weight:650}.finance-ring-center span{font-size:12px;color:var(--ink-3)}.finance-legend-row,.finance-list-head,.finance-expense-row{font-variant-numeric:tabular-nums}.finance-legend-row{padding:10px 0;min-height:38px}.finance-legend-head,.finance-list-head,.budget-list-label{font-size:11px;font-weight:500;color:var(--ink-3)}.finance-expense-row{display:grid;grid-template-columns:minmax(0,1fr) 82px 100px 12px;gap:12px}.finance-list-head{display:grid;grid-template-columns:minmax(0,1fr) 82px 100px 12px;gap:12px}.finance-expense-row .due,.finance-list-head span:nth-child(2){text-align:right}.finance-expense-row>strong,.finance-list-head span:nth-child(3){text-align:right}.finance-expense-row .row-chevron{justify-self:end}
+/* Budget: compact spending ledger and one funding balance. */
+.budget-list-label{display:flex;justify-content:space-between;padding:2px 24px 6px 0}.budget-spend-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(48px,.8fr) minmax(120px,auto) 12px;gap:16px;align-items:center;width:100%;min-height:43px;padding:10px 0;border-bottom:1px solid var(--border-light);text-align:left}.budget-spend-row:last-of-type{border-bottom:0}.budget-spend-value{text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.budget-spend-value small{font-size:12px;font-weight:400;color:var(--ink-3)}.clean-progress{height:4px;background:var(--border-light)}.budget-fund-summary{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:0 0 12px}.budget-fund-summary>div:first-child strong{display:block;font-size:28px;letter-spacing:-.6px;font-weight:650;line-height:1.25;margin-top:3px;color:var(--ink);font-variant-numeric:tabular-nums}.budget-fund-side{display:grid;gap:6px;font-size:12px;color:var(--ink-3)}.budget-fund-side span{display:flex;justify-content:space-between;gap:18px}.budget-fund-side b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.compact-budget .budget-fund-track{height:5px;background:var(--border-light)}.compact-budget .budget-fund-track i{background:var(--ui-blue)}.compact-funding-actions{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:12px 0}.compact-bill{min-height:42px;padding:8px 0}.compact-bill .clean-name{font-size:13px}.compact-bill button{color:var(--ink-2);border:1px solid var(--border-light);border-radius:var(--ui-radius);padding:4px 8px;text-align:center}.compact-bill button:hover{background:var(--bg-hover)}.clean-details summary{min-height:44px;font-size:13px;font-weight:500;color:var(--ink-2)}.compact-calendar{margin-top:24px}.compact-calendar .cal2-d.sel{background:var(--bg-hover);color:var(--ink);border-color:var(--border)}.compact-calendar .cal2-d.today{color:var(--ink);font-weight:650}.compact-calendar .cal2-lh{border-color:var(--border-light)}
+/* Same controls and type in all editing dialogs and detail screens. */
+html[data-theme] .modal-c{border-radius:12px!important;border:1px solid var(--border);box-shadow:0 16px 48px #0005!important;max-width:480px}.modal-bd{background:rgba(0,0,0,.55)}html[data-theme] .modal-t{font-size:17px!important;font-weight:600!important;padding:18px 20px 13px!important}.modal .budget-amounts-form,.modal form{padding:18px 20px!important}.modal .flbl{font-size:12px!important;color:var(--ink-3)!important}.modal .input,.modal .select,.modal textarea,.modal .hours-input{border-radius:var(--ui-radius)!important;border-color:var(--border);background:var(--bg-subtle);min-height:39px}.modal .tip-box{border-radius:var(--ui-radius);background:var(--bg-subtle);padding:12px}.modal .factions{gap:9px}.modal .factions button{border-radius:var(--ui-radius)!important;background:var(--bg-subtle);border:1px solid var(--border-light);min-height:36px;color:var(--ink-2)}.modal .factions button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}.modal .factions button.danger{color:var(--negative)}.modal .sf-activity-row{font-size:13px;padding:10px 0}.modal .sf-action{font-size:12px!important;color:var(--ink-2)!important}.modal .clean-details{margin-top:0}.mhdr-menu{background:var(--bg)!important;border-color:var(--border-light)!important;border-radius:10px!important}.mhdr-menu .menu-action,.mhdr-menu .theme-grid button{font-size:12px!important}.mhdr-menu .theme-grid button.current{color:var(--ink)!important;background:var(--bg-hover)!important;border-color:var(--border)!important}.source-overview .clean-section .row.source-row{padding:11px 0!important}.source-overview .source-delete button{font-size:13px}.compare-overview>.ledger-heading{margin:14px 0 0}.compare-overview .detail-top{padding:18px 0 0}.compare-overview .lc-wrap{padding:5px 0 12px}.compare-overview .lc-key{margin:0 0 14px}.compare-overview .clean-section{margin-top:22px}.top-pages.bottom-pages button.active{color:var(--ink)!important}.top-pages.bottom-pages button.active::after{background:var(--ink)!important}.top-pages.bottom-pages button.active::before{background:var(--ink)!important}
+@media(max-width:680px){html[data-theme] body .mhdr{padding:17px 20px 12px!important;min-height:58px}.clean-page{--gutter:20px}.dashboard-summary{padding:19px 0 15px}.summary-total{font-size:38px}.summary-metrics{gap:12px;grid-template-columns:repeat(var(--metric-count),minmax(0,1fr));margin-top:16px}.summary-metrics strong{font-size:15px}.summary-metrics span{font-size:11px}.summary-metrics small{font-size:10px}.latest-paystub{gap:12px;flex-wrap:wrap;position:relative;padding:13px 0}.paystub-leading{flex:1 1 100%}.paystub-leading>strong{font-size:23px}.paystub-metrics{gap:18px;flex-wrap:wrap;padding-right:34px}.paystub-metrics span{font-size:11px}.paystub-metrics strong{font-size:14px}.paystub-edit{position:absolute;top:18px;right:0}.clean-section{margin-top:20px;padding-top:17px}.annual-chart{height:224px}.annual-chart .annual-bar{width:13px;max-width:4.5%}.annual-key{font-size:11px;gap:15px}.annual-footer{font-size:11px}.annual-footer .ledger-link{font-size:11px}.finance-grid{grid-template-columns:1fr;gap:8px}.finance-ring{width:154px}.finance-legend-row{min-height:35px;padding:8px 0}.finance-expense-row,.finance-list-head{grid-template-columns:minmax(0,1fr) 49px 75px 9px;gap:8px}.finance-expense-row .clean-name{font-size:13px}.budget-spend-row{grid-template-columns:minmax(85px,1fr) minmax(30px,.6fr) auto 8px;gap:9px;padding:10px 0}.budget-spend-row .clean-name{font-size:13px}.budget-spend-value{font-size:12px}.budget-spend-value small{font-size:11px}.budget-fund-summary>div:first-child strong{font-size:23px}.budget-fund-side span{gap:8px}.compact-bill button{padding:4px 5px}.budget-period-inline button{width:24px;height:27px}.budget-period-inline{gap:4px}.budget-period-inline span{font-size:11px}.summary-action .ledger-primary{padding:7px 9px}.summary-main{gap:10px}.source-overview .summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.clean-page{--gutter:16px}.summary-total{font-size:32px}.summary-metrics strong{font-size:13px}.summary-metrics span{font-size:10px}.paystub-metrics{gap:12px}.budget-spend-row{gap:6px}.budget-spend-value{font-size:11px}.budget-spend-value small{font-size:10px}.annual-footer .ledger-link{font-size:10px}.summary-main:has(.budget-period-inline){flex-wrap:wrap}}
+</style>
+<style id="expense-composition-refinement">
+/* The chart is part of the monthly summary, not a second expense table. */
+.expenses-overview .dashboard-summary{border-bottom:0;padding-bottom:12px}
+.expenses-overview .expense-compact-chart{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:20px;max-width:560px;margin:0;padding:10px 0 14px}
+.expense-compact-chart .finance-ring{width:112px;margin:0;aspect-ratio:1}
+.expense-compact-chart .finance-ring-center strong{font-size:17px;font-weight:650;letter-spacing:-.5px;line-height:1.15}
+.expense-compact-chart .finance-ring-center span{font-size:10px;margin-top:3px;white-space:nowrap}
+.expense-compact-chart .ring-segment:hover,.expense-compact-chart .ring-segment:focus-visible{stroke-width:21}
+.expense-compact-chart .allocation-key{grid-template-columns:minmax(0,1fr);gap:7px 22px}
+.expense-compact-chart .allocation-key-row{grid-template-columns:7px minmax(0,1fr) auto;gap:8px;font-size:12px;line-height:1.4}
+.expense-compact-chart .allocation-key-row span{font-weight:400;overflow-wrap:anywhere}
+.expense-compact-chart .allocation-key-row strong{font-weight:550;font-size:12px}
+.expenses-overview .expense-compact-chart+.clean-section{margin-top:6px;padding-top:16px;border-top:1px solid var(--border-light)}
+@media(min-width:681px){.expenses-overview .expense-compact-chart{grid-template-columns:120px minmax(0,1fr);gap:28px;max-width:660px}.expense-compact-chart .finance-ring{width:120px}.expense-compact-chart .allocation-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px}}
+@media(max-width:360px){.expenses-overview .expense-compact-chart{grid-template-columns:96px minmax(0,1fr);gap:12px}.expense-compact-chart .finance-ring{width:96px}.expense-compact-chart .finance-ring-center strong{font-size:14px}.expense-compact-chart .allocation-key-row,.expense-compact-chart .allocation-key-row strong{font-size:11px}}
 </style>
 </head>
 
@@ -4327,7 +4449,7 @@ html[data-theme] .modal-c{background:var(--bg)!important;box-shadow:0 15px 45px 
   <button data-tab="budget">Budget</button>
 </nav>
 
-<div class="modal" id="modal-spending" role="dialog" aria-modal="true" aria-labelledby="spending-modal-title"><div class="modal-bd" data-action="close-modal"></div><div class="modal-c"><div class="modal-t" id="spending-modal-title">Log spending</div><div class="budget-amounts-form"><div class="frow"><div class="fcol"><label class="flbl" for="spending-category">Category</label><input class="input" id="spending-category" maxlength="30" required></div></div><div class="frow"><div class="fcol"><label class="flbl" for="spending-budget-mode">Budget</label><select class="select" id="spending-budget-mode"><option value="percent">Percent (%)</option><option value="fixed">Dollars ($)</option></select></div><div class="fcol"><label class="flbl" for="spending-budget-value">Suggested amount</label><input class="input" id="spending-budget-value" type="number" min="0" step="0.01" required></div></div><div class="frow"><div class="fcol"><label class="flbl" for="spending-amount">Amount</label><input class="input" id="spending-amount" type="number" min="0.01" step="0.01" required></div><div class="fcol"><label class="flbl" for="spending-date">Date</label><input class="input" id="spending-date" type="date" required></div></div><div class="frow"><div class="fcol"><label class="flbl" for="spending-note">Note</label><input class="input" id="spending-note" maxlength="120"></div></div><div class="factions"><button type="button" data-action="close-modal">Cancel</button><button type="button" class="primary" data-action="save-spending">Save</button></div><div id="category-spending-entries"></div></div></div></div>
+<div class="modal" id="modal-spending" role="dialog" aria-modal="true" aria-labelledby="spending-modal-title"><div class="modal-bd" data-action="close-modal"></div><div class="modal-c"><div class="modal-t" id="spending-modal-title">Log spending</div><div class="budget-amounts-form"><details class="clean-details" style="margin:0 0 12px"><summary>Category settings</summary><div class="frow"><div class="fcol"><label class="flbl" for="spending-category">Category</label><input class="input" id="spending-category" maxlength="30" required></div></div><div class="frow"><div class="fcol"><label class="flbl" for="spending-budget-mode">Budget</label><select class="select" id="spending-budget-mode"><option value="percent">Percent (%)</option><option value="fixed">Dollars ($)</option></select></div><div class="fcol"><label class="flbl" for="spending-budget-value">Suggested amount</label><input class="input" id="spending-budget-value" type="number" min="0" step="0.01" required></div></div></details><div class="frow"><div class="fcol"><label class="flbl" for="spending-amount">Amount</label><input class="input" id="spending-amount" type="number" min="0.01" step="0.01" required></div><div class="fcol"><label class="flbl" for="spending-date">Date</label><input class="input" id="spending-date" type="date" required></div></div><div class="frow"><div class="fcol"><label class="flbl" for="spending-note">Note</label><input class="input" id="spending-note" maxlength="120"></div></div><div class="factions"><button type="button" data-action="close-modal">Cancel</button><button type="button" class="primary" data-action="save-spending">Save</button></div><div id="category-spending-entries"></div></div></div></div>
 <div class="modal" id="modal-bill-entry" role="dialog" aria-modal="true" aria-labelledby="bill-entry-title"><div class="modal-bd" data-action="close-modal"></div><div class="modal-c"><div class="modal-t" id="bill-entry-title">Add to bill savings</div><form id="bill-entry-form"><div class="frow"><div class="fcol"><label class="flbl" for="bill-entry-amount">Amount</label><input class="input" id="bill-entry-amount" type="number" min="0" step="0.01" required></div></div><div class="factions"><button type="button" data-action="close-modal">Cancel</button><button class="primary" id="bill-entry-submit" type="submit">Add</button></div></form></div></div>
 <div class="modal" id="modal-budget-categories" role="dialog" aria-modal="true" aria-labelledby="budget-categories-title"><div class="modal-bd" data-action="close-modal"></div><div class="modal-c"><div class="modal-t" id="budget-categories-title">Spending categories</div><form id="budget-categories-form"><div id="budget-category-fields"></div><div class="factions"><button type="button" data-action="close-modal">Cancel</button><button type="submit" class="primary">Save</button></div></form></div></div>
 <div class="modal" id="modal-budget-amounts" role="dialog" aria-modal="true" aria-labelledby="budget-amounts-title">
@@ -5602,14 +5724,14 @@ function buildSourceChart(entries) {
 
 // Simple line chart of one source's paychecks.
 function buildSourceLine(entries) {
-  const pts = entries.map(i => ({ date: i.receivedAt || i.createdAt || '', amt: parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0, cash: incomeCashAmount(i) }))
-    .filter(x => x.date && x.amt > 0).sort((a, b) => a.date.localeCompare(b.date));
-  if (pts.length < 2) return '';
-  const max = Math.max(...pts.map(x => x.amt)), W = 100, n = pts.length;
-  const xy = pts.map((x, k) => [k / (n - 1) * W, 38 - x.amt / max * 34]);
-  const d = xy.map((q, k) => (k ? 'L' : 'M') + q[0].toFixed(2) + ',' + q[1].toFixed(2)).join(' ');
-  const hits = pts.map((x, k) => `<div class="sl-hit" style="left:${(k / (n - 1) * 100).toFixed(2)}%" data-amount="${x.amt}" data-cash="${x.cash}" data-label="${escHTML(exactDate(x.date))}"></div>`).join('');
-  return `<div class="sl-chart"><div class="sl-plot"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>${hits}</div><div class="ss-axis"><span>${exactDate(pts[0].date)}</span><span>${exactDate(pts[n - 1].date)}</span></div></div>`;
+ const pts=entries.map(i=>({date:paycheckDate(i),amt:moneyValue(i.amount),cash:incomeCashAmount(i)})).filter(x=>x.date&&x.amt>0).sort((a,b)=>a.date.localeCompare(b.date)).slice(-24);
+ if(!pts.length)return '<div class="clean-empty">No paychecks recorded.</div>';
+ const n=pts.length,raw=Math.max(1,...pts.map(x=>x.amt))/4,mag=10**Math.floor(Math.log10(raw)),q=raw/mag,step=(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*mag,max=step*4;
+ const X=k=>(k+.5)/n*100,Y=v=>100-v/max*100,color=chartPalette()[4];
+ const grid=Array.from({length:5},(_,i)=>`<div class="lc-g${i===4?' lc-zero':''}" style="top:${i*25}%"><span>${fmtMoney(max-i*step,{round:true})}</span></div>`).join('');
+ const d=pts.map((v,k)=>`${k?'L':'M'}${X(k)},${Y(v.amt)}`).join(' ');
+ const dots=pts.map((v,k)=>`<i class="lc-dot" style="left:${X(k)}%;top:${Y(v.amt)}%;background:${color}"></i><div class="lc-hit" tabindex="0" style="left:${k/n*100}%;width:${100/n}%" data-amount="${v.amt}" data-cash="${v.cash}" data-label="${escHTML(exactDate(v.date))}" aria-label="${escHTML(exactDate(v.date))}: ${fmtMoney(v.amt)}"></div>`).join('');
+ return `<div class="lc-wrap source-chart-wrap"><div class="lc source-history-chart"><div class="lc-plot">${grid}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" style="stroke:${color}"></path></svg>${dots}</div><div class="source-chart-axis"><span>${escHTML(shortDate(pts[0].date))}</span><span>${escHTML(shortDate(pts[n-1].date))}</span></div></div></div>`;
 }
 
 function renderSourceDetail(sourceName) {
@@ -5653,11 +5775,7 @@ function renderSourceDetail(sourceName) {
     lastDate ? `latest ${exactDate(lastDate)}` : ''
   ].filter(Boolean).join(' · ');
 
-  const hero = `<div class="detail-top">
-      <button class="back-btn" data-action="close-source-detail">← Income</button>
-    </div>
-    <div class="p5-hero src-hero"><div class="p5-l">${escHTML(sourceName)}</div><div class="p5-big">${fmtMoney(total, {round:true})}</div>
-    <div class="x5-s src-sub">${[heroSub, [fmtMoney(avgPaycheck,{round:true})+' avg', avgMonthlyTakeHome===null?'':fmtMoney(avgMonthlyTakeHome,{round:true})+'/mo', totalHours>0?'$'+avgHourly.toFixed(2)+'/hr':'', totalCash>0?fmtMoney(totalCash,{round:true})+' cash ('+(totalCash/total*100).toFixed(0)+'%)':''].filter(Boolean).map(t=>`<span class="nw">${t}</span>`).join(' · ')].filter(Boolean).join('<br>')}</div></div>`;
+  const hero = `<div class="clean-back"><button class="ledger-link" data-action="close-source-detail">← Income</button></div>${cleanSummary(escHTML(sourceName)+' · All time',fmtMoney(total,{round:true}),[['Total hours',totalHours>0?fmtHM(totalHours):'—'],['Avg. hourly',totalHours>0?'$'+avgHourly.toFixed(2):'—'],['Avg. paycheck',fmtMoney(avgPaycheck,{round:true})],['Avg. monthly',avgMonthlyTakeHome===null?'—':fmtMoney(avgMonthlyTakeHome,{round:true})],['Cash tips',fmtMoney(totalCash,{round:true})]],cleanAction('+ Add income','data-action="open-modal" data-type="income" data-source="'+escHTML(sourceName)+'"',true))}`;
   const rows = entries.map(i => {
     const amt = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
     const hrs = Number(i.hours) || 0;
@@ -5687,337 +5805,51 @@ function renderSourceDetail(sourceName) {
       </div>`;
   }).join('');
 
-  return `${hero}
-    ${buildSourceLine(entries)}
-    ${sh('Paystubs', {
-      add: { action: 'open-modal', type: 'income', label: '+ Add', source: sourceName }
-    })}
-    ${rows}<div class="source-delete"><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete income source</button><p>Removes this source and all ${entries.length} recorded paychecks.</p></div>`;
+  return `<div class="clean-page source-overview">${hero}${cleanSection('Recent paychecks',buildSourceLine(entries))}${cleanSection('Paystubs',rows)}<details class="clean-section clean-details"><summary>Manage source</summary><div class="source-delete"><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete income source</button><p>Removes all ${entries.length} recorded paychecks for this source.</p></div></details></div>`;
 }
 
+// Shared page structure for the three main dashboards and source details.
+function cleanSummary(label, amount, metrics, action = '', extra = '') {
+  return `<section class="dashboard-summary"><div class="summary-main"><div class="summary-figure"><div class="summary-label">${label}</div><div class="summary-total">${amount}</div>${extra}</div>${action?`<div class="summary-action">${action}</div>`:''}</div>${metrics.length?`<div class="summary-metrics" style="--metric-count:${metrics.length}">${metrics.map(m=>`<div><span>${m[0]}</span><strong${m[2]?' class="'+m[2]+'"':''}>${m[1]}</strong>${m[3]?`<small>${m[3]}</small>`:''}</div>`).join('')}</div>`:''}</section>`;
+}
+function cleanSection(title, body, action = '', cls = '') {
+  return `<section class="clean-section ${cls}"><div class="ledger-heading"><h2>${title}</h2>${action}</div>${body}</section>`;
+}
+function cleanAction(label, attrs, primary = false) {
+  return `<button class="${primary?'ledger-primary':'ledger-link'}" ${attrs}>${label}</button>`;
+}
 function renderIncome() {
   if (sourceDetailView) return renderSourceDetail(sourceDetailView);
   if (incomeChartsView) return renderChartsTab();
-
-  const stats = getIncomeStats();
-  const nowD = new Date();
-
-  const ytdSub = `<span class="ytd-metrics">${stats.ytdHours>0?`<span class="ytd-metric"><strong>${Math.round(stats.ytdHours).toLocaleString()}</strong> hrs</span><span class="ytd-metric ytd-rate"><strong>$${stats.ytdHourly.toFixed(2)}</strong> /hr</span>`:''}${stats.ytdTips>0?`<span class="ytd-metric"><strong>${fmtMoney(stats.ytdTips,{round:true})}</strong> cash</span>`:''}</span>`;
-  const ytdBlock = blk('Year to date', fmtMoney(stats.ytdIncome, {round:true}), ytdSub);
-
-  const curMonthStats = getMonthlyStats(nowD.getFullYear(), nowD.getMonth());
-
-  const payPeriodType = detectPayPeriodType();
-  const payPeriodCount = payPeriodType === 'biweekly' ? 40 : 70;
-  const payHist = getPayPeriodHistory(payPeriodCount);
-  const periodsThisYearWithIncome = payHist.list.filter(h =>
-    h.start.getFullYear() === nowD.getFullYear() && h.income > 0
-  );
-  const payPeriodYtdAvg = periodsThisYearWithIncome.length > 0
-    ? periodsThisYearWithIncome.reduce((sum, h) => sum + h.income, 0) / periodsThisYearWithIncome.length
-    : 0;
-
-  const prevMonthD = new Date(nowD.getFullYear(), nowD.getMonth() - 1, 1);
-  const prevMonthIncome = getMonthlyStats(prevMonthD.getFullYear(), prevMonthD.getMonth()).income;
-
-  // Running YTD monthly-average change:
-  // compare today's YTD monthly average with the YTD average before this month.
-  let prevYtdMonthlySum = 0;
-  let prevYtdMonthlyCount = 0;
-  for (let m = 0; m < nowD.getMonth(); m++) {
-    const amt = getMonthlyStats(nowD.getFullYear(), m).income;
-    if (amt > 0) {
-      prevYtdMonthlySum += amt;
-      prevYtdMonthlyCount++;
-    }
+  const stats=getIncomeStats(), now=new Date(), year=String(now.getFullYear());
+  const month=getMonthlyStats(now.getFullYear(),now.getMonth());
+  const cash=state.income.filter(i=>paycheckDate(i).slice(0,4)===year).reduce((n,i)=>n+incomeCashAmount(i),0);
+  const fmt=n=>fmtMoney(n,{round:true});
+  const latest=state.income.filter(i=>(!i.frequency||i.frequency==='once')&&paycheckDate(i)&&paycheckDate(i)<=isoDate(todayStart())&&moneyValue(i.amount)>0).sort((a,b)=>paycheckDate(b).localeCompare(paycheckDate(a)))[0];
+  const latestHours=Number(latest?.hours)||0;
+  const latestBase=latest?moneyValue(latest.baseAmount ?? latest.amount):0;
+  const latestCash=latest?incomeCashAmount(latest):0;
+  const latestRate=latestHours>0?moneyValue(latest.amount)/latestHours:null;
+  const monthName=now.toLocaleDateString('en-US',{month:'long'});
+  const recorded=yearlyChartSeries().find(g=>g.year===year);
+  const yearTotal=recorded?recorded.months.slice(0,now.getMonth()+1).reduce((n,v)=>n+(v??0),0):0;
+  const yearMonth=recorded?.months[now.getMonth()]??0;
+  // Historical average, not the forecast: completed months with recorded income.
+  const completedMonths=(recorded?.months||[]).slice(0,now.getMonth()).filter(v=>v!==null);
+  const monthlyAverage=completedMonths.length?completedMonths.reduce((n,v)=>n+v,0)/completedMonths.length:null;
+  const recent=state.income.filter(i=>(!i.frequency||i.frequency==='once')&&paycheckDate(i)&&paycheckDate(i)<=isoDate(todayStart())&&(!latest||i.source===latest.source)).sort((a,b)=>paycheckDate(b).localeCompare(paycheckDate(a))).slice(0,4);
+  const recentAvg=recent.length?recent.reduce((n,i)=>n+moneyValue(i.baseAmount??i.amount),0)/recent.length:null;
+  const headline=cleanSummary(`${year} · Year to date`,fmtMoney(yearTotal,{round:true}),[[`${monthName} income`,fmtMoney(yearMonth)],['Avg. monthly',monthlyAverage===null?'—':fmtMoney(monthlyAverage)],['Monthly forecast',stats.ytdAvgMonthly>0?fmt(stats.ytdAvgMonthly):'—']],cleanAction('+ Add income','data-action="open-modal" data-type="income"',true));
+  const latestCard=latest?`<section class="latest-paystub"><div class="paystub-leading"><span class="summary-label">Latest paycheck</span><strong>${fmtMoney(latestBase)}</strong><span class="paystub-date">${escHTML(latest.source||'Income')} · ${escHTML(shortDate(paycheckDate(latest)))}</span></div><div class="paystub-metrics">${latestHours>0?`<div><span>Hours</span><strong>${Number(latestHours.toFixed(2))}h</strong></div><div><span>Hourly${latestCash>0?' incl. cash':''}</span><strong>${fmtMoney(latestRate)}</strong></div>`:''}${latestCash>0?`<div><span>Cash tips</span><strong>${fmtMoney(latestCash)}</strong></div>`:''}<div title="Average of up to four most recent paychecks from this source, excluding separate cash tips"><span>Avg. paycheck</span><strong>${recentAvg===null?'—':fmtMoney(recentAvg)}</strong><small>Last ${recent.length} checks</small></div></div><button class="paystub-edit" data-action="edit" data-type="income" data-id="${escHTML(latest.id)}" aria-label="Edit latest paycheck">›</button></section>`:'';
+  const groups=new Map();
+  for(const i of state.income){
+    const name=i.source||'Unknown', d=paycheckDate(i);
+    if(!groups.has(name))groups.set(name,{name,total:0,count:0,latest:'',yearTotal:0,yearCount:0});
+    const g=groups.get(name);g.total+=moneyValue(i.amount);g.count++;if(d>g.latest)g.latest=d;
+    if(d.slice(0,4)===year){g.yearTotal+=moneyValue(i.amount);g.yearCount++;}
   }
-  const prevYtdMonthlyAvg = prevYtdMonthlyCount > 0
-    ? prevYtdMonthlySum / prevYtdMonthlyCount
-    : 0;
-
-  // Weekly average for the current year, based on actual rolling weekly buckets.
-  const weeklyHistory = getPayPeriodHistory(104);
-  const weeklyBuckets = weeklyHistory.periodType === 'weekly'
-    ? weeklyHistory.list
-    : (() => {
-        // If the detected paycheck cadence is biweekly, derive weekly buckets directly
-        // so this metric remains a true weekly average.
-        const out = [];
-        const todayD = todayStart();
-        let anchor = null;
-        for (const i of state.income) {
-          const d = parseISODate(i.receivedAt || i.createdAt);
-          if (!d) continue;
-          const ds = startOfDay(d);
-          if ((ds <= todayD || !i.frequency || i.frequency === 'once') && (!anchor || ds > anchor)) anchor = ds;
-        }
-        if (!anchor) anchor = todayD;
-        let curStart = new Date(anchor);
-        while (addCalendarDays(curStart, 7) <= todayD) {
-          curStart = addCalendarDays(curStart, 7);
-        }
-        const end0 = addCalendarDays(curStart, 7);
-        for (let i = 103; i >= 0; i--) {
-          const end = addCalendarDays(end0, -i * 7);
-          const start = addCalendarDays(end, -7);
-          let income = 0;
-          for (const item of state.income) {
-            for (const occ of recordedIncomeOccurrences(item, start, end)) income += occ.amount;
-          }
-          out.push({ start, end, income, current: i === 0 });
-        }
-        return out;
-      })();
-
-  const ytdWeeklyBuckets = weeklyBuckets.filter(h =>
-    h.start.getFullYear() === nowD.getFullYear() && h.income > 0
-  );
-  const weeklyYtdAvg = ytdWeeklyBuckets.length
-    ? ytdWeeklyBuckets.reduce((sum, h) => sum + h.income, 0) / ytdWeeklyBuckets.length
-    : 0;
-
-  const previousYtdWeeklyBuckets = ytdWeeklyBuckets.slice(0, -1);
-  const previousWeeklyYtdAvg = previousYtdWeeklyBuckets.length
-    ? previousYtdWeeklyBuckets.reduce((sum, h) => sum + h.income, 0) / previousYtdWeeklyBuckets.length
-    : 0;
-
-  function pctChange(current, previous) {
-    if (!(previous > 0)) return null;
-    return ((current - previous) / previous) * 100;
-  }
-
-  function statDelta(value) {
-    if (value === null || !isFinite(value)) return '';
-    const cls = value > 0 ? 'up' : value < 0 ? 'down' : 'flat';
-    const sign = value > 0 ? '+' : '';
-    return `<div class="st-delta ${cls}">${sign}${value.toFixed(1)}%</div>`;
-  }
-
-  const monthDelta = pctChange(curMonthStats.income, prevMonthIncome);
-  const monthlyAvgDelta = pctChange(stats.ytdAvgMonthly, prevYtdMonthlyAvg);
-
-  const recentPaystubs = state.income
-    .map(i => ({
-      item: i,
-      date: parseISODate(i.receivedAt || i.createdAt),
-      amount: parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0
-    }))
-    .filter(x => x.date && x.amount > 0)
-    .sort((a, b) => b.date - a.date);
-
-  const latestPaystub = recentPaystubs[0] || null;
-  const previousPaystub = recentPaystubs[1] || null;
-  const latestPaystubAmount = latestPaystub ? latestPaystub.amount : 0;
-  const paystubDelta = latestPaystub && previousPaystub
-    ? pctChange(latestPaystub.amount, previousPaystub.amount)
-    : null;
-
-  const statTrioHTML = `<div class="stat-trio">
-    <div class="st">
-      <div class="st-label">This month</div>
-      <div class="st-value positive">${fmtMoney(curMonthStats.income, {round:true})}</div>
-      
-    </div>
-    <div class="st">
-      <div class="st-label" title="Logged income this month plus remaining paydays at the paycheck EMA">Monthly est.</div>
-      <div class="st-value">${fmtMoney(stats.ytdAvgMonthly, {round:true})}</div>
-      
-    </div>
-    <div class="st">
-      <div class="st-label" title="Most recent income entry">Latest paystub</div>
-      <div class="st-value">${fmtMoney(latestPaystubAmount, {round:true})}</div>
-      
-    </div>
-  </div>`;
-
-  let trendList = [];
-  let trendMeta = '';
-
-  if (incomeChartMode === 'payperiod') {
-    // Render the full fetched history (already buffered via payPeriodCount) so
-    // there's real history to scroll back through, but keep the visible
-    // default window the same size as before for trendMeta reference.
-    const visiblePeriods = payHist.periodType === 'biweekly' ? 18 : 28;
-    const periodSlice = payHist.list;
-    const visibleSlice = periodSlice.slice(-visiblePeriods);
-    if (visibleSlice.length) {
-      const first = visibleSlice[0].start;
-      const lastEntryDates = state.income
-        .map(i => parseISODate(i.receivedAt || i.createdAt))
-        .filter(Boolean)
-        .sort((a,b) => b-a);
-      const last = lastEntryDates[0] || visibleSlice[visibleSlice.length - 1].start;
-      trendMeta = `${first.toLocaleDateString('en-US', {month:'short', day:'numeric'})} – ${last.toLocaleDateString('en-US', {month:'short', day:'numeric'})}`;
-    } else {
-      trendMeta = 'Pay periods';
-    }
-
-    const averages = paycheckEMA(periodSlice, payHist.periodDays);
-    trendList = periodSlice.map((h, idx, arr) => {
-      // Tooltip should show the actual date entered on the income item, not the bucket range.
-      const receivedDates = state.income
-        .map(i => parseISODate(i.receivedAt || i.createdAt))
-        .filter(d => d && d >= h.start && d < h.end)
-        .sort((a, b) => b - a);
-
-      const receivedDate = receivedDates[0] || h.start;
-      const tipLabel = receivedDate.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
-      });
-
-      // Keep bottom labels consistent: compact M/D at a regular cadence.
-      const labelEvery = payHist.periodType === 'biweekly' ? 2 : 4;
-      const showLabel = idx % labelEvery === 0 || (idx === arr.length - 1 && idx % labelEvery >= 2); // skip the last label if it would crowd the previous one
-      const label = showLabel
-        ? `${receivedDate.getMonth() + 1}/${receivedDate.getDate()}`
-        : '';
-
-      return {
-        label,
-        tipLabel,
-        income: h.income,
-        cash: state.income.reduce((n, i) => { const d = parseISODate(i.receivedAt || i.createdAt); return d && d >= h.start && d < h.end ? n + incomeCashAmount(i) : n; }, 0),
-        movingAverage: averages[idx],
-        current: h.current
-      };
-    });
-  } else {
-    const monthsBack = 35;
-    const visibleMonthsBack = 13;
-    const firstVisibleD = new Date(nowD.getFullYear(), nowD.getMonth() - visibleMonthsBack, 1);
-    trendMeta = `${firstVisibleD.toLocaleString('en-US', {month:'short'})} '${String(firstVisibleD.getFullYear()).slice(-2)} – ${nowD.toLocaleString('en-US', {month:'short'})} '${String(nowD.getFullYear()).slice(-2)}`;
-    for (let i = monthsBack; i >= 0; i--) {
-      const d = new Date(nowD.getFullYear(), nowD.getMonth() - i, 1);
-      const mStats = getMonthlyStats(d.getFullYear(), d.getMonth());
-      const label = i === 0 || i === monthsBack || d.getMonth() === 0
-        ? `${d.getMonth() + 1}/${String(d.getFullYear()).slice(-2)}`
-        : String(d.getMonth() + 1);
-      const tipLabel = d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-      const cash = state.income.reduce((n, it) => { const dd = parseISODate(it.receivedAt || it.createdAt); return dd && dd.getFullYear() === d.getFullYear() && dd.getMonth() === d.getMonth() ? n + incomeCashAmount(it) : n; }, 0);
-      trendList.push({ label, tipLabel, income: mStats.income, cash, current: i === 0 });
-    }
-  }
-
-  const monthlyExpenseTotal=roundCash(state.bills.filter(b=>b.recurring && b.recurring!=='once').reduce((sum,b)=>sum+monthlyEq(moneyValue(b.amount),b.recurring),0));
-  const trendWithData = trendList.filter(h => h.income > 0);
-  let trendChartHTML;
-
-  if (trendWithData.length === 0) {
-    trendChartHTML = `<div class="chart-empty">No income recorded for this view</div>`;
-  } else {
-    const chartMax = Math.max(...trendWithData.map(h => h.income), incomeChartMode === 'monthly' ? monthlyExpenseTotal*1.08 : 0, 1);
-    const cols = trendList.map(h => {
-      const hasIncome = h.income > 0;
-      const heightPct = hasIncome ? Math.min(100, Math.max(3, (h.income / chartMax) * 100)) : 0;
-      const barInner = hasIncome
-        ? `<div class="bar${h.current ? ' cur' : ''}" style="height:${heightPct}%">${h.cash > 0 ? `<b class="bar-cash" style="height:${Math.min(100, h.cash / h.income * 100).toFixed(1)}%"></b>` : ''}</div>`
-        : '';
-      return `<div class="chart-col${incomeChartMode === 'payperiod' ? ' payperiod-col' : ''}" data-amount="${h.income}" data-cash="${h.cash || 0}" ${Number.isFinite(h.movingAverage) ? `data-moving-average="${h.movingAverage}"` : ''} data-label="${escHTML(h.tipLabel)}">
-        <div class="bar-track" style="position:relative">${barInner}</div>
-        <div class="label">${h.label}</div>
-      </div>`;
-    }).join('');
-
-    trendChartHTML = `<div class="chart">
-      <div class="chart-layout">
-        <div class="chart-y">
-          <span>${fmtMoney(chartMax, {round:true})}</span>
-          <span>${fmtMoney(chartMax/2, {round:true})}</span>
-          <span>$0</span>
-        </div>
-        ${incomeChartMode === 'payperiod'
-          ? `<div class="payperiod-scroll income-chart-scroll">
-               <div class="payperiod-inner" data-chart-max="${chartMax}">${cols}<svg class="payperiod-average" role="img" aria-label="Exponential moving average per pay period"><path></path></svg></div>
-             </div>`
-          : `<div class="monthly-scroll income-chart-scroll">
-               <div class="monthly-scroll-inner" data-chart-max="${chartMax}" data-expenses="${monthlyExpenseTotal}">${cols}<svg class="monthly-expense-overlay" role="img" aria-label="Monthly expenses ${fmtMoney(monthlyExpenseTotal)}"><line></line></svg></div>
-             </div>`}
-      </div>
-    </div>`;
-  }
-
-  const latestAverage = trendList[trendList.length - 1]?.movingAverage;
-  const trendHeader = `<div class="sh trend-head">
-    <div>
-      <h3>Trend</h3>
-      <span class="x">${trendMeta}</span>${incomeChartMode === 'payperiod' ? `<span class="average-key">EMA ${Number.isFinite(latestAverage) ? fmtMoney(latestAverage) : '—'}</span>` : monthlyExpenseTotal>0?`<span class="monthly-expense-key">Expenses ${fmtMoney(monthlyExpenseTotal)}</span>`:''}
-    </div>
-    <div class="chart-mode-links" role="group" aria-label="Income chart interval">
-      <button data-action="income-chart-mode" data-mode="monthly" class="${incomeChartMode === 'monthly' ? 'active' : ''}">Monthly</button>
-      <span class="chart-mode-sep">·</span>
-      <button data-action="income-chart-mode" data-mode="payperiod" class="${incomeChartMode === 'payperiod' ? 'active' : ''}">Pay period</button>
-    </div>
-  </div>`;
-
-  const sourceGroups = {};
-  for (const i of state.income) {
-    const amt = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
-    const hrs = Number(i.hours) || 0;
-    const key = i.source || 'Unknown';
-
-    if (!sourceGroups[key]) {
-      sourceGroups[key] = {
-        total: 0,
-        hours: 0,
-        count: 0,
-        freqSet: new Set(),
-        lastDate: '',
-        years: new Set()
-      };
-    }
-
-    const g = sourceGroups[key];
-    g.total += amt;
-    g.hours += hrs;
-    g.count++;
-    g.freqSet.add(i.frequency || 'once');
-
-    const d = i.receivedAt || i.createdAt || '';
-    if (d > g.lastDate) g.lastDate = d;
-    if (d) g.years.add(String(d).slice(0, 4));
-  }
-
-  const groupedSources = Object.keys(sourceGroups)
-    .map(name => ({ name, ...sourceGroups[name] }))
-    .sort((a, b) => b.lastDate.localeCompare(a.lastDate));
-
-  let sourcesHTML;
-  if (groupedSources.length === 0) {
-    sourcesHTML = `<div class="empty"><span class="lnk" data-action="open-modal" data-type="income">Add your first income source</span></div>`;
-  } else {
-    sourcesHTML = groupedSources.map(g => {
-      const metaParts = [
-        `${g.count} payment${g.count === 1 ? '' : 's'}`,
-        `${fmtMoney(g.total / Math.max(1, g.count))} avg`
-      ];
-
-      if (g.years.size === 1 && [...g.years][0] !== String(nowD.getFullYear())) {
-        metaParts.push([...g.years][0]);
-      }
-
-      return `<div class="row clickable source-row" data-action="view-source" data-source="${escHTML(g.name)}">
-        <div>
-          <div class="r-name">${escHTML(g.name)}</div>
-          <div class="r-meta">${metaParts.join(' · ')}</div>
-        </div>
-        <div class="source-right">
-          <span class="r-amt pos">${fmtMoney(g.total)}</span>
-          <span class="row-chevron">›</span>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  const yr = String(nowD.getFullYear());
-  const cash = state.income.filter(i => paycheckDate(i).slice(0,4) === yr).reduce((n,i) => n + incomeCashAmount(i),0);
-  const incHead = `<div class="p5-hero income-hero"><div class="income-lead"><div><div class="p5-l">${yr} · Year to date</div><div class="p5-big">${fmtMoney(stats.ytdIncome,{round:true})}</div></div><button class="ledger-primary" data-action="open-modal" data-type="income">+ Add income</button></div>
-    <div class="p5-stats income-metrics"><div><span>This month</span><strong>${fmtMoney(curMonthStats.income,{round:true})}</strong></div><div><span>Monthly est.</span><strong>${fmtMoney(stats.ytdAvgMonthly,{round:true})}</strong></div><div><span>Hours worked</span><strong>${stats.ytdHours > 0 ? Number(stats.ytdHours.toFixed(1)).toLocaleString()+'h' : '—'}</strong></div><div><span>Hourly rate</span><strong class="metric-accent">${stats.ytdHours > 0 ? '$'+stats.ytdHourly.toFixed(2) : '—'}</strong></div><div><span>Cash income</span><strong>${fmtMoney(cash,{round:true})}</strong></div></div></div>`;
-  return `<section class="income-overview">${incHead}
-    ${renderYearOverview()}
-    <section class="ledger-section income-history">${trendHeader}${trendChartHTML}</section>
-    <section class="ledger-section income-sources">${sh('Income sources',{add:{action:'open-modal',type:'income',label:'+ Add'}})}${sourcesHTML}</section></section>`;
+  const rows=[...groups.values()].sort((a,b)=>b.latest.localeCompare(a.latest)).map(g=>`<button class="clean-row clean-click" data-action="view-source" data-source="${escHTML(g.name)}"><span><span class="clean-name">${escHTML(g.name)}</span><span class="clean-meta">${g.count} payment${g.count===1?'':'s'}${g.latest?' · Last '+escHTML(g.latest.slice(0,4)===year?shortDate(g.latest):exactDate(g.latest)):''}</span></span><span class="clean-row-right"><strong>${fmtMoney(g.total)}</strong><span class="row-chevron">›</span></span></button>`).join('')||'<div class="clean-empty">No income recorded.</div>';
+  return `<div class="clean-page income-overview">${headline}${latestCard}${renderYearOverview()}${cleanSection('Income sources',rows,'<span class="clean-meta">All time</span>')}</div>`;
 }
 
 // ──── Render: expenses ─────────────────────────────────────
@@ -6045,7 +5877,7 @@ function buildExpensePieChart(total, catData, incomeBasis, options = {}) {
   // share of income rather than a share of expenses, so unspent income shows
   // up as its own "leftover" segment instead of the ring always reading 100%
   // spent. Falls back to the old expense-only basis when income isn't set.
-  const pieBasis = options.showAvailable ? Math.max(incomeBasis,total,1) : incomeBasis > 0 ? incomeBasis : total;
+  const pieBasis = Math.max(incomeBasis,total,1);
   if (incomeBasis > 0) {
     for (const s of slices) s.pct = (s.amount / pieBasis) * 100;
   }
@@ -6131,85 +5963,59 @@ function buildExpensePieChart(total, catData, incomeBasis, options = {}) {
   </div>`;
 }
 
+// Use the same chart palette as yearly income, with an independent ring renderer.
+// Compact visual key shared by both financial breakdowns.
+function financeCategoryColors() {
+  const totals={}; for(const b of state.bills){if(b.recurring&&b.recurring!=='once'){const k=b.category||'other';totals[k]=(totals[k]||0)+monthlyEq(moneyValue(b.amount),b.recurring);}}
+  const palette=chartPalette();return Object.fromEntries(Object.entries(totals).sort((a,b)=>b[1]-a[1]).map(([k],i)=>[k,palette[i%palette.length]]));
+}
+function compactAllocationKey(entries) {
+  return `<div class="allocation-key">${entries.map(c=>`<div class="allocation-key-row"><i style="background:${c.color}"></i><span title="${escHTML(c.label)}">${escHTML(c.label)}</span><strong>${fmtMoney(c.total,{round:true})}</strong></div>`).join('')}</div>`;
+}
+function financeExpenseChart(data,total,estimate) {
+  if(!data.length||total<=0)return '<div class="clean-empty">No recurring expenses.</div>';
+  const colors=financeCategoryColors();
+  const entries=data.filter(c=>c.total>0).map(c=>({...c,color:colors[c.cat]||'var(--ink-3)'})).sort((a,b)=>b.total-a.total);
+  const basis=entries.reduce((sum,c)=>sum+c.total,0);
+  if(!basis)return '<div class="clean-empty">No recurring expenses.</div>';
+  let offset=0;
+  const arcs=entries.map(c=>{
+    const share=c.total/basis*100,gap=entries.length>1?Math.min(.75,share*.18):0;
+    const dash=Math.max(0,share-gap),label=`${c.label} · ${fmtMoney(c.total)} · ${Math.round(share)}% of bills`;
+    const ring=`<circle class="ring-segment" cx="100" cy="100" r="87" pathLength="100" stroke="${c.color}" stroke-width="18" stroke-dasharray="${dash} ${100-dash}" stroke-dashoffset="${-(offset+gap/2)}" transform="rotate(-90 100 100)" tabindex="0" aria-label="${escHTML(label)}"><title>${escHTML(label)}</title></circle>`;
+    offset+=share;return ring;
+  }).join('');
+  const amount=fmtMoney(total,{round:true});
+  return `<div class="expense-compact-chart"><div class="finance-ring"><svg viewBox="0 0 200 200" role="img" aria-label="Monthly bills by category"><circle class="ring-base" cx="100" cy="100" r="87" stroke-width="18"/>${arcs}</svg><div class="finance-ring-center"><strong${amount.length>7?' style="font-size:12px"':''}>${amount}</strong><span>per month</span></div></div>${compactAllocationKey(entries)}</div>`;
+}
+// Allocate the suggested bill reserve across categories in proportion to each
+// bill's calculated per-paycheck funding need. This is a plan, not bank activity.
+function paycheckAllocation(p,tracking) {
+  const colors=financeCategoryColors(), weights={};
+  for(const r of p.rows||[]){const k=r.bill.category||'other';weights[k]=(weights[k]||0)+moneyValue(r.suggested);}
+  const groups=Object.entries(weights).filter(([,w])=>w>0).sort((a,b)=>b[1]-a[1]);
+  const totalWeight=groups.reduce((n,[,w])=>n+w,0), cents=Math.round(p.suggested*100);
+  let allocated=0;
+  const items=groups.map(([k,w],i)=>{const amount=i===groups.length-1?cents-allocated:Math.min(cents-allocated,Math.round(cents*w/totalWeight));allocated+=amount;return {label:cap(CATEGORIES[k]?.label||k),total:amount/100,color:colors[k]||'var(--ink-3)'};}).filter(x=>x.total>0);
+  if(cents>0&&!items.length)items.push({label:'Bills',total:cents/100,color:chartPalette()[0]});
+  if(tracking.total>0)items.push({label:'Spent / saved',total:tracking.total,color:'var(--ink-3)'});
+  const left=roundCash(p.available-p.suggested-tracking.total);
+  if(left>0)items.push({label:'Available',total:left,color:'var(--border)'});
+  const basis=items.reduce((n,x)=>n+x.total,0);
+  if(!basis)return '<div class="clean-empty">No allocation yet.</div>';
+  return `<div class="paycheck-allocation"><div class="allocation-track" role="img" aria-label="${escHTML(items.map(c=>c.label+': '+fmtMoney(c.total)).join(', '))}">${items.map(c=>`<span style="flex:${c.total};background:${c.color}" title="${escHTML(c.label)} · ${escHTML(fmtMoney(c.total))}"></span>`).join('')}</div>${compactAllocationKey(items)}${left<0?`<div class="allocation-shortfall">Over paycheck by ${fmtMoney(-left)}</div>`:''}</div>`;
+}
 function renderExpenses() {
-  const recurringBills = state.bills.filter(b => b.recurring && b.recurring !== 'once');
-  const recurringMonthly = recurringBills
-    .reduce((sum, b) => sum + monthlyEq(b.amount, b.recurring), 0);
-
-  const recurringCatMap = {};
-  for (const b of recurringBills) {
-    const cat = b.category || 'other';
-    if (!recurringCatMap[cat]) recurringCatMap[cat] = 0;
-    recurringCatMap[cat] += monthlyEq(b.amount, b.recurring);
-  }
-
-  const catData = Object.entries(recurringCatMap)
-    .map(([cat, total]) => ({
-      cat,
-      total,
-      label: CATEGORIES[cat]?.label || cat
-    }))
-    .filter(c => c.total > 0)
-    .sort((a, b) => b.total - a.total);
-
-  const incomeStats = getIncomeStats();
-  const ytdMonthlyIncome = incomeStats.ytdAvgMonthly || 0;
-  const expensePctIncome = ytdMonthlyIncome > 0
-    ? (recurringMonthly / ytdMonthlyIncome) * 100
-    : 0;
-
-  const hero = blk(
-    'Expenses',
-    fmtMoney(recurringMonthly, {round:true}),
-    ytdMonthlyIncome > 0
-      ? `<span class="expense-income-ratio">${expensePctIncome.toFixed(0)}%</span> of ${fmtMoney(ytdMonthlyIncome, {round:true})} estimated income this month`
-      : ''
-  );
-
-  const pieHTML = buildExpensePieChart(recurringMonthly, catData, ytdMonthlyIncome);
-  const avail = ytdMonthlyIncome - recurringMonthly;
-  const expHead = `<div class="pc-head pc-tab"><div class="pc-lead"><div><div class="pc-label">Monthly bills${ytdMonthlyIncome>0?` · ${expensePctIncome.toFixed(0)}% of income`:''}</div><div class="pc-amt">${fmtMoney(recurringMonthly)}</div></div><div class="pc-rem"><div class="sf-hero"${avail<0?' style="color:var(--negative)"':''}>${ytdMonthlyIncome>0?fmtMoney(Math.abs(avail),{round:true}):'—'}</div><div class="sf-eyebrow">${ytdMonthlyIncome>0?(avail<0?'Over income':'Left after bills'):'Add income to compare'}</div></div></div></div>`;
-
-  const bills = state.bills.slice().sort((a, b) => {
-    const ar = a.recurring && a.recurring !== 'once' ? 0 : 1;
-    const br = b.recurring && b.recurring !== 'once' ? 0 : 1;
-    if (ar !== br) return ar - br;
-    return (a.name || '').localeCompare(b.name || '');
-  });
-
-  let rowsHTML = '';
-  const catColors = catColorMap();
-  if (bills.length === 0) {
-    rowsHTML = `<div class="empty"><span class="lnk" data-action="open-modal" data-type="expenses">Add your first expense</span></div>`;
-  } else {
-    rowsHTML = bills.map(b => {
-      const cat = CATEGORIES[b.category] || CATEGORIES.other;
-      const isOnce = !b.recurring || b.recurring === 'once';
-      const amount = isOnce ? (parseFloat(b.amount) || 0) : monthlyEq(b.amount, b.recurring);
-      const meta = [
-        cap(cat.label),
-        cap(b.recurring || 'once'),
-        b.dueDate ? shortDate(b.dueDate)+(b.dueDate<isoDate(todayStart())?' · Review date':'') : ''
-      ].filter(Boolean).join(' · ');
-
-      return `<div class="row clickable source-row" data-action="edit" data-type="expenses" data-id="${b.id}">
-        <div>
-          <div class="r-name"><i class="cat-dot" style="background:${catColors[b.category||'other']||'var(--ink-4)'}"></i>${escHTML(b.name)}</div>
-          <div class="r-meta">${meta}</div>
-        </div>
-        <div class="source-right">
-          <span class="r-amt">${fmtMoney(amount, {round:true})}</span>
-          <span class="row-chevron">›</span>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  return `<div class="x5">${pieHTML}<div class="x5-side"><div class="p5-l">${avail<0?'Over income':'Left after bills'}</div><div class="x5-v"${avail<0?' style="color:var(--negative)"':''}>${ytdMonthlyIncome>0?fmtMoney(Math.abs(avail),{round:true}):'—'}</div><div class="x5-s">${ytdMonthlyIncome>0?`<span title="Monthly est. from the Income tab: this month's pay so far plus remaining paydays at the paycheck average">Bills are ${expensePctIncome.toFixed(0)}% of ${fmtMoney(ytdMonthlyIncome,{round:true})} est. monthly income</span>`:'Add income to compare'}</div></div></div>
-    ${sh('Expenses', {
-      add: { action: 'open-modal', type: 'expenses', label: '+ Add' }
-    })}
-    ${rowsHTML}`;
+  const recurring=state.bills.filter(b=>b.recurring&&b.recurring!=='once');
+  const total=recurring.reduce((n,b)=>n+monthlyEq(b.amount,b.recurring),0), est=getIncomeStats().ytdAvgMonthly||0;
+  const map={};for(const b of recurring){const cat=b.category||'other';map[cat]=(map[cat]||0)+monthlyEq(b.amount,b.recurring);}
+  const data=Object.entries(map).map(([cat,total])=>({cat,total,label:cap(CATEGORIES[cat]?.label||cat)})).filter(c=>c.total>0).sort((a,b)=>b.total-a.total);
+  const fmt=n=>fmtMoney(n,{round:true}), colors=financeCategoryColors();
+  const ordered=bills=>bills.slice().sort((a,b)=>(a.dueDate||'9999').localeCompare(b.dueDate||'9999')||(a.name||'').localeCompare(b.name||''));
+  const rows=(bills,once=false)=>ordered(bills).map(b=>`<button class="clean-row clean-click finance-expense-row" data-action="edit" data-type="expenses" data-id="${escHTML(b.id)}"><span class="clean-row-main"><i class="clean-dot" style="background:${colors[b.category||'other']||'var(--ink-4)'}"></i><span><span class="clean-name">${escHTML(b.name)}</span>${!once&&b.recurring!=='monthly'?`<span class="clean-meta">${escHTML(cap(b.recurring))} · ${fmtMoney(b.amount)}</span>`:''}</span></span><span class="due">${b.dueDate?escHTML(shortDate(b.dueDate)):'—'}</span><strong>${fmtMoney(once?moneyValue(b.amount):monthlyEq(b.amount,b.recurring))}</strong><span class="row-chevron">›</span></button>`).join('')||'<div class="clean-empty">No expenses recorded.</div>';
+  const head=label=>`<div class="finance-list-head"><span>Expense</span><span>Due</span><span>${label}</span><span></span></div>`;
+  const oneOff=state.bills.filter(b=>!b.recurring||b.recurring==='once');
+  return `<div class="clean-page expenses-overview">${cleanSummary('Monthly bills',fmt(total),[['Est. monthly income',est>0?fmt(est):'—'],['Left after bills',est>0?fmt(est-total):'—',est>0&&est<total?'clean-negative':'']],cleanAction('+ Add expense','data-action="open-modal" data-type="expenses"',true))}${financeExpenseChart(data,total,est)}${cleanSection('Recurring bills',head('Monthly')+rows(recurring))}${oneOff.length?cleanSection('One-time expenses',head('Amount')+rows(oneOff,true)):''}</div>`;
 }
 
 function buildPieChart(incTot, catData, savings, net) {
@@ -6752,52 +6558,24 @@ function billSavingsSegments(plan) {
 }
 
 let budgetPaidOpen = false;
+let cleanCalendarOpen=false;
+let budgetBillsOpen=true;
 function renderBudget() {
- const p=getPaycheckPlan();
- if(!p.check)return `${blk('Latest paycheck','No paycheck yet','')}${sh('Income',{add:{action:'open-modal',type:'income',label:'+ Add'}})}`;
- const tracking=paycheckSpending(p);
- const categories=spendingCategorySettings();
- const split=[{key:'bills',label:'Bills',total:p.suggested},...categories.map(({key,label})=>({key,label,total:tracking.targets[key]}))];
- const colors={bills:'var(--budget-bills)',groceries:'var(--budget-groceries)',gas:'var(--budget-gas)',savings:'var(--budget-savings)',other:'var(--budget-other)'};
- const basis=Math.max(p.available,split.reduce((sum,item)=>sum+item.total,0),1);
- let offset=0;
- const segments=split.map(item=>{const pct=item.total/basis*100;const segment=`<circle cx="54" cy="54" r="42" pathLength="100" fill="none" stroke="${colors[item.key]}" stroke-width="14" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="${-offset}"></circle>`;offset+=pct;return segment;}).join('');
- const afterBills=roundCash(p.available-p.suggested-tracking.total);
- const lastPayment=lastBillPayment;
- const paidBills=state.bills.filter(b=>billShownPaid(b,p)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
- const unpaidBills=state.bills.filter(b=>b.recurring && b.recurring!=='once' && !paidBills.includes(b) && !billPaidForMonth(b,p.month)).sort((a,b)=>(a.dueDate||'9999').localeCompare(b.dueDate||'9999'));
- // ---- Budget, laid out top to bottom: what's left → spending → bills → calendar ----
- const el=eligibleChecks(),pos=Math.max(0,el.indexOf(p.check)),end=p.next?new Date(p.next.getTime()-864e5):null;
- const daysLeft=end&&end>=todayStart()?Math.round((end-todayStart())/864e5)+1:null;
- const spendBudget=Math.max(0,roundCash(p.available-p.suggested));
- const overTargets=roundCash(Object.values(tracking.targets).reduce((sum,v)=>sum+v,0)-spendBudget);
- const have=p.savedTotal, need=Math.max(0,roundCash(p.target-p.paidTotal)), behind=roundCash(need-have);
- const fmt=v=>fmtMoney(v,{round:true});
- const nav=`<div class="pc-switch pc-check bx-nav"><button data-action="check-newer" aria-label="Newer paycheck"${pos===0?' disabled':''}>‹</button><span><strong>${escHTML(shortDate(paycheckDate(p.check)))} paycheck</strong> · ${fmt(p.available)}</span><button data-action="check-older" aria-label="Older paycheck"${pos>=el.length-1?' disabled':''}>›</button></div>`;
- const hero=`<div class="p5-hero bx-hero"><div class="p5-l">Left to spend</div><div class="p5-big"${afterBills<0?' style="color:var(--negative)"':''}>${afterBills<0?'−':''}${fmt(Math.abs(afterBills))}</div>
-   <div class="bx-sub">${afterBills<0?'Over budget':''}${end?`${afterBills<0?' · ':''}${daysLeft===null?'Ended':'Until'} ${escHTML(end.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}${daysLeft!==null?` · ${daysLeft} day${daysLeft===1?'':'s'} left`:''}`:''}</div>
-   <div class="bx-sum">
-     <div><span>Paycheck</span><b>${fmt(p.available)}</b></div>
-     <div><span>Bills</span><b>−${fmt(p.suggested)}</b></div>
-     <div><span>Spent</span><b>${tracking.total>0?'−':''}${fmt(tracking.total)}</b></div>
-   </div></div>`;
- const spending=`${sh('Spending')}<div class="bx-list">${categories.map(({key,label})=>{const t=tracking.targets[key],sp=tracking.spent[key],left=roundCash(t-sp),pct=t>0?Math.min(100,sp/t*100):sp>0?100:0;return `<button class="bx-cat" data-action="open-spending" data-category="${key}" aria-label="Log ${escHTML(label)} spending">
-     <span class="bx-cat-top"><i style="background:${colors[key]}"></i><span class="bx-cat-n">${escHTML(label)}</span><span class="bx-cat-v${left<0?' neg':''}">${left<0?'−':''}${fmt(Math.abs(left))} <small>${left<0?'over':'left'}</small></span></span>
-     <span class="bx-cat-meta"><span>${sp>0?`${fmt(sp)} spent of ${fmt(t)}`:`${fmt(t)} budgeted`}</span><span class="bx-log">Log</span></span>
-     <span class="bx-meter"><span style="width:${pct}%;background:${left<0?'var(--negative)':colors[key]}"></span></span></button>`;}).join('')}</div>
-   ${overTargets>0.01?`<p class="bx-alert">Categories add up to ${fmt(overTargets)} more than this paycheck's spending money.</p>`:''}`;
- const billRow=b=>`<div class="bx-bill"><div class="bx-bill-l"><span class="bx-bill-n">${escHTML(b.name)}</span><span class="bx-bill-m${b.dueDate&&b.dueDate<isoDate(todayStart())?' late':''}">${b.dueDate?`${escHTML(daysUntil(b.dueDate))} · ${escHTML(shortDate(b.dueDate))}`:'No due date'}</span></div><b>${fmt(monthlyEq(moneyValue(b.amount),b.recurring))}</b><button class="bx-btn" data-action="pay-bill" data-budget-month="${p.month}" data-due-date="${escHTML(b.dueDate||'')}" data-id="${escHTML(b.id)}" aria-label="Mark ${escHTML(b.name)} paid">Paid</button></div>`;
- const paidRow=b=>`<div class="bx-bill is-paid"><div class="bx-bill-l"><span class="bx-bill-n">${escHTML(b.name)}</span><span class="bx-bill-m">Next due ${escHTML(daysUntil(b.dueDate).replace(/^In /,'in '))}</span></div><b>${fmt(monthlyEq(moneyValue(b.amount),b.recurring))}</b><button class="bx-btn ghost" data-action="undo-bill" data-id="${escHTML(lastPayment(b).id)}" aria-label="Undo ${escHTML(b.name)} payment">Undo</button></div>`;
- const bills=`<div class="sh"><h3>Bills</h3><span class="bx-acts"><button class="sf-action" data-action="open-bill-entry">+ Add</button><button class="sf-action" data-action="open-bill-balance">Adjust</button></span></div>
-   <div class="bx-save">
-     <div class="bx-save-top"><div><span class="bx-save-l">Saved for bills</span><b>${fmt(have)}</b></div><div class="bx-status ${behind>0.5?'warn':'ok'}">${behind>0.5?`${fmt(behind)} behind`:'On track'}</div></div>
-     <div class="bx-meter big"><span style="width:${need>0?Math.min(100,have/need*100):100}%"></span></div>
-     <div class="bx-save-cap"><span>Should have ${fmt(need)} by now</span><span>Set aside ${fmt(p.suggested)} / paycheck</span></div>
-   </div>
-   <div class="bx-sub-h">Due next</div>
-   <div class="bx-list">${unpaidBills.map(billRow).join('')||'<div class="bx-empty">Nothing left to pay this cycle</div>'}</div>
-   ${paidBills.length?`<details class="bx-paid"${budgetPaidOpen?' open':''} ontoggle="budgetPaidOpen=this.open"><summary><span>Paid this paycheck</span><span>${paidBills.length} · ${fmt(paidBills.reduce((n,b)=>n+monthlyEq(moneyValue(b.amount),b.recurring),0))}</span></summary><div class="bx-list">${paidBills.map(paidRow).join('')}</div></details>`:''}`;
- return `<div class="bx">${nav}${hero}${spending}${bills}${renderMiniCalendar()}</div>`;
+  const p=getPaycheckPlan();
+  if(!p.check)return `<div class="clean-page">${cleanSummary('Left to spend','—',[],cleanAction('+ Add income','data-action="open-modal" data-type="income"',true))}<div class="clean-empty">No paycheck yet.</div></div>`;
+  // Keep existing spending records in the available-balance calculation while hiding the spending editor.
+  const tracking=paycheckSpending(p);
+  const fmt=v=>fmtMoney(v,{round:true}), cash=v=>fmtMoney(v);
+  const available=roundCash(p.available-p.suggested-tracking.total);
+  const el=eligibleChecks(),pos=Math.max(0,el.indexOf(p.check));
+  const nav=`<div class="budget-period-inline"><button data-action="check-older" aria-label="Older paycheck"${pos>=el.length-1?' disabled':''}>‹</button><span>${escHTML(shortDate(paycheckDate(p.check)))} paycheck</span><button data-action="check-newer" aria-label="Newer paycheck"${pos===0?' disabled':''}>›</button></div>`;
+  const summary=cleanSummary('Left to spend',`<span${available<0?' class="clean-negative"':''}>${cash(available)}</span>`,[['Paycheck',cash(p.available)],['For bills',cash(p.suggested)],['Spent / saved',cash(tracking.total)]],nav);
+  const paid=state.bills.filter(b=>billShownPaid(b,p)).sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||''));
+  const unpaid=state.bills.filter(b=>b.recurring&&b.recurring!=='once'&&!paid.includes(b)&&!billPaidForMonth(b,p.month)).sort((a,b)=>(a.dueDate||'9999').localeCompare(b.dueDate||'9999'));
+  const remaining=roundCash(unpaid.reduce((n,b)=>n+monthlyEq(moneyValue(b.amount),b.recurring),0)),saved=p.savedTotal,needed=Math.max(0,roundCash(remaining-saved));
+  const billRow=(b,isPaid=false)=>`<div class="compact-bill"><span class="clean-name">${escHTML(b.name)}</span><span class="compact-due${!isPaid&&b.dueDate&&b.dueDate<isoDate(todayStart())?' clean-negative':''}">${b.dueDate?escHTML(shortDate(isPaid?(lastBillPayment(b)?.date||b.dueDate):b.dueDate)):'—'}</span><strong>${cash(monthlyEq(moneyValue(b.amount),b.recurring))}</strong>${isPaid?`<button class="ledger-link" data-action="undo-bill" data-id="${escHTML(lastBillPayment(b).id)}">Undo</button>`:`<button class="ledger-link" data-action="pay-bill" data-budget-month="${p.month}" data-due-date="${escHTML(b.dueDate||'')}" data-id="${escHTML(b.id)}">Pay</button>`}</div>`;
+  const bills=`<div class="budget-fund-summary"><div><span class="summary-label">Set aside</span><strong>${cash(saved)}</strong></div><div class="budget-fund-side"><span>Remaining bills <b>${cash(remaining)}</b></span><span>Still needed <b>${cash(needed)}</b></span></div></div><div class="budget-fund-track" role="progressbar" aria-label="Bill savings" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${remaining>0?Math.round(Math.min(100,saved/remaining*100)):100}"><i style="width:${remaining>0?Math.max(0,Math.min(100,saved/remaining*100)):100}%"></i></div><div class="compact-funding-actions"><button class="ledger-link" data-action="open-bill-balance">Edit balance</button><button class="ledger-primary" data-action="open-bill-entry">+ Set aside</button></div><details class="clean-details compact-bills"${budgetBillsOpen?' open':''} ontoggle="budgetBillsOpen=this.open"><summary><span>Unpaid bills <small>(${unpaid.length})</small></span></summary>${unpaid.map(b=>billRow(b)).join('')||'<div class="clean-empty">No unpaid bills.</div>'}</details>${paid.length?`<details class="clean-details compact-bills"${budgetPaidOpen?' open':''} ontoggle="budgetPaidOpen=this.open"><summary>Paid bills (${paid.length})</summary>${paid.map(b=>billRow(b,true)).join('')}</details>`:''}`;
+  return `<div class="clean-page budget-overview compact-budget">${summary}${cleanSection('Paycheck allocation',paycheckAllocation(p,tracking),'<span class="clean-meta">Planned</span>')}${cleanSection('Bill savings',bills)}<details class="clean-details compact-calendar"${cleanCalendarOpen?' open':''} ontoggle="cleanCalendarOpen=this.open"><summary>Bill calendar</summary>${renderMiniCalendar()}</details></div>`;
 }
 
 function renderBudgetSpendingDetail() {
@@ -7086,13 +6864,53 @@ function runningYearValues(g) {
 function chartLegend(series, totals=false) {
   return `<div class="lc-key${totals?' year-key':''}">${series.map(x => `<span><i style="background:${x.color}"></i>${escHTML(x.label)}${totals?` <b>${fmtMoney(x.months.reduce((n,v)=>n+(v??0),0),{round:true})}</b>`:''}</span>`).join('')}</div>`;
 }
+// The dashboard shows one year at a time; the comparison view is unchanged.
+let annualChartYear = null;
+function annualChartYears() {
+  const current = new Date().getFullYear();
+  return [...new Set([current,...yearlyChartSeries().map(g=>Number(g.year)).filter(y=>y<=current)])].sort((a,b)=>a-b);
+}
+function selectedAnnualChartYear() {
+  const years=annualChartYears();
+  return years.includes(annualChartYear)?annualChartYear:years[years.length-1];
+}
 function renderYearOverview() {
-  const series = yearlyChartSeries();
-  if (!series.length) return '';
-  return `<section class="ledger-section year-overview"><div class="ledger-heading"><div><h2>Income across years</h2><p>All income sources, including recorded cash</p></div><button class="ledger-link" data-action="open-charts">Compare jobs ›</button></div>
-    ${chartLegend(series,true)}
-    <div class="year-chart-grid"><div class="year-chart-panel"><h3>Monthly income</h3><div class="lc-wrap">${lineChartHTML(series.map(g=>({...g,values:g.months})),{height:210})}</div></div>
-    <div class="year-chart-panel"><h3>Running total</h3><div class="lc-wrap">${lineChartHTML(series.map(g=>({...g,values:runningYearValues(g)})),{height:210})}</div></div></div></section>`;
+  const years=annualChartYears(), year=selectedAnnualChartYear(), idx=years.indexOf(year);
+  const group=yearlyChartSeries().find(g=>Number(g.year)===year)||{year:String(year),months:Array(12).fill(null)};
+  const now=new Date(), end=year===now.getFullYear()?now.getMonth():11;
+  const months=group.months.map((v,i)=>i<=end?v:null);
+  const running=runningYearValues({...group,months});
+  const palette=chartPalette();
+  const lineColor='var(--ink)', barColor=palette[4]; // Original comparison blue; neutral running-total line.
+  const total=months.reduce((n,v)=>roundCash(n+(v??0)),0);
+  return `<section class="clean-section year-overview annual-overview" aria-label="Annual income chart">
+    <div class="ledger-heading"><h2>Annual income</h2><div class="clean-period annual-year-nav"><button data-action="annual-year" data-step="-1" aria-label="Previous year" ${idx===0?'disabled':''}>‹</button><strong aria-live="polite">${year}</strong><button data-action="annual-year" data-step="1" aria-label="Next year" ${idx===years.length-1?'disabled':''}>›</button></div></div>
+    <div class="annual-key"><span><i class="annual-line-key" style="--series-color:${lineColor}"></i>Running total</span><span><i class="annual-bar-key" style="--series-color:${barColor}"></i>Monthly income</span></div>
+    <div class="lc-wrap annual-wrap">${annualComboChartHTML(months,running,year,lineColor,barColor)}</div>
+    <div class="annual-footer"><span>${year===now.getFullYear()?'':`${year} total <b>${fmtMoney(total,{round:true})}</b>`}</span><button class="ledger-link" data-action="open-charts">Compare years &amp; jobs ›</button></div>
+    </section>`;
+}
+function annualComboChartHTML(months,running,year,lineColor,barColor) {
+  const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // Independent scales with aligned gridlines and a common zero baseline.
+  const all=[...months,...running].filter(v=>v!=null);
+  const below=all.some(v=>v<0)?1:0, above=4;
+  function scale(values) {
+    const nums=values.filter(v=>v!=null);
+    const raw=Math.max(1,Math.max(0,...nums)/above,below?Math.abs(Math.min(0,...nums))/below:0);
+    const mag=10**Math.floor(Math.log10(raw)), n=raw/mag;
+    const step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
+    return {step,y:v=>(above-v/step)/(above+below)*100};
+  }
+  const left=scale(running), right=scale(months), zero=right.y(0), x=m=>(m+.5)/12*100;
+  const k=v=>(v<0?'−':'')+'$'+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(2).replace(/\.?0+$/,'')+'k':String(Math.round(Math.abs(v))));
+  const grid=Array.from({length:above+below+1},(_,i)=>{const v=above-i;return `<div class="lc-g${v===0?' lc-zero':''}" style="top:${i/(above+below)*100}%"><span>${k(v*left.step)}</span><span class="annual-right-tick">${k(v*right.step)}</span></div>`;}).join('');
+  const bars=months.map((v,m)=>v==null||v===0?'':`<i class="annual-bar" style="left:${x(m)}%;top:${Math.min(zero,right.y(v))}%;height:${Math.abs(right.y(v)-zero)}%;background:${barColor}${v<0?';border-radius:0 0 2px 2px':''}"></i>`).join('');
+  let path='',pen=false;
+  running.forEach((v,m)=>{if(v==null){pen=false;return;}path+=`${pen?'L':'M'}${x(m).toFixed(3)},${left.y(v).toFixed(3)} `;pen=true;});
+  const dots=running.map((v,m)=>v==null?'':`<i class="lc-dot" style="left:${x(m)}%;top:${left.y(v)}%;background:${lineColor}"></i>`).join('');
+  const hits=names.map((name,m)=>running[m]==null&&months[m]==null?'':`<div class="lc-hit" tabindex="0" role="img" aria-label="${name} ${year}: monthly income ${fmtMoney(months[m]??0)}, running total ${fmtMoney(running[m]??0)}" style="left:${m/12*100}%" data-amount="1" data-label="${name} ${year}" data-tip="${escHTML(`<div class="bt-row"><i style="background:${barColor}"></i>Monthly income<b>${fmtMoney(months[m]??0)}</b></div><div class="bt-row"><i style="background:${lineColor}"></i>Running total<b>${fmtMoney(running[m]??0)}</b></div>`)}"></div>`).join('');
+  return `<div class="lc annual-chart" role="group" aria-label="${year} monthly income and cumulative income"><div class="lc-plot">${grid}${bars}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" style="stroke:${lineColor}"></path></svg>${dots}${hits}${all.length?'':'<div class="annual-empty">No income recorded for ${year}</div>'}</div><div class="lc-x">${names.map(n=>`<span>${n}</span>`).join('')}</div></div>`;
 }
 // Line chart drawn with the same parts and type as the rest of the site.
 function lineChartHTML(series, { height = 190 } = {}) {
@@ -7125,12 +6943,13 @@ function renderChartsTab() {
   const pal = chartPalette();
   const monthly = jobs.map((x,k)=>({...x,color:pal[k%pal.length],values:x.months}));
   const running = years.map(g=>({...g,values:runningYearValues(g)}));
-  return `<section class="compare-overview">${back}<div class="ledger-heading"><div><h2>Compare income</h2><p>Actual recorded income, including cash. No estimates or adjustments.</p></div></div>
-    <section class="ledger-section"><div class="ledger-heading"><div><h2>Income each month</h2><p>Individual income sources by year</p></div></div>${chartLegend(monthly)}<div class="lc-wrap">${lineChartHTML(monthly,{height:250})}</div></section>
-    <section class="ledger-section"><div class="ledger-heading"><div><h2>Running total</h2><p>All jobs combined into one line per year</p></div></div>${chartLegend(years,true)}<div class="lc-wrap">${lineChartHTML(running,{height:250})}</div></section></section>`;
+  return `<section class="compare-overview clean-page">${back}<div class="ledger-heading"><div><h2>Compare income</h2></div></div>
+    <section class="clean-section"><div class="ledger-heading"><div><h2>Income each month</h2></div></div>${chartLegend(monthly)}<div class="lc-wrap">${lineChartHTML(monthly,{height:250})}</div></section>
+    <section class="clean-section"><div class="ledger-heading"><div><h2>Running total</h2></div></div>${chartLegend(years,true)}<div class="lc-wrap">${lineChartHTML(running,{height:250})}</div></section></section>`;
 }
 
 function render() {
+  hideBarTooltip();
   repairPaymentIds();
   syncPercentBills();
   updateBadges();
@@ -7305,6 +7124,8 @@ document.addEventListener('touchmove', e => {
     hideBarTooltip();
   }
 }, { passive: true });
+document.addEventListener('focusin',e=>{const hit=e.target.closest?.('.annual-chart .lc-hit');if(hit){const r=hit.getBoundingClientRect();showBarTooltip(hit,r.left+r.width/2,r.top);}});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('.annual-chart .lc-hit'))hideBarTooltip();});
 document.addEventListener('touchend', hideBarTooltip);
 document.addEventListener('touchcancel', hideBarTooltip);
 
@@ -7350,6 +7171,7 @@ document.addEventListener('click', e => {
     const modal=document.getElementById('modal-spending');modal.dataset.check=plan.check.id;
     modal.dataset.category=btn.dataset.category;
     const category=spendingCategorySettings().find(c=>c.key===btn.dataset.category);
+    document.getElementById('spending-modal-title').textContent=category.label;
     document.getElementById('spending-category').value=category.label;
     document.getElementById('spending-budget-mode').value=category.mode;
     document.getElementById('spending-budget-value').value=category.value;
@@ -7470,6 +7292,10 @@ document.addEventListener('click', e => {
   if (act === 'goto') { currentTab = btn.dataset.tab; appStorage.setItem(TAB_KEY, currentTab); render(); }
   else if (act === 'view-source') { sourceDetailView = btn.dataset.source; render(); }
   else if (act === 'close-source-detail') { sourceDetailView = null; render(); }
+  else if (act === 'annual-year') {
+    const years=annualChartYears(), next=years[years.indexOf(selectedAnnualChartYear())+Number(btn.dataset.step)];
+    if(next!==undefined){annualChartYear=next;hideBarTooltip();const scroll=window.scrollY;document.querySelector('.annual-overview').outerHTML=renderYearOverview();window.scrollTo({top:scroll,behavior:'instant'});}
+  }
   else if (act === 'open-charts') { incomeChartsView = true; render(); }
   else if (act === 'close-charts') { incomeChartsView = false; render(); }
   else if (act === 'view-budget-log') { budgetLogView = true; render(); }
@@ -7664,6 +7490,7 @@ document.addEventListener('change', e => {
 });
 
 function openModal(type, id = null, prefill = null) {
+  hideBarTooltip();
   document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
   const f = document.querySelector(`#modal-${type} form`);
   if (!f) return;
