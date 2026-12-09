@@ -4420,6 +4420,9 @@ html[data-theme] .modal-c{border-radius:12px!important;border:1px solid var(--bo
 }
 @media(max-width:360px){.expense-allocation{grid-template-columns:100px minmax(0,1fr);gap:12px}.expense-allocation .finance-ring{width:100px}.expense-allocation .finance-ring-center strong{font-size:22px}.expense-share-row,.expense-share-row strong{font-size:11px}.income-allocation-section .ledger-heading .clean-meta{font-size:10px}}
 </style>
+<style id="ledgeon-source-cash-setting">
+.source-cash-setting{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--border-light);color:var(--ink);cursor:pointer;font-size:13px}.source-cash-setting strong{font-weight:600;display:block}.source-cash-setting small{display:block;color:var(--ink-3);font-size:11px;margin-top:4px}.source-cash-setting input[type=checkbox]{appearance:auto;width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:var(--accent);cursor:pointer}
+</style>
 </head>
 
 
@@ -4495,10 +4498,7 @@ html[data-theme] .modal-c{border-radius:12px!important;border:1px solid var(--bo
           </select>
         </div>
         <div class="fcol"><label class="flbl">hours worked</label>
-          <div class="hours-input">
-            <input type="text" name="hours" placeholder="0" inputmode="numeric" maxlength="3"><span>h</span>
-            <input type="text" name="minutes" placeholder="0" inputmode="numeric" maxlength="2"><span>m</span>
-          </div>
+          <input type="number" class="input" name="hours" aria-label="Hours worked (decimal hours)" placeholder="e.g. 4.25" inputmode="decimal" min="0" step="any">
         </div>
       </div>
       <div class="frow">
@@ -4781,7 +4781,7 @@ const PRESET_BILLS = [
 
 // ──── State ──────────────────────────────────────────────────
 const DEFAULT_CASH_PLAN = { cashOnHand: '', nextPayDate: '', essentials: '', cushion: '500' };
-let state = { tasks: [], bills: [], events: [], income: [], goals: [], petty: [], payments: [], budgetCats: [], cashPlan: { ...DEFAULT_CASH_PLAN }, updatedAt: 0 };
+let state = { excludedCashSources: [], tasks: [], bills: [], events: [], income: [], goals: [], petty: [], payments: [], budgetCats: [], cashPlan: { ...DEFAULT_CASH_PLAN }, updatedAt: 0 };
 const possibleKeys = ['ledgeon-state-v5', 'ledgeon-state-v4', 'ledgeon-prompt-v1', 'ledgeon-state-v3'];
 for (const k of possibleKeys) {
   try {
@@ -4794,6 +4794,7 @@ for (const k of possibleKeys) {
           bills:    Array.isArray(v.bills)    ? v.bills    : [],
           events:   Array.isArray(v.events)   ? v.events   : [],
           income:   Array.isArray(v.income)   ? v.income   : [],
+          excludedCashSources: normalizeExcludedCashSources(v.excludedCashSources),
           goals:    Array.isArray(v.goals)    ? v.goals    : [],
           petty:    Array.isArray(v.petty)    ? v.petty    : [],
           payments: Array.isArray(v.payments) ? v.payments : [],
@@ -4979,7 +4980,7 @@ function getMonthlyStats(year, month) {
   let income = 0; let bills = 0; let tips = 0;
   for (const i of state.income) {
     const isOnce = i.frequency === 'once' || !i.frequency;
-    const amt = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
+    const amt = incomeTotal(i);
     let base = i.baseAmount !== undefined ? parseFloat(String(i.baseAmount).replace(/[^\d.-]/g, '')) || 0 : amt;
     const tipAmt = Math.max(0, amt - base);
     if (isOnce) {
@@ -5040,7 +5041,7 @@ function parseISODate(s) {
 // once -> a single point on its date. weekly/biweekly -> stepped from the anchor date.
 // monthly/yearly -> stepped by calendar month/year from the anchor's day-of-month / month+day.
 function incomeOccurrences(item, rangeStart, rangeEnd) {
-  const amt = parseFloat(String(item.amount).replace(/[^\d.-]/g, '')) || 0;
+  const amt = incomeTotal(item);
   if (!amt) return [];
   const freq = item.frequency || 'once';
   const anchor = parseISODate(item.receivedAt || item.createdAt);
@@ -5219,7 +5220,7 @@ function getIncomeStats() {
   const monthsElapsedThisYear = curM + (daysElapsed / daysInCurMonth);
 
   for (const i of state.income) {
-    const effective = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
+    const effective = incomeTotal(i);
     const base = i.baseAmount !== undefined ? parseFloat(String(i.baseAmount).replace(/[^\d.-]/g, '')) || 0 : effective;
     const tip = Math.max(0, effective - base);
     const h = Number(i.hours) || 0; const isOnce = i.frequency === 'once' || !i.frequency;
@@ -5388,7 +5389,7 @@ function getRecentTransactions() {
       refType: 'income',
       refId: i.id,
       name: i.source || '—',
-      amount: parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0,
+      amount: incomeTotal(i),
       category: 'income',
       date: i.receivedAt || i.createdAt,
       sign: 'in',
@@ -5711,10 +5712,24 @@ function getSourceMonthlyAverage(sourceName) {
   const date=parseISODate(paycheckDate(entry));
   if(!date || date>=cutoff)continue;
   const key=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');
-  months[key]=(months[key]||0)+moneyValue(entry.amount);
+  months[key]=(months[key]||0)+moneyValue(incomeTotal(entry));
  }
  const totals=Object.values(months);
  return totals.length?totals.reduce((sum,total)=>sum+total,0)/totals.length:null;
+}
+
+function normalizeExcludedCashSources(value) {
+  return Array.isArray(value) ? [...new Set(value.filter(name=>typeof name==='string'))] : [];
+}
+function sourceIncludesCash(source) {
+  return !(state.excludedCashSources || []).includes(source || 'Unknown');
+}
+function incomeTotal(i) {
+  if (!i) return 0;
+  const full = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
+  if (sourceIncludesCash(i.source)) return full;
+  if (!i.tipsEnabled && !i.cashTipPct && !i.cashTipAmount) return full;
+  return i.baseAmount != null ? (parseFloat(String(i.baseAmount).replace(/[^\d.-]/g, '')) || 0) : full - incomeCashAmount(i);
 }
 
 // Cash portion of one paycheck (the "tips" fields, shown as cash in the UI).
@@ -5727,7 +5742,7 @@ function incomeCashAmount(i) {
 // Slim per-paycheck bar chart for one income source; the lighter top of each bar is cash.
 function buildSourceChart(entries) {
   const pts = entries
-    .map(i => ({ date: i.receivedAt || i.createdAt || '', amt: parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0, cash: incomeCashAmount(i) }))
+    .map(i => ({ date: i.receivedAt || i.createdAt || '', amt: incomeTotal(i), cash: sourceIncludesCash(i.source)?incomeCashAmount(i):0 }))
     .filter(x => x.date && x.amt > 0)
     .sort((a, b) => a.date.localeCompare(b.date));
   if (pts.length < 2) return '';
@@ -5743,7 +5758,7 @@ function buildSourceChart(entries) {
 
 // Simple line chart of one source's paychecks.
 function buildSourceLine(entries) {
- const pts=entries.map(i=>({date:paycheckDate(i),amt:moneyValue(i.amount),cash:incomeCashAmount(i)})).filter(x=>x.date&&x.amt>0).sort((a,b)=>a.date.localeCompare(b.date)).slice(-24);
+ const pts=entries.map(i=>({date:paycheckDate(i),amt:moneyValue(incomeTotal(i)),cash:sourceIncludesCash(i.source)?incomeCashAmount(i):0})).filter(x=>x.date&&x.amt>0).sort((a,b)=>a.date.localeCompare(b.date)).slice(-24);
  if(!pts.length)return '<div class="clean-empty">No paychecks recorded.</div>';
  const n=pts.length,raw=Math.max(1,...pts.map(x=>x.amt))/4,mag=10**Math.floor(Math.log10(raw)),q=raw/mag,step=(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*mag,max=step*4;
  const X=k=>(k+.5)/n*100,Y=v=>100-v/max*100,color=chartPalette()[4];
@@ -5768,7 +5783,7 @@ function renderSourceDetail(sourceName) {
   }
 
   const total = entries.reduce((sum, i) => {
-    const amt = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
+    const amt = incomeTotal(i);
     return sum + amt;
   }, 0);
 
@@ -5779,7 +5794,7 @@ function renderSourceDetail(sourceName) {
   const avgMonthlyTakeHome = getSourceMonthlyAverage(sourceName);
   const avgPaycheck = entries.length ? total / entries.length : 0;
   const avgHourly = totalHours > 0 ? total / totalHours : 0;
-  const avgHoursPerCheck = entriesWithHours.length ? totalHours / entriesWithHours.length : 0;
+  const avgHoursPerCheck = entriesWithHours.length ? entriesWithHours.reduce((sum, i) => sum + Number(i.hours), 0) / entriesWithHours.length : null;
 
   const dates = entries
     .map(i => i.receivedAt || i.createdAt || '')
@@ -5794,9 +5809,9 @@ function renderSourceDetail(sourceName) {
     lastDate ? `latest ${exactDate(lastDate)}` : ''
   ].filter(Boolean).join(' · ');
 
-  const hero = `<div class="clean-back"><button class="ledger-link" data-action="close-source-detail">← Income</button></div>${cleanSummary(escHTML(sourceName)+' · All time',fmtMoney(total,{round:true}),[['Total hours',totalHours>0?fmtHM(totalHours):'—'],['Avg. hourly',totalHours>0?'$'+avgHourly.toFixed(2):'—'],['Avg. paycheck',fmtMoney(avgPaycheck,{round:true})],['Avg. monthly',avgMonthlyTakeHome===null?'—':fmtMoney(avgMonthlyTakeHome,{round:true})],['Cash tips',fmtMoney(totalCash,{round:true})]],cleanAction('+ Add income','data-action="open-modal" data-type="income" data-source="'+escHTML(sourceName)+'"',true))}`;
+  const hero = `<div class="clean-back"><button class="ledger-link" data-action="close-source-detail">← Income</button></div>${cleanSummary(escHTML(sourceName)+' · All time',fmtMoney(total,{round:true}),[['Total hours',totalHours>0?fmtHM(totalHours):'—'],...(avgHoursPerCheck!==null?[['Avg. hours / check',fmtHM(avgHoursPerCheck)]]:[]),['Avg. hourly',totalHours>0?'$'+avgHourly.toFixed(2):'—'],['Avg. paycheck',fmtMoney(avgPaycheck,{round:true})],['Avg. monthly',avgMonthlyTakeHome===null?'—':fmtMoney(avgMonthlyTakeHome,{round:true})],[sourceIncludesCash(sourceName)?'Cash tips':'Cash tips (excluded)',fmtMoney(totalCash,{round:true})]],cleanAction('+ Add income','data-action="open-modal" data-type="income" data-source="'+escHTML(sourceName)+'"',true))}`;
   const rows = entries.map(i => {
-    const amt = parseFloat(String(i.amount).replace(/[^\d.-]/g, '')) || 0;
+    const amt = incomeTotal(i);
     const hrs = Number(i.hours) || 0;
     const hourly = hrs > 0 ? amt / hrs : 0;
     const date = i.receivedAt || i.createdAt || '';
@@ -5809,7 +5824,7 @@ function renderSourceDetail(sourceName) {
     const inlineMeta = [
       hrs > 0 ? fmtHM(hrs) : '',
       hourly > 0 ? `$${hourly.toFixed(2)}/hr` : '',
-      cashTipAmt > 0 ? `${fmtMoney(cashTipAmt, {round:true})} cash` : ''
+      cashTipAmt > 0 ? `${fmtMoney(cashTipAmt, {round:true})} cash${sourceIncludesCash(sourceName)?'':' (excluded)'}` : ''
     ].filter(Boolean).join(' · ');
 
     return `<div class="row clickable source-row" data-action="edit" data-type="income" data-id="${i.id}">
@@ -5824,7 +5839,7 @@ function renderSourceDetail(sourceName) {
       </div>`;
   }).join('');
 
-  return `<div class="clean-page source-overview">${hero}${cleanSection('Recent paychecks',buildSourceLine(entries))}${cleanSection('Paystubs',rows)}<details class="clean-section clean-details"><summary>Manage source</summary><div class="source-delete"><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete income source</button><p>Removes all ${entries.length} recorded paychecks for this source.</p></div></details></div>`;
+  return `<div class="clean-page source-overview">${hero}<label class="source-cash-setting"><span><strong>Include cash tips in totals</strong><small>Applies to all paychecks from this source.</small></span><input type="checkbox" data-source-cash="${escHTML(sourceName)}" ${sourceIncludesCash(sourceName)?'checked':''}></label>${cleanSection('Recent paychecks',buildSourceLine(entries))}${cleanSection('Paystubs',rows)}<details class="clean-section clean-details"><summary>Manage source</summary><div class="source-delete"><button class="danger" data-action="delete-source" data-source="${escHTML(sourceName)}">Delete income source</button><p>Removes all ${entries.length} recorded paychecks for this source.</p></div></details></div>`;
 }
 
 // Shared page structure for the three main dashboards and source details.
@@ -5846,9 +5861,9 @@ function renderIncome() {
   const fmt=n=>fmtMoney(n,{round:true});
   const latest=state.income.filter(i=>(!i.frequency||i.frequency==='once')&&paycheckDate(i)&&paycheckDate(i)<=isoDate(todayStart())&&moneyValue(i.amount)>0).sort((a,b)=>paycheckDate(b).localeCompare(paycheckDate(a)))[0];
   const latestHours=Number(latest?.hours)||0;
-  const latestTotal=latest?moneyValue(latest.amount):0;
+  const latestTotal=latest?moneyValue(incomeTotal(latest)):0;
   const latestCash=latest?incomeCashAmount(latest):0;
-  const latestRate=latestHours>0?moneyValue(latest.amount)/latestHours:null;
+  const latestRate=latestHours>0?moneyValue(incomeTotal(latest))/latestHours:null;
   const monthName=now.toLocaleDateString('en-US',{month:'long'});
   const recorded=yearlyChartSeries().find(g=>g.year===year);
   const yearTotal=recorded?recorded.months.slice(0,now.getMonth()+1).reduce((n,v)=>n+(v??0),0):0;
@@ -5857,15 +5872,15 @@ function renderIncome() {
   const completedMonths=(recorded?.months||[]).slice(0,now.getMonth()).filter(v=>v!==null);
   const monthlyAverage=completedMonths.length?completedMonths.reduce((n,v)=>n+v,0)/completedMonths.length:null;
   const recent=state.income.filter(i=>(!i.frequency||i.frequency==='once')&&paycheckDate(i)&&paycheckDate(i)<=isoDate(todayStart())&&(!latest||i.source===latest.source)).sort((a,b)=>paycheckDate(b).localeCompare(paycheckDate(a))).slice(0,4);
-  const recentAvg=recent.length?recent.reduce((n,i)=>n+moneyValue(i.baseAmount??i.amount),0)/recent.length:null;
+  const recentAvg=recent.length?recent.reduce((n,i)=>n+moneyValue(incomeTotal(i)),0)/recent.length:null;
   const headline=cleanSummary(`${year} · Year to date`,fmtMoney(yearTotal,{round:true}),[[`${monthName} income`,fmtMoney(yearMonth)],['Avg. monthly',monthlyAverage===null?'—':fmtMoney(monthlyAverage)],['Monthly forecast',stats.ytdAvgMonthly>0?fmt(stats.ytdAvgMonthly):'—']],cleanAction('+ Add income','data-action="open-modal" data-type="income"',true));
-  const latestCard=latest?`<section class="latest-paystub"><div class="paystub-leading"><span class="summary-label">Latest paycheck</span><strong>${fmtMoney(latestTotal)}</strong><span class="paystub-date">${escHTML(latest.source||'Income')} · ${escHTML(shortDate(paycheckDate(latest)))}</span></div><div class="paystub-metrics">${latestHours>0?`<div><span>Hours</span><strong>${Number(latestHours.toFixed(2))}h</strong></div><div><span>Hourly${latestCash>0?' incl. cash':''}</span><strong>${fmtMoney(latestRate)}</strong></div>`:''}${latestCash>0?`<div><span>Cash tips</span><strong>${fmtMoney(latestCash)}</strong></div>`:''}<div title="Average of up to four most recent paychecks from this source, excluding separate cash tips"><span>Avg. paycheck</span><strong>${recentAvg===null?'—':fmtMoney(recentAvg)}</strong><small>Last ${recent.length} checks</small></div></div><button class="paystub-edit" data-action="edit" data-type="income" data-id="${escHTML(latest.id)}" aria-label="Edit latest paycheck">›</button></section>`:'';
+  const latestCard=latest?`<section class="latest-paystub"><div class="paystub-leading"><span class="summary-label">Latest paycheck</span><strong>${fmtMoney(latestTotal)}</strong><span class="paystub-date">${escHTML(latest.source||'Income')} · ${escHTML(shortDate(paycheckDate(latest)))}</span></div><div class="paystub-metrics">${latestHours>0?`<div><span>Hours</span><strong>${Number(latestHours.toFixed(2))}h</strong></div><div><span>Hourly${latestCash>0&&sourceIncludesCash(latest.source)?' incl. cash':''}</span><strong>${fmtMoney(latestRate)}</strong></div>`:''}${latestCash>0?`<div><span>Cash tips${sourceIncludesCash(latest.source)?'':' (excluded)'}</span><strong>${fmtMoney(latestCash)}</strong></div>`:''}<div title="Average of up to four most recent paychecks from this source, using this source’s cash-tip setting"><span>Avg. paycheck</span><strong>${recentAvg===null?'—':fmtMoney(recentAvg)}</strong><small>Last ${recent.length} checks</small></div></div><button class="paystub-edit" data-action="edit" data-type="income" data-id="${escHTML(latest.id)}" aria-label="Edit latest paycheck">›</button></section>`:'';
   const groups=new Map();
   for(const i of state.income){
     const name=i.source||'Unknown', d=paycheckDate(i);
     if(!groups.has(name))groups.set(name,{name,total:0,count:0,latest:'',yearTotal:0,yearCount:0});
-    const g=groups.get(name);g.total+=moneyValue(i.amount);g.count++;if(d>g.latest)g.latest=d;
-    if(d.slice(0,4)===year){g.yearTotal+=moneyValue(i.amount);g.yearCount++;}
+    const g=groups.get(name);g.total+=moneyValue(incomeTotal(i));g.count++;if(d>g.latest)g.latest=d;
+    if(d.slice(0,4)===year){g.yearTotal+=moneyValue(incomeTotal(i));g.yearCount++;}
   }
   const rows=[...groups.values()].sort((a,b)=>b.latest.localeCompare(a.latest)).map(g=>`<button class="clean-row clean-click" data-action="view-source" data-source="${escHTML(g.name)}"><span><span class="clean-name">${escHTML(g.name)}</span><span class="clean-meta">${g.count} payment${g.count===1?'':'s'}${g.latest?' · Last '+escHTML(g.latest.slice(0,4)===year?shortDate(g.latest):exactDate(g.latest)):''}</span></span><span class="clean-row-right"><strong>${fmtMoney(g.total)}</strong><span class="row-chevron">›</span></span></button>`).join('')||'<div class="clean-empty">No income recorded.</div>';
   return `<div class="clean-page income-overview">${headline}${latestCard}${renderYearOverview()}${cleanSection('Income sources',rows,'<span class="clean-meta">All time</span>')}</div>`;
@@ -6430,7 +6445,7 @@ function getPaycheckPlan() {
  const suggested=funding.suggested;
  const draft=cp.paycheckDrafts?.[check?.id];
  const requested=draft?roundCash(Object.values(draft).reduce((sum,v)=>sum+moneyValue(v),0)):suggested;
- const available=cp.paycheckId===check?.id && cp.paycheckAmount!==undefined?moneyValue(cp.paycheckAmount):moneyValue(check?.amount);
+ const available=cp.paycheckId===check?.id && cp.paycheckAmount!==undefined?moneyValue(cp.paycheckAmount):moneyValue(incomeTotal(check));
  const essentials=moneyValue(cp.essentials),extra=moneyValue(cp.paycheckBuffer);
  const reserve=recorded?recordedTotal:Math.min(requested,Math.max(0,roundCash(available-essentials-extra)));
  const savedTotal=moneyValue(cp.reserves.__pool);
@@ -6805,7 +6820,7 @@ function calendarEvents(start, end) {
   }
   const got = {};
   for (const i of state.income) {
-    const d = parseISODate(paycheckDate(i)), a = moneyValue(i.amount);
+    const d = parseISODate(paycheckDate(i)), a = moneyValue(incomeTotal(i));
     if (!d || !a || d < start || d >= end) continue;
     const k = isoDate(d); (got[k] = got[k] || { type:'pay', date:d, amt:0, sources:[], est:false }); got[k].amt += a; got[k].sources.push(i.source || 'Income');
   }
@@ -6869,7 +6884,7 @@ function incomeChartSeries(byYear = false) {
     const date = parseISODate(paycheckDate(i));
     if (!date) continue;
     const year = String(date.getFullYear()), month = date.getMonth();
-    const amount = moneyValue(i.amount);
+    const amount = moneyValue(incomeTotal(i));
     const label = byYear ? year : (i.source || 'Unknown') + ' ' + year;
     const key = byYear ? year : JSON.stringify([i.source || 'Unknown',year]);
     if (!map.has(key)) map.set(key,{label,year,months:Array(12).fill(null)});
@@ -6919,7 +6934,7 @@ function renderYearOverview() {
   const total=months.reduce((n,v)=>roundCash(n+(v??0)),0);
   return `<section class="clean-section year-overview annual-overview" aria-label="Annual income chart">
     <div class="ledger-heading"><h2>Annual income</h2><div class="clean-period annual-year-nav"><button data-action="annual-year" data-step="-1" aria-label="Previous year" ${idx===0?'disabled':''}>‹</button><strong aria-live="polite">${year}</strong><button data-action="annual-year" data-step="1" aria-label="Next year" ${idx===years.length-1?'disabled':''}>›</button></div></div>
-    <div class="annual-key"><span><i class="annual-line-key" style="--series-color:${lineColor}"></i>Running total</span><span><i class="annual-bar-key" style="--series-color:${barColor}"></i>Monthly income</span></div>
+    <div class="annual-key"><span><i class="annual-bar-key" style="--series-color:${barColor}"></i>Monthly income</span><span><i class="annual-line-key" style="--series-color:${lineColor}"></i>Running total</span></div>
     <div class="lc-wrap annual-wrap">${annualComboChartHTML(months,running,year,lineColor,barColor)}</div>
     <div class="annual-footer"><span>${year===now.getFullYear()?'':`${year} total <b>${fmtMoney(total,{round:true})}</b>`}</span><button class="ledger-link" data-action="open-charts">Compare years &amp; jobs ›</button></div>
     </section>`;
@@ -6936,13 +6951,13 @@ function annualComboChartHTML(months,running,year,lineColor,barColor) {
     const step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
     return {step,y:v=>(above-v/step)/(above+below)*100};
   }
-  const left=scale(running), right=scale(months), zero=right.y(0), x=m=>(m+.5)/12*100;
+  const left=scale(months), right=scale(running), zero=left.y(0), x=m=>(m+.5)/12*100;
   const k=v=>(v<0?'−':'')+'$'+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(2).replace(/\.?0+$/,'')+'k':String(Math.round(Math.abs(v))));
   const grid=Array.from({length:above+below+1},(_,i)=>{const v=above-i;return `<div class="lc-g${v===0?' lc-zero':''}" style="top:${i/(above+below)*100}%"><span>${k(v*left.step)}</span><span class="annual-right-tick">${k(v*right.step)}</span></div>`;}).join('');
-  const bars=months.map((v,m)=>v==null||v===0?'':`<i class="annual-bar" style="left:${x(m)}%;top:${Math.min(zero,right.y(v))}%;height:${Math.abs(right.y(v)-zero)}%;background:${barColor}${v<0?';border-radius:0 0 2px 2px':''}"></i>`).join('');
+  const bars=months.map((v,m)=>v==null||v===0?'':`<i class="annual-bar" style="left:${x(m)}%;top:${Math.min(zero,left.y(v))}%;height:${Math.abs(left.y(v)-zero)}%;background:${barColor}${v<0?';border-radius:0 0 2px 2px':''}"></i>`).join('');
   let path='',pen=false;
-  running.forEach((v,m)=>{if(v==null){pen=false;return;}path+=`${pen?'L':'M'}${x(m).toFixed(3)},${left.y(v).toFixed(3)} `;pen=true;});
-  const dots=running.map((v,m)=>v==null?'':`<i class="lc-dot" style="left:${x(m)}%;top:${left.y(v)}%;background:${lineColor}"></i>`).join('');
+  running.forEach((v,m)=>{if(v==null){pen=false;return;}path+=`${pen?'L':'M'}${x(m).toFixed(3)},${right.y(v).toFixed(3)} `;pen=true;});
+  const dots=running.map((v,m)=>v==null?'':`<i class="lc-dot" style="left:${x(m)}%;top:${right.y(v)}%;background:${lineColor}"></i>`).join('');
   const hits=names.map((name,m)=>running[m]==null&&months[m]==null?'':`<div class="lc-hit" tabindex="0" role="img" aria-label="${name} ${year}: monthly income ${fmtMoney(months[m]??0)}, running total ${fmtMoney(running[m]??0)}" style="left:${m/12*100}%" data-amount="1" data-label="${name} ${year}" data-tip="${escHTML(`<div class="bt-row"><i style="background:${barColor}"></i>Monthly income<b>${fmtMoney(months[m]??0)}</b></div><div class="bt-row"><i style="background:${lineColor}"></i>Running total<b>${fmtMoney(running[m]??0)}</b></div>`)}"></div>`).join('');
   return `<div class="lc annual-chart" role="group" aria-label="${year} monthly income and cumulative income"><div class="lc-plot">${grid}${bars}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" style="stroke:${lineColor}"></path></svg>${dots}${hits}${all.length?'':'<div class="annual-empty">No income recorded for ${year}</div>'}</div><div class="lc-x">${names.map(n=>`<span>${n}</span>`).join('')}</div></div>`;
 }
@@ -7269,6 +7284,7 @@ document.addEventListener('click', e => {
     const count = state.income.filter(i=>(i.source || 'Unknown')===source).length;
     if (confirm(`Delete “${source}” and all ${count} paychecks? This changes your income totals and cannot be undone. Export a backup first if needed.`)) {
       state.income = state.income.filter(i=>(i.source || 'Unknown')!==source);
+      state.excludedCashSources = normalizeExcludedCashSources(state.excludedCashSources).filter(name=>name!==source);
       sourceDetailView = null; saveState(); render();
     }
     return;
@@ -7370,7 +7386,7 @@ document.addEventListener('click', e => {
     a.href = u; a.download = 'ledgeon.json'; a.click(); URL.revokeObjectURL(u);
   }
   else if (act === 'import') document.getElementById('file-import').click();
-  else if (act === 'reset') { if (confirm('Wipe all data?')) { state = { tasks:[], bills:[], events:[], income:[], goals:[], petty:[], payments:[], budgetCats:[], cashPlan: { ...DEFAULT_CASH_PLAN } }; saveState(); render(); } }
+  else if (act === 'reset') { if (confirm('Wipe all data?')) { state = { excludedCashSources: [], tasks:[], bills:[], events:[], income:[], goals:[], petty:[], payments:[], budgetCats:[], cashPlan: { ...DEFAULT_CASH_PLAN } }; saveState(); render(); } }
   else if (act === 'import-cancel') {
     pendingImportData = null;
     document.getElementById('modal-import-choice').classList.remove('open');
@@ -7410,6 +7426,7 @@ function importAssignUniqueIds(col, items) {
 }
 
 function mergeImportedData(imp) {
+  state.excludedCashSources = normalizeExcludedCashSources([...(state.excludedCashSources || []), ...normalizeExcludedCashSources(imp.excludedCashSources)]);
   IMPORT_COLLECTIONS.forEach(col => {
     if (Array.isArray(imp[col]) && imp[col].length) {
       state[col] = state[col].concat(importAssignUniqueIds(col, imp[col]));
@@ -7423,6 +7440,7 @@ function mergeImportedData(imp) {
 function replaceImportedData(imp) {
   state = {
     tasks: imp.tasks || [], bills: imp.bills || [], events: imp.events || [],
+    excludedCashSources: normalizeExcludedCashSources(imp.excludedCashSources),
     income: imp.income || [], goals: imp.goals || [], petty: imp.petty || [],
     payments: imp.payments || [], budgetCats: imp.budgetCats || [],
     cashPlan: { ...DEFAULT_CASH_PLAN, ...(imp.cashPlan && typeof imp.cashPlan === 'object' ? imp.cashPlan : {}) }
@@ -7455,6 +7473,17 @@ document.getElementById('file-import').addEventListener('change', e => {
 });
 
 document.addEventListener('change', e => {
+  if (e.target.hasAttribute('data-source-cash')) {
+    const source=e.target.dataset.sourceCash;
+    const excluded=new Set(normalizeExcludedCashSources(state.excludedCashSources));
+    if(e.target.checked) excluded.delete(source); else excluded.add(source);
+    state.excludedCashSources=[...excluded];
+    syncPercentBills();
+    const scroll=window.scrollY;
+    saveState(); render(); window.scrollTo(0,scroll);
+    document.querySelector('[data-source-cash]')?.focus({preventScroll:true});
+    return;
+  }
   if (e.target.dataset.plan || e.target.dataset.reserve || e.target.dataset.allocation || e.target.dataset.totalAllocation || e.target.dataset.savedTotal) {
     const plan = getPaycheckPlan();
     state.cashPlan = { ...DEFAULT_CASH_PLAN, ...(state.cashPlan || {}) };
@@ -7546,12 +7575,7 @@ function openModal(type, id = null, prefill = null) {
       }
       if (type === 'income') {
         f.elements['amount'].value = item.baseAmount !== undefined ? item.baseAmount : item.amount;
-        if (item.hours != null && !isNaN(item.hours) && item.hours > 0) {
-          const totalMin = Math.round(Number(item.hours) * 60);
-          const h = Math.floor(totalMin / 60); const m = totalMin % 60;
-          f.elements['hours'].value = h ? h : '';
-          f.elements['minutes'].value = m ? m : '';
-        } else { f.elements['hours'].value = ''; f.elements['minutes'].value = ''; }
+        f.elements['hours'].value = Number.isFinite(Number(item.hours)) && Number(item.hours) > 0 ? Number(item.hours) : '';
         f.elements['tipsEnabled'].checked = !!item.tipsEnabled;
         f.elements['tipsType'].value = item.tipsType || 'amount';
         f.elements['tipsValue'].value = item.tipsEnabled
@@ -7624,9 +7648,8 @@ document.querySelectorAll('form[data-type]').forEach(f => {
       item.source = fd.get('source');
       const base = pAmt(fd.get('amount'));
       item.baseAmount = base;
-      const hVal = parseFloat(fd.get('hours')) || 0; const mVal = parseFloat(fd.get('minutes')) || 0;
-      const totalHours = hVal + mVal / 60;
-      item.hours = totalHours > 0 ? totalHours : null;
+      const totalHours = Number(fd.get('hours'));
+      item.hours = Number.isFinite(totalHours) && totalHours > 0 ? totalHours : null;
       item.tipsEnabled = f.elements['tipsEnabled'].checked;
       item.tipsType = f.elements['tipsType'].value;
       let final = base;
@@ -7840,6 +7863,7 @@ function applyRemoteState(remoteState, remoteUpdatedAt) {
     bills:    Array.isArray(remoteState.bills)    ? remoteState.bills    : [],
     events:   Array.isArray(remoteState.events)   ? remoteState.events   : [],
     income:   Array.isArray(remoteState.income)   ? remoteState.income   : [],
+    excludedCashSources: normalizeExcludedCashSources(remoteState.excludedCashSources),
     goals:    Array.isArray(remoteState.goals)    ? remoteState.goals    : [],
     petty:    Array.isArray(remoteState.petty)    ? remoteState.petty    : [],
     payments: Array.isArray(remoteState.payments) ? remoteState.payments : [],
