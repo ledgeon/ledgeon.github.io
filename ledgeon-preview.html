@@ -4386,20 +4386,48 @@ html[data-theme] .modal-c{border-radius:12px!important;border:1px solid var(--bo
 @media(max-width:360px){.clean-page{--gutter:16px}.summary-total{font-size:32px}.summary-metrics strong{font-size:13px}.summary-metrics span{font-size:10px}.paystub-metrics{gap:12px}.budget-spend-row{gap:6px}.budget-spend-value{font-size:11px}.budget-spend-value small{font-size:10px}.annual-footer .ledger-link{font-size:10px}.summary-main:has(.budget-period-inline){flex-wrap:wrap}}
 </style>
 <style id="expense-composition-refinement">
-/* The chart is part of the monthly summary, not a second expense table. */
-.expenses-overview .dashboard-summary{border-bottom:0;padding-bottom:12px}
-.expenses-overview .expense-compact-chart{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:20px;max-width:560px;margin:0;padding:10px 0 14px}
-.expense-compact-chart .finance-ring{width:112px;margin:0;aspect-ratio:1}
-.expense-compact-chart .finance-ring-center strong{font-size:17px;font-weight:650;letter-spacing:-.5px;line-height:1.15}
-.expense-compact-chart .finance-ring-center span{font-size:10px;margin-top:3px;white-space:nowrap}
-.expense-compact-chart .ring-segment:hover,.expense-compact-chart .ring-segment:focus-visible{stroke-width:21}
-.expense-compact-chart .allocation-key{grid-template-columns:minmax(0,1fr);gap:7px 22px}
-.expense-compact-chart .allocation-key-row{grid-template-columns:7px minmax(0,1fr) auto;gap:8px;font-size:12px;line-height:1.4}
-.expense-compact-chart .allocation-key-row span{font-weight:400;overflow-wrap:anywhere}
-.expense-compact-chart .allocation-key-row strong{font-weight:550;font-size:12px}
-.expenses-overview .expense-compact-chart+.clean-section{margin-top:6px;padding-top:16px;border-top:1px solid var(--border-light)}
-@media(min-width:681px){.expenses-overview .expense-compact-chart{grid-template-columns:120px minmax(0,1fr);gap:28px;max-width:660px}.expense-compact-chart .finance-ring{width:120px}.expense-compact-chart .allocation-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px}}
-@media(max-width:360px){.expenses-overview .expense-compact-chart{grid-template-columns:96px minmax(0,1fr);gap:12px}.expense-compact-chart .finance-ring{width:96px}.expense-compact-chart .finance-ring-center strong{font-size:14px}.expense-compact-chart .allocation-key-row,.expense-compact-chart .allocation-key-row strong{font-size:11px}}
+/* Same section rhythm and chart legend as annual income; no second dollar table. */
+.expenses-overview .dashboard-summary{padding-bottom:18px;border-bottom:1px solid var(--border-light)}
+.expenses-overview .income-allocation-section{margin-top:20px;padding-top:0;border-top:0}
+.income-allocation-section .ledger-heading{margin-bottom:12px}
+.income-allocation-section .ledger-heading .clean-meta{margin:0;font-size:11px;white-space:nowrap}
+.expense-allocation{display:grid;grid-template-columns:152px minmax(0,1fr);align-items:center;column-gap:32px;padding:2px 0 4px}
+.expense-allocation .finance-ring{width:152px;margin:0;aspect-ratio:1;justify-self:center}
+.expense-allocation .ring-base{stroke:var(--border);fill:none}
+.expense-allocation .ring-segment{stroke-linecap:butt;transition:opacity .12s;outline:none}
+.expense-allocation .ring-segment:hover,.expense-allocation .ring-segment:focus-visible{stroke-width:19;opacity:.78}
+.expense-allocation .finance-ring-center strong{font-size:30px;letter-spacing:-1px;font-weight:650;line-height:1.15}
+.expense-allocation .finance-ring-center span{font-size:11px;margin-top:3px;white-space:nowrap;color:var(--ink-3)}
+.expense-allocation-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;min-width:0}
+.expense-share-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;padding:2px 0;font-size:13px;line-height:1.4;text-align:left;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.expense-share-row .annual-bar-key{width:8px;height:8px;border-radius:2px}
+.expense-share-row .share-name{min-width:0;overflow-wrap:anywhere}
+.expense-share-row strong{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.expense-share-row:focus-visible{outline:1px solid var(--ink-3);outline-offset:3px;border-radius:2px}
+.expense-share-row.is-remaining strong,.expense-share-row.is-remaining .share-name{color:var(--ink-3)}
+.expense-allocation-note{font-size:11px;color:var(--ink-3);line-height:1.5;margin-top:8px}
+.expenses-overview .clean-section:not(.income-allocation-section){margin-top:20px;padding-top:16px}
+.expenses-overview .finance-list-head,.expenses-overview .clean-row.finance-expense-row{grid-template-columns:minmax(0,1fr) 76px 100px 10px;gap:12px}
+.expenses-overview .finance-list-head{padding:0 0 8px}
+.expenses-overview .clean-row.finance-expense-row{min-height:44px;padding:9px 0}
+.expenses-overview .finance-expense-row .clean-name,.expenses-overview .finance-expense-row>strong{font-size:13px;font-weight:550}
+.expenses-overview .finance-expense-row .clean-row-main{min-width:0;gap:8px}
+.expenses-overview .finance-expense-row .clean-name{overflow-wrap:anywhere}
+.expenses-overview .finance-expense-row .due{font-size:12px}
+@media(max-width:680px){
+ .expenses-overview .dashboard-summary{padding-bottom:15px}
+ .expenses-overview .income-allocation-section{margin-top:17px}
+ .expense-allocation{grid-template-columns:116px minmax(0,1fr);gap:16px;padding:1px 0 2px}
+ .expense-allocation .finance-ring{width:116px}
+ .expense-allocation .finance-ring-center strong{font-size:25px}
+ .expense-allocation .finance-ring-center span{font-size:10px}
+ .expense-allocation-key{grid-template-columns:minmax(0,1fr);gap:5px}
+ .expense-share-row,.expense-share-row strong{font-size:12px}
+ .expenses-overview .finance-list-head,.expenses-overview .clean-row.finance-expense-row{grid-template-columns:minmax(0,1fr) 46px 76px 8px;gap:8px}
+ .expenses-overview .finance-expense-row .due{font-size:11px}
+ .expenses-overview .clean-section:not(.income-allocation-section){margin-top:17px;padding-top:14px}
+}
+@media(max-width:360px){.expense-allocation{grid-template-columns:100px minmax(0,1fr);gap:12px}.expense-allocation .finance-ring{width:100px}.expense-allocation .finance-ring-center strong{font-size:22px}.expense-share-row,.expense-share-row strong{font-size:11px}.income-allocation-section .ledger-heading .clean-meta{font-size:10px}}
 </style>
 </head>
 
@@ -5827,7 +5855,7 @@ function renderIncome() {
   const fmt=n=>fmtMoney(n,{round:true});
   const latest=state.income.filter(i=>(!i.frequency||i.frequency==='once')&&paycheckDate(i)&&paycheckDate(i)<=isoDate(todayStart())&&moneyValue(i.amount)>0).sort((a,b)=>paycheckDate(b).localeCompare(paycheckDate(a)))[0];
   const latestHours=Number(latest?.hours)||0;
-  const latestBase=latest?moneyValue(latest.baseAmount ?? latest.amount):0;
+  const latestTotal=latest?moneyValue(latest.amount):0;
   const latestCash=latest?incomeCashAmount(latest):0;
   const latestRate=latestHours>0?moneyValue(latest.amount)/latestHours:null;
   const monthName=now.toLocaleDateString('en-US',{month:'long'});
@@ -5840,7 +5868,7 @@ function renderIncome() {
   const recent=state.income.filter(i=>(!i.frequency||i.frequency==='once')&&paycheckDate(i)&&paycheckDate(i)<=isoDate(todayStart())&&(!latest||i.source===latest.source)).sort((a,b)=>paycheckDate(b).localeCompare(paycheckDate(a))).slice(0,4);
   const recentAvg=recent.length?recent.reduce((n,i)=>n+moneyValue(i.baseAmount??i.amount),0)/recent.length:null;
   const headline=cleanSummary(`${year} · Year to date`,fmtMoney(yearTotal,{round:true}),[[`${monthName} income`,fmtMoney(yearMonth)],['Avg. monthly',monthlyAverage===null?'—':fmtMoney(monthlyAverage)],['Monthly forecast',stats.ytdAvgMonthly>0?fmt(stats.ytdAvgMonthly):'—']],cleanAction('+ Add income','data-action="open-modal" data-type="income"',true));
-  const latestCard=latest?`<section class="latest-paystub"><div class="paystub-leading"><span class="summary-label">Latest paycheck</span><strong>${fmtMoney(latestBase)}</strong><span class="paystub-date">${escHTML(latest.source||'Income')} · ${escHTML(shortDate(paycheckDate(latest)))}</span></div><div class="paystub-metrics">${latestHours>0?`<div><span>Hours</span><strong>${Number(latestHours.toFixed(2))}h</strong></div><div><span>Hourly${latestCash>0?' incl. cash':''}</span><strong>${fmtMoney(latestRate)}</strong></div>`:''}${latestCash>0?`<div><span>Cash tips</span><strong>${fmtMoney(latestCash)}</strong></div>`:''}<div title="Average of up to four most recent paychecks from this source, excluding separate cash tips"><span>Avg. paycheck</span><strong>${recentAvg===null?'—':fmtMoney(recentAvg)}</strong><small>Last ${recent.length} checks</small></div></div><button class="paystub-edit" data-action="edit" data-type="income" data-id="${escHTML(latest.id)}" aria-label="Edit latest paycheck">›</button></section>`:'';
+  const latestCard=latest?`<section class="latest-paystub"><div class="paystub-leading"><span class="summary-label">Latest paycheck</span><strong>${fmtMoney(latestTotal)}</strong><span class="paystub-date">${escHTML(latest.source||'Income')} · ${escHTML(shortDate(paycheckDate(latest)))}</span></div><div class="paystub-metrics">${latestHours>0?`<div><span>Hours</span><strong>${Number(latestHours.toFixed(2))}h</strong></div><div><span>Hourly${latestCash>0?' incl. cash':''}</span><strong>${fmtMoney(latestRate)}</strong></div>`:''}${latestCash>0?`<div><span>Cash tips</span><strong>${fmtMoney(latestCash)}</strong></div>`:''}<div title="Average of up to four most recent paychecks from this source, excluding separate cash tips"><span>Avg. paycheck</span><strong>${recentAvg===null?'—':fmtMoney(recentAvg)}</strong><small>Last ${recent.length} checks</small></div></div><button class="paystub-edit" data-action="edit" data-type="income" data-id="${escHTML(latest.id)}" aria-label="Edit latest paycheck">›</button></section>`:'';
   const groups=new Map();
   for(const i of state.income){
     const name=i.source||'Unknown', d=paycheckDate(i);
@@ -5967,26 +5995,41 @@ function buildExpensePieChart(total, catData, incomeBasis, options = {}) {
 // Compact visual key shared by both financial breakdowns.
 function financeCategoryColors() {
   const totals={}; for(const b of state.bills){if(b.recurring&&b.recurring!=='once'){const k=b.category||'other';totals[k]=(totals[k]||0)+monthlyEq(moneyValue(b.amount),b.recurring);}}
-  const palette=chartPalette();return Object.fromEntries(Object.entries(totals).sort((a,b)=>b[1]-a[1]).map(([k],i)=>[k,palette[i%palette.length]]));
+  const p=chartPalette(), palette=[p[4],p[1],p[2],p[0],p[3],p[5],p[6],p[7]];return Object.fromEntries(Object.entries(totals).sort((a,b)=>b[1]-a[1]).map(([k],i)=>[k,palette[i%palette.length]]));
 }
 function compactAllocationKey(entries) {
   return `<div class="allocation-key">${entries.map(c=>`<div class="allocation-key-row"><i style="background:${c.color}"></i><span title="${escHTML(c.label)}">${escHTML(c.label)}</span><strong>${fmtMoney(c.total,{round:true})}</strong></div>`).join('')}</div>`;
 }
 function financeExpenseChart(data,total,estimate) {
-  if(!data.length||total<=0)return '<div class="clean-empty">No recurring expenses.</div>';
+  const known=Number.isFinite(estimate)&&estimate>0;
   const colors=financeCategoryColors();
   const entries=data.filter(c=>c.total>0).map(c=>({...c,color:colors[c.cat]||'var(--ink-3)'})).sort((a,b)=>b.total-a.total);
-  const basis=entries.reduce((sum,c)=>sum+c.total,0);
-  if(!basis)return '<div class="clean-empty">No recurring expenses.</div>';
+  if(!entries.length)return cleanSection('Income allocation','<div class="clean-empty">No recurring expenses.</div>','','income-allocation-section');
+  const bills=entries.reduce((n,c)=>n+c.total,0);
+  const incomeBasis=known?estimate:bills;
+  const geometryBasis=Math.max(bills,incomeBasis);
+  const ratio=bills/incomeBasis*100;
+  const leftover=known?Math.max(0,estimate-bills):0;
+  const pct=n=>n>0&&n<.1?'&lt;0.1%':`${Number(n.toFixed(1))}%`;
+  const pctText=n=>n>0&&n<.1?'<0.1%':`${Number(n.toFixed(1))}%`;
+  const items=leftover>0?[...entries,{label:'After bills',total:leftover,color:'var(--border)',remaining:true}]:entries;
+  const unit=known?'of income':'of bills';
+  const attr=c=>{
+    const p=c.total/incomeBasis*100;
+    const label=`${c.label}: ${fmtMoney(c.total)}, ${pctText(p)} ${unit}`;
+    const tip=`<div class="bt-row"><i style="background:${c.color}"></i>Monthly amount<b>${fmtMoney(c.total)}</b></div><div class="bt-row">Share ${unit}<b>${pct(p)}</b></div>`;
+    return `data-amount="${c.total}" data-label="${escHTML(escHTML(c.label))}" data-tip="${escHTML(tip)}" aria-label="${escHTML(label)}"`;
+  };
   let offset=0;
-  const arcs=entries.map(c=>{
-    const share=c.total/basis*100,gap=entries.length>1?Math.min(.75,share*.18):0;
-    const dash=Math.max(0,share-gap),label=`${c.label} · ${fmtMoney(c.total)} · ${Math.round(share)}% of bills`;
-    const ring=`<circle class="ring-segment" cx="100" cy="100" r="87" pathLength="100" stroke="${c.color}" stroke-width="18" stroke-dasharray="${dash} ${100-dash}" stroke-dashoffset="${-(offset+gap/2)}" transform="rotate(-90 100 100)" tabindex="0" aria-label="${escHTML(label)}"><title>${escHTML(label)}</title></circle>`;
+  const arcs=items.map(c=>{
+    const share=c.total/geometryBasis*100,gap=items.length>1?Math.min(.8,share*.17):0,dash=share-gap;
+    const ring=`<circle class="ring-segment allocation-hit" cx="100" cy="100" r="86" pathLength="100" stroke="${c.color}" stroke-width="17" stroke-dasharray="${dash} ${100-dash}" stroke-dashoffset="${-(offset+gap/2)}" transform="rotate(-90 100 100)" tabindex="0" role="img" ${attr(c)}></circle>`;
     offset+=share;return ring;
   }).join('');
-  const amount=fmtMoney(total,{round:true});
-  return `<div class="expense-compact-chart"><div class="finance-ring"><svg viewBox="0 0 200 200" role="img" aria-label="Monthly bills by category"><circle class="ring-base" cx="100" cy="100" r="87" stroke-width="18"/>${arcs}</svg><div class="finance-ring-center"><strong${amount.length>7?' style="font-size:12px"':''}>${amount}</strong><span>per month</span></div></div>${compactAllocationKey(entries)}</div>`;
+  const key=items.map(c=>`<div class="expense-share-row allocation-hit${c.remaining?' is-remaining':''}" tabindex="0" ${attr(c)}><i class="annual-bar-key" style="--series-color:${c.color}"></i><span class="share-name">${escHTML(c.label)}</span><strong>${pct(c.total/incomeBasis*100)}</strong></div>`).join('');
+  const center=known?pct(ratio):'—';
+  const note=!known?'No income estimate yet. Percentages show shares of bills.':bills>estimate?'Bills exceed estimated income. Ring segments are scaled to total bills; percentages still use income.':'';
+  return cleanSection('Income allocation',`<div class="expense-allocation"><div class="finance-ring"><svg viewBox="0 0 200 200" role="group" aria-label="${known?'Monthly income allocation':'Monthly bill allocation'}"><circle class="ring-base" cx="100" cy="100" r="86" stroke-width="17"/>${arcs}</svg><div class="finance-ring-center"><strong${ratio>=1000?' style="font-size:18px"':''}>${center}</strong><span>${known?'of income':'Income unknown'}</span></div></div><div class="expense-allocation-key">${key}</div></div>${note?`<div class="expense-allocation-note">${note}</div>`:''}`,`<span class="clean-meta">${known?'% of est. income':'% of bills'}</span>`,'income-allocation-section');
 }
 // Allocate the suggested bill reserve across categories in proportion to each
 // bill's calculated per-paycheck funding need. This is a plan, not bank activity.
@@ -6015,7 +6058,7 @@ function renderExpenses() {
   const rows=(bills,once=false)=>ordered(bills).map(b=>`<button class="clean-row clean-click finance-expense-row" data-action="edit" data-type="expenses" data-id="${escHTML(b.id)}"><span class="clean-row-main"><i class="clean-dot" style="background:${colors[b.category||'other']||'var(--ink-4)'}"></i><span><span class="clean-name">${escHTML(b.name)}</span>${!once&&b.recurring!=='monthly'?`<span class="clean-meta">${escHTML(cap(b.recurring))} · ${fmtMoney(b.amount)}</span>`:''}</span></span><span class="due">${b.dueDate?escHTML(shortDate(b.dueDate)):'—'}</span><strong>${fmtMoney(once?moneyValue(b.amount):monthlyEq(b.amount,b.recurring))}</strong><span class="row-chevron">›</span></button>`).join('')||'<div class="clean-empty">No expenses recorded.</div>';
   const head=label=>`<div class="finance-list-head"><span>Expense</span><span>Due</span><span>${label}</span><span></span></div>`;
   const oneOff=state.bills.filter(b=>!b.recurring||b.recurring==='once');
-  return `<div class="clean-page expenses-overview">${cleanSummary('Monthly bills',fmt(total),[['Est. monthly income',est>0?fmt(est):'—'],['Left after bills',est>0?fmt(est-total):'—',est>0&&est<total?'clean-negative':'']],cleanAction('+ Add expense','data-action="open-modal" data-type="expenses"',true))}${financeExpenseChart(data,total,est)}${cleanSection('Recurring bills',head('Monthly')+rows(recurring))}${oneOff.length?cleanSection('One-time expenses',head('Amount')+rows(oneOff,true)):''}</div>`;
+  return `<div class="clean-page expenses-overview">${cleanSummary('Monthly bills',fmt(total),[['Est. monthly income',est>0?fmt(est):'—'],['Left after bills',est>0?fmt(est-total):'—',est>0&&est<total?'clean-negative':'']],cleanAction('+ Add expense','data-action="open-modal" data-type="expenses"',true))}${financeExpenseChart(data,total,est)}${cleanSection('Recurring bills',head('Per month')+rows(recurring))}${oneOff.length?cleanSection('One-time expenses',head('Amount')+rows(oneOff,true)):''}</div>`;
 }
 
 function buildPieChart(incTot, catData, savings, net) {
@@ -7078,6 +7121,8 @@ function showExpenseTooltip(el, x, y) {
   tooltip.style.top = `${Math.max(margin, top)}px`;
   tooltip.style.opacity = '1';
 }
+document.addEventListener('focusin',e=>{const el=e.target.closest?.('.allocation-hit');if(el){const r=el.getBoundingClientRect();showBarTooltip(el,r.left+r.width/2,r.top);}});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('.allocation-hit'))hideBarTooltip();});
 document.addEventListener('mouseover', e => {
   const expenseEl = e.target.closest('.expense-donut-segment, .expense-cat-row[data-expense-category]');
   if (expenseEl) {
@@ -7085,7 +7130,7 @@ document.addEventListener('mouseover', e => {
     showExpenseTooltip(expenseEl, rect.left + rect.width / 2, rect.top);
     return;
   }
-  const col = e.target.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount]');
+  const col = e.target.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount], .allocation-hit[data-amount]');
   if (!col) return;
   const rect = col.getBoundingClientRect();
   showBarTooltip(col, rect.left + rect.width / 2, rect.top);
@@ -7096,7 +7141,7 @@ document.addEventListener('mouseout', e => {
     hideBarTooltip();
     return;
   }
-  const col = e.target.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount]');
+  const col = e.target.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount], .allocation-hit[data-amount]');
   if (col && (!e.relatedTarget || !col.contains(e.relatedTarget))) hideBarTooltip();
 });
 document.addEventListener('touchstart', e => {
@@ -7107,7 +7152,7 @@ document.addEventListener('touchstart', e => {
     showExpenseTooltip(expenseEl, t ? t.clientX : rect.left + rect.width / 2, rect.top);
     return;
   }
-  const col = e.target.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount]');
+  const col = e.target.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount], .allocation-hit[data-amount]');
   if (!col) return;
   const rect = col.getBoundingClientRect();
   showBarTooltip(col, rect.left + rect.width / 2, rect.top);
@@ -7116,7 +7161,7 @@ document.addEventListener('touchmove', e => {
   const touch = e.touches[0];
   if (!touch) return;
   const el = document.elementFromPoint(touch.clientX, touch.clientY);
-  const col = el && el.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount]');
+  const col = el && el.closest('.chart-col[data-amount], .ss-bar[data-amount], .sl-hit[data-amount], .lc-hit[data-amount], .allocation-hit[data-amount]');
   if (col) {
     const rect = col.getBoundingClientRect();
     showBarTooltip(col, rect.left + rect.width / 2, rect.top);
